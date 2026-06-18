@@ -1,0 +1,1228 @@
+ソフトウェアテスト
+[12] 品質管理とメトリクス
+Software Testing
+[12] Software Quality Management
+and Software Metrics
+あまん ひろひさ
+
+阿萬 裕久（AMAN Hirohisa）
+aman@ehime-u.ac.jp
+
+(C) 2007-2024 Hirohisa AMAN
+
+1
+
+品質管理（ひんしつかんり）: quality management
+
+1
+
+品質の概念
+ 品質とは？
+その製品やサービスが要求を満たしている程度
+ 製品やサービスには「満たすべき事項」や
+「期待される事項」がある：それらの満足度合い
+ なお，明記されていないが「できて当たり前」という
+事項も含まれる
+(C) 2007-2024 Hirohisa AMAN
+
+2
+
+品質（ひんしつ）: quality
+概念（がいねん）: concept, notion
+製品（せいひん）: product
+サービス: service
+要求を満たしている程度（ようきゅうをみたしているていど）: the extent to which it
+satisfies the requirements
+満たすべき事項（みたすべきじこう）: the things to be satisfied (met)
+期待される事項（きたいされるじこう）: the things to be expected
+満足度合い（まんぞくどあい）: the extent to which it satisfies
+当たり前（あたりまえ）: must-be
+
+2
+
+品質管理
+ 顧客の要求を満たすように製品やサービスを
+提供する活動であり，なおかつ
+ それを経済的に提供する活動
+良い製品・
+サービスを
+提供する
+
+＆
+
+無駄な工数
+をかけずに
+提供する
+
+(C) 2007-2024 Hirohisa AMAN
+
+3
+
+品質管理（ひんしつかんり）: quality control
+顧客の要求（こきゃくのようきゅう）: requirements from the customers (users)
+提供する（ていきょうする）: supply
+活動（かつどう）: activity
+経済的（けいざいてき）: economically
+無駄な工数（むだなこうすう）: wasted effort
+
+3
+
+工場での大量生産の例（１／２）
+【良い製品・サービスを提供する】
+ 大量生産する中で不良品が一部含まれてしま
+うことがある
+ 製品の検査を行って不良品を検出・除外し，
+顧客の要求を満たしたもののみを出荷する
+適切な検査体制を整えることは重要な品質管理活動
+
+(C) 2007-2024 Hirohisa AMAN
+
+4
+
+工場（こうじょう）: factory
+大量生産（たいりょうせいさん）: mass production
+不良品（ふりょうひん）: defective product
+検査（けんさ）: inspection
+検出する（けんしゅつする）: detection
+除外する（じょがいする）: exclude
+出荷する（しゅっかする）: make shipment
+適切な（てきせつな）検査体制（けんさたいせい）を整える（ととのえる）: develop a
+proper inspection system
+重要な（じゅうような）: important
+品質管理活動（ひんしつかんりかつどう）: quality control activity
+
+4
+
+工場での大量生産の例（２／２）
+【無駄な工数をかけずに提供する】
+ 適切に検査できたとしても，不良品を多く生産
+してしまうと利益は上がらない
+ 品質の低い製品を生産しないよう工程を監視
+したり，改善したりする
+工程の監視と改善も重要な品質管理活動
+
+(C) 2007-2024 Hirohisa AMAN
+
+5
+
+利益（りえき）: profit
+工程（こうてい）を監視（かんし）する: monitor the process
+改善（かいぜん）する: improve
+
+5
+
+これをレポート作成に例えると
+ ミスや不十分な部分（不良品に相当）がないか
+提出前にチェックする
+ 体制の整備：チェックリストを作ったり，
+他人にチェックしてもらう
+
+ レポート作成の工程管理
+ 原因：〆切直前に慌てて作成している，
+テキストや資料をよく読んでいない等
+ 改善：早めに始めるようスケジュール管理，
+大事なことはメモをとるようにする等
+(C) 2007-2024 Hirohisa AMAN
+
+6
+
+工程管理（こうていかんり）: production control
+原因（げんいん）: cause
+〆切直前（しめきりちょくぜん）: right before the deadline
+慌てて（あわてて）: in a hurry
+よく読（よ）んでいない： did not read it carefully
+改善（かいぜん）: improvement
+早（はや）めに始（はじ）める: begin earlier
+スケジュール管理（スケジュールかんり）: schedule management
+
+6
+
+ソフトウェアの場合
+ 工場で作るような物理的な存在ではないが，
+概念としては同じことがいえる
+ 検査：出荷前・リリース前に十分なテストを行
+い，不具合があれば修正する
+ 工程の監視と改善： 開発工程における各種
+の作業を記録・解析し，その評価と改善を行う
+
+(C) 2007-2024 Hirohisa AMAN
+
+7
+
+物理的（ぶつりてき）: physical
+概念（がいねん）: concept, notion
+検査（けんさ）: inspection
+作業を記録（さぎょうをきろく）: track the activity
+解析（かいせき）: analyze
+評価（ひょうか）: evaluation
+
+7
+
+作るだけでなく保守も大事
+ 保守とは，ソフトウェアを適切に運用できるよ
+う維持していく活動
+ 運用開始後に見つかった障害の修正
+ 要求の変化に対応するための修正
+ 環境の変化に対応するための修正
+ 継続的な品質の向上
+ 障害発生の予防
+・・・・・
+(C) 2007-2024 Hirohisa AMAN
+
+保守（ほしゅ）: maintenance
+運用開始後（うんようかいしご）: after the beginning of the operation
+障害（しょうがい）: failure
+修正（しゅうせい）: modification, fixing
+要求の変化（ようきゅうのへんか）: change in the requirements
+環境の変化（かんきょうのへんか）: change in the environment/platform
+継続的な（けいぞくてきな）: continuous
+予防（よぼう）: prevention
+
+8
+
+保守の分類
+
+ISO14764 – 2006
+
+ 適応保守 （adaptive maintenance）
+ 是正保守 （corrective maintenance）
+ 緊急保守 （emergency maintenance）
+ 改良保守 （maintenance enhancement）
+ 完全化保守 （perfective maintenance）
+ 予防保守 （preventive maintenance）
+(C) 2007-2024 Hirohisa AMAN
+
+9
+
+保守の分類（１／３）
+ 適応保守
+環境の変化に対してソ
+フトウェア製品を使い続
+けられるようにするため
+に行う既存ソフトウェア
+の修正
+例えば，OSやライブラリ，
+ハードウェアの変更等
+
+ 是正保守
+運用開始後に発生した
+問題を訂正するために
+行う既存ソフトウェアの
+修正
+つまり，バグの修正
+
+レガシーシステムの対応は難しい
+（例：COBOLのコード）
+
+(C) 2007-2024 Hirohisa AMAN
+
+10
+
+適応（てきおう）保守（ほしゅ）: adaptive maintenance
+是正（ぜせい）保守（ほしゅ）: corrective maintenance
+使い続ける（つかいつづける）: continue to use it
+既存（きぞん）ソフトウェアの修正（しゅうせい）: modification of the existing software
+product
+
+保守の分類（２／３）
+ 緊急保守
+是正保守の一種である
+が，システム運用を確
+保するために計画外で
+行う一時的な既存ソフト
+ウェアの修正
+
+ 改良保守
+新しい要求を満たすた
+めの既存ソフトウェアの
+修正（機能追加を含む）
+
+急なトラブルが起こり，
+ひとまずはその場をし
+のぐというもの
+
+新たな機能を付け加え
+たり，機能を統廃合した
+りといった改良
+
+(C) 2007-2024 Hirohisa AMAN
+
+緊急（きんきゅう）保守（ほしゅ）: emergency maintenance
+の一種（いっしゅ）である: a kind of …
+確保する（かくほする）: secure
+一時的な（いちじてきな）: temporal
+その場（ば）しのぎ： ad hoc
+改良（かいりょう）保守（ほしゅ）:maintenance enhancement
+新たな機能（あらたなきのう）: new functionality
+統廃合（とうはいごう）: elimination and consolidation
+
+11
+
+保守の分類（３／３）
+ 完全化保守
+問題が起こっているわ
+けではないが，将来の
+ために行う既存ソフト
+ウェアの修正
+
+ 予防保守
+障害として表面化する前
+に問題を発見し，それを
+是正するために行う既存
+ソフトウェアの修正
+
+変更しやすいようにして
+おくとか性能を向上さ
+せておく等
+
+障害が起こってから対処
+するのではなく，それを
+未然に防ぐよう努める
+
+(C) 2007-2024 Hirohisa AMAN
+
+12
+
+完全化（かんぜんか）保守（ほしゅ）: perfective maintenance
+将来のために（しょうらいのために）: for the future
+変更しやすい（へんこうしやすい）: easy to modify
+性能（せいのう）を向上（こうじょう）させる: enhance the performance
+予防（よぼう）保守（ほしゅ）: preventive maintenance
+表面化する前（ひょうめんかするまえ）: before it arises
+障害（しょうがい）を未然（みぜん）に防ぐ（ふせぐ）: prevent a failure from occurring
+
+【演習１】 是正保守と予防保守
+ 是正保守と予防保守は，いずれもソフトウェア
+における問題箇所を修正するものである
+ 両者の違いを説明せよ
+
+(C) 2007-2024 Hirohisa AMAN
+
+13
+
+是正保守（ぜせいほしゅ）: corrective maintenance
+予防保守（よぼうほしゅ）: preventive maintenance
+問題箇所（もんだいかしょ）: problematic part
+
+13
+
+保守で必要なテスト： 回帰テスト
+ 保守作業では，修正を行うと同時に別のバグ
+を作ってしまうこともある
+ 修正したモジュールだけでなく，それに関係す
+るモジュールもテストをやり直すことが大事：
+これを回帰テストという
+1行のコードを変更しただけでシステムが暴走したり停止した
+りするかもしれない．回帰テストはきわめて重要である．
+テストの記録を残しておくことが役立つ
+
+(C) 2007-2024 Hirohisa AMAN
+
+回帰テスト（かいきテスト）: regression testing
+暴走（ぼうそう）: runaway
+停止（ていし）: halt
+テストの記録を残す（きろくをのこす）: keep track of testing
+
+15
+
+品質管理の話題に戻ります
+(C) 2007-2024 Hirohisa AMAN
+
+16
+
+16
+
+総合的品質管理
+（Total Quality Control: TQC）
+ 個人レベルではなく，経営者・リーダーをはじ
+め企業・組織全員の参加と協力で品質管理を
+効率的に実施すること
+上に立つ人が品質管理を適切に理解・実践して
+いなければ TQC はうまくいかない
+
+ 多くの日本企業では TQC が当たり前
+ 日本製品が高品質に評価されている要因の
+１つといわれている
+(C) 2007-2024 Hirohisa AMAN
+
+17
+
+経営者（けいえいしゃ）: manager
+企業（きぎょう）: company
+組織（そしき）: organization
+参加（さんか）: participation
+協力（きょうりょく）: cooperation
+上に立つ人（うえにたつひと）: boss
+理解（りかい）: understand
+実践（じっせん）: practice
+
+17
+
+日本での TQC 活動の特徴
+1. 重点管理
+2. 源流管理
+3. 再発防止
+4. データによる事実の把握
+5. 標準化
+6. PDCAサイクル
+
+(C) 2007-2024 Hirohisa AMAN
+
+18
+
+18
+
+（１）重点管理
+ 現場で発生する問題に対して大きな改善効果
+が期待される項目を
+ 重点的に管理
+ 優先順位付け
+ 主な評価基準：品質，コスト，納期
+（QCD: Quality, Cost, Delivery)
+
+(C) 2007-2024 Hirohisa AMAN
+
+19
+
+重点管理（じゅうてんかんり）: priority management
+現場で（げんばで）: in the field, on site
+改善効果（かいぜんこうか）: improvement effect
+優先順位付け（ゆうせんじゅんいづけ）: prioritization
+評価基準（ひょうかきじゅん）: criteria
+
+19
+
+（２）源流管理
+ 問題の発生源（最上流）を特定して解決する
+ 後の工程に影響を残さない
+ 原因分析が不可欠
+ 場合によっては体制の見直しや新たな投資も必要
+
+(C) 2007-2024 Hirohisa AMAN
+
+20
+
+源流管理（げんりゅうかんり）: upstream management
+発生源（はっせいげん）: source
+最上流（さいじょうりゅう）: upper stream
+特定する（とくていする）: detect, find
+解決する（かいけつする）: resolve
+後の工程（あとのこうてい）: following process
+影響を残さない（えいきょうをのこさない）: do not affect
+原因分析（げんいんぶんせき）: cause analysis
+体制の見直し（たいせいのみなおし）: reform of the organization/team
+投資（とうし）: investment
+
+20
+
+（３）再発防止
+ 過去に起こってしまった問題を教訓にする
+ 再発しないよう根本的な対策を講じる
+ なぜその問題が起こってしまったのかを客観的に
+分析する必要がある
+ 情報の共有とチェック体制も必要
+
+(C) 2007-2024 Hirohisa AMAN
+
+21
+
+再発防止（さいはつぼうし）: prevention of recurrence
+教訓（きょうくん）: lesson
+根本的な（こんぽんてきな）: fundamental
+対策を講じる（たいさくをこうじる）: take measures
+客観的に分析（きゃっかんてきにぶんせき）: analyze objectively
+情報の共有（じょうほうのきょうゆう）: sharing of information
+チェック体制（チェックたいせい）: checking system
+
+21
+
+（４）データによる事実の把握
+ 俗に見える化と呼ばれる概念
+ 実際に起こっていることをデータ化し，問題を
+論理的・客観的・統計的に判断して処理する
+ 対照的なのが KKD （経験，勘，度胸）
+「よくわからないけどこれでうまくいっている」，「多分これ
+で大丈夫だと思う」，「どうにかなるさ」
+
+(C) 2007-2024 Hirohisa AMAN
+
+22
+
+事実（じじつ）: fact
+把握（はあく）: understanding
+見える化（みえるか）: visualization
+論理的（ろんりてき）: logically
+客観的（きゃっかんてき）: objectively
+統計的（とうけいてき）: statistically
+判断する（はんだんする）: judge, evaluate
+対照的（たいしょうてき）: contrasting
+経験（けいけん）: experience
+勘（かん）: intuition
+度胸（どきょう）: courage, guts
+
+22
+
+（５）標準化
+ 作業内容についてその標準（standard）を設
+定し，それを活用すること
+ いわゆるマニュアル，ルールを作る
+ うまくいく「型」を作り，それに従うことで無用な誤り
+を防止できる
+
+(C) 2007-2024 Hirohisa AMAN
+
+23
+
+標準化（ひょうじゅんか）: standardization
+無用な（むような）: useless
+誤りを防止（あやまりをぼうし）: prevent errors
+
+23
+
+（６） PDCA サイクル
+ TQC を4つのフェーズのサイクルとして推進
+① 計画を立てる（Plan）
+② 計画に沿って実行する（Do）
+③ 実行の結果を検討・評価・確認する（Check）
+④ 良ければ維持するように努める（標準化等）
+／悪ければ調整や再作業を行う（Action）
+
+(C) 2007-2024 Hirohisa AMAN
+
+24
+
+推進（すいしん）: proceed
+計画（けいかく）: plan
+実行（じっこう）: execute
+検討（けんとう）: examine
+評価（ひょうか）: evaluate
+確認（かくにん）: check
+維持（いじ）: hold
+調整（ちょうせい）: adjust
+再作業（さいさぎょう）: rework
+
+24
+
+データ分析の例：
+パレート図（１／４）
+ 「所得の大部分は少数の人によるものである」
+パレートの原理（Pareto principle）
+ もともとは経済の話で1896年にイタリアの経済学
+者 V.F.D. Pareto が発表
+ 80:20 の法則（80-20 rule）とも呼ばれる
+（例）
+商品の売上の80%は，20%の商品の販売による
+会社の利益の80%は，20%の社員の働きによる
+(C) 2007-2024 Hirohisa AMAN
+
+25
+
+所得（しょとく）: income
+大部分（だいぶぶん）: majority
+少数（しょうすう）: fewer
+売上（うりあげ）: sale
+利益（りえき）: profit
+
+25
+
+データ分析の例：
+パレート図（２／４）
+ 品質管理でも同様のことが言われている
+（例）
+ 故障の80%は，20%の部品に原因がある
+ バグの80%は，20%のモジュールで見つかる
+
+ 80%や20%という数字は正確ではないが，
+そのような集中傾向にあるという意味
+
+(C) 2007-2024 Hirohisa AMAN
+
+26
+
+故障（こしょう）: failure
+部品（ぶひん）: parts
+原因（げんいん）: cause
+
+26
+
+データ分析の例：
+パレート図（３／４）
+ 項目を横軸として，件数の多い順に棒グラフを
+作り，あわせて累積グラフ（折れ線）も作る
+これにより，どこを改善
+するのが効率的なのか
+が見えてくる
+
+谷口博, 佐々木克彦, 早坂洋史, 小原伸哉, 谷口正行：
+例題で学ぶ品質管理, 森北出版, 東京(2012).
+
+(C) 2007-2024 Hirohisa AMAN
+
+27
+
+項目（こうもく）: item
+横軸（よこじく）: horizontal axis, X-axis
+件数の多い順（けんすうのおおいじゅん）: descending order of occurrences
+棒グラフ（ぼうグラフ）: bar chart
+累積グラフ（るいせきグラフ）: cumulative chart
+折れ線（おれせん）: line graph
+
+27
+
+データ分析の例：
+パレート図（４／４）
+上位３つの部品
+• 着火バーナ
+• 給油系統
+• 開閉扉
+で全体の約80%を
+占めているので，
+これらの品質改善が重
+要であることが分かる
+
+(C) 2007-2024 Hirohisa AMAN
+
+28
+
+着火バーナ（ちゃっかバーナ）: ignition burner
+給油系統（きゅうゆけいとう）: oiling system
+開閉扉（かいへいとびら）: door
+
+28
+
+10-minutes rest break
+
+１０分休憩
+(C) 2007-2024 Hirohisa AMAN
+
+29
+
+29
+
+品質管理の実例
+【チェックシートを作る】
+ 目的：作業の誤りや見落としを防止したり，
+要件や基準について確認したりする
+ 作成のポイント：
+ 外せない重要な（優先度の高い）事項を列挙
+ ありがちなミスを列挙
+
+(C) 2007-2024 Hirohisa AMAN
+
+30
+
+実例（じつれい）: actual example
+チェックシート： check sheet
+作業（さぎょう）: work, activity
+誤り（あやまり）: error
+見落とし（みおとし）: oversight
+要件（ようけん）: requirement
+基準（きじゅん）: standard
+優先度の高い（ゆうせんどのたかい）: high priority
+列挙（れっきょ）: enumerate
+ありがちな：frequent
+
+30
+
+ソフトウェアの品質保証
+ レビュー
+開発活動の中に評価を組み込んでいく
+ 要求仕様書のレビュー
+ 設計書のレビュー
+ ソースコードのレビュー
+
+その道の
+熟練者・上級者
+に見てもらう
+
+ テスト
+網羅率といった基準を中心に確認していく
+(C) 2007-2024 Hirohisa AMAN
+
+31
+
+レビュー: review
+開発活動（かいはつかつどう）: development activities
+評価（ひょうか）: evaluation
+要求仕様書（ようきゅうしようしょ）: requirements specification
+設計書（せっけいしょ）: design document
+熟練者（じゅくれんしゃ），上級者（じょうきゅうしゃ）: skilled people
+網羅率（もうらりつ）: coverage
+
+31
+
+（例）プログラミングでの品質管理
+ プログラムが長くなりすぎないように注意する
+ プログラムが複雑化しないように注意する
+ 他の人でもプログラムを理解できるようになっ
+ているかどうか確認する
+
+(C) 2007-2024 Hirohisa AMAN
+
+32
+
+長（なが）くなりすぎる: become too long
+複雑化する（ふくざつかする）: become complex
+他の人（ほかのひと）: other people
+理解できる（りかいできる）: comprehensible
+
+32
+
+（例１）プログラムの長さ
+ 自分の書いた関数がどれくらいの長さになっ
+ているのか，その行数を数えてみる
+ ただし，コメントや空行は数えない
+ 長い関数があったら，それを分割すべきでは
+ないか考えてみる
+ 通常は長くても数十行程度がほとんど
+
+(C) 2007-2024 Hirohisa AMAN
+
+33
+
+行数（ぎょうすう）: line count
+コメント: comment
+空行（くうぎょう）: blank line
+分割（ぶんかつ）: split, divide
+数十行（すうじゅうぎょう）: dozens of lines
+
+33
+
+（例２）プログラムの複雑さ
+ 「複雑さ」という概念を単一の基準で測ること
+はできないが，あえて単純化すると
+ １つの関数の中で次の項目を数えてみる
+ 条件分岐（if や while, for 等）の個数
+ 変数の個数
+ 他の関数の呼び出し回数
+ 入れ子の最大の深さ
+
+(C) 2007-2024 Hirohisa AMAN
+
+34
+
+複雑さ（ふくざつさ）: complexity
+概念（がいねん）: concept, notion
+単一の基準（たんいつのきじゅん）: single criterion
+測る（はかる）: measure
+単純化（たんじゅんか）: simplify
+条件分岐（じょうけんぶんき）: conditional branch
+変数（へんすう）: variable
+呼び出し（よびだし）: call
+入れ子（いれこ）: nest
+最大の深さ（さいだいのふかさ）: maximum depth
+
+34
+
+（例３）他の人でも理解できるか
+ 関数名，変数名は他人でも分かるような名前
+になっているか
+ インデントは正しく付いているか
+for ( i = 0; i < 100; i++ ){
+min = i;
+for ( j = i+1; j < 100; j++ ){
+if ( a[min] > a[j] ){ min = j;
+}
+}}
+
+for ( i = 0; i < 100; i++ ){
+min = i;
+for ( j = i+1; j < 100; j++ ){
+if ( a[min] > a[j] ){
+min = j;
+}
+}
+}
+
+ 他人にチェック（レビュー）してもらったか
+(C) 2007-2024 Hirohisa AMAN
+
+35
+
+35
+
+ソフトウェアメトリクス
+ ソフトウェアの品質特性・特徴データを測定す
+るための定量的尺度（その測定法の定義を含む）を
+ソフトウェアメトリクス（software metrics）
+ ソフトウェアメトリクス（単にメトリクスと呼ぶ）の目
+的は，特性を測定することであって，評価値を与
+えることではないことに注意
+
+(C) 2007-2024 Hirohisa AMAN
+
+36
+
+品質特性（ひんしつとくせい）: quality characteristics
+特徴データ（とくちょうデータ）: features
+定量的尺度（ていりょうてきしゃくど）: quantitative criteria
+測定法（そくていほう）: how to measure, how to quantify
+評価値を与える（ひょうかちをあたえる）: giving a score (mark, grade)
+
+36
+
+代表的なメトリクス①
+ Lines Of Code (LOC)
+ コード行数のこと
+ プログラムの長さ（規模）を測定するもの
+ 定義にもよるが，空行とコメント行は計上しないの
+が一般的
+ KLOC (=1000LOC) を単位としてソフトウェアシ
+ステムの規模を表したり，バグ密度を 1KLOC あた
+りの平均バグ数で表したりする
+(C) 2007-2024 Hirohisa AMAN
+
+37
+
+長さ（ながさ）: length
+規模（きぼ）: size
+定義（ていぎ）: definition
+空行（くうぎょう）: blank line
+コメント行（コメントぎょう）: comment line
+計上しない（けいじょうしない）: do not count
+バグ密度（バグみつど）: bug density
+平均（へいきん）: average
+
+37
+
+代表的なメトリクス②
+ McCabe メトリクス（サイクロマティック数:
+cyclomatic number）
+ フローチャートでの制御フローの複雑さを測定
+ プログラムの複雑さを表す
+ フローチャートにおける独立な経路の数であるが，
+これは「条件分岐の個数＋１」に等しい
+ サイクロマティック数 = 1 が，分岐の無いプログラム
+に対応し，これが最も単純な構造のプログラムと定義
+されていることになる
+(C) 2007-2024 Hirohisa AMAN
+
+38
+
+制御フロー（せいぎょフロー）: control flow
+複雑さ（ふくざつさ）: complexity
+独立な経路（どくりつなけいろ）: independent path
+条件分岐（じょうけんぶんき）: conditional branch
+
+38
+
+サイクロマティック数とテスト
+ サイクロマティック数の大きなプログラムでは
+実行パスが多い
+ そのためホワイトボックステストの網羅率を高
+くするには，多くのテストケースが必要になる
+ つまり，テストが難しいプログラムであることが
+多い
+(C) 2007-2024 Hirohisa AMAN
+
+39
+
+39
+
+【演習２】
+ C プログラム sample1202.c について，
+関数ごとの
+
+LOC 値
+サイクロマティック数
+を答えなさい
+lecture12-materials.zip をダウンロードしなさい
+（その中に sample1202.c があります）
+
+(C) 2007-2024 Hirohisa AMAN
+
+40
+
+Answer the LOC value and the cyclomatic number of each function in
+sample1202.c
+Download lecture12-materials.zip; it contains sample1202.c.
+
+40
+
+データ分析
+（R を使った演習）
+lecture12-materials.zip をダウンロードしなさい
+（データファイル data12.csv,
+R スクリプト Rscript12.R が含まれます）
+
+(C) 2007-2024 Hirohisa AMAN
+
+42
+
+データ分析（データぶんせき）: data analysis
+
+42
+
+実際のデータを見てみる
+ 元データ
+
+今回はデータの一部のみを使用
+
+NASA IV&V Facility Metrics Data Program
+プロジェクト CM1
+
+https://zenodo.org/
+ C で書かれた 20 KLOC の科学計測ソフトウェア
+ モジュール数 505
+ 40 種類のメトリクスデータ
+（含 各モジュールでのバグ検出の有無）
+(C) 2007-2024 Hirohisa AMAN
+
+43
+
+一部（いちぶ）: a part of
+科学計測（かがくけいそく）: scientific measurement
+バグ検出（バグけんしゅつ）: bug detection
+有無（うむ）: presence or not
+
+43
+
+【R】 ＣＳＶ データの読み込み
+ こちらで data12.csv を用意しています
+ この内容を cm1 という名前のデータフレーム
+として読み込みます
+
+cm1 = read.csv( file.choose() )
+
+(C) 2007-2024 Hirohisa AMAN
+
+44
+
+44
+
+【R】 ＣＳＶ データの読み込み・結果
+> cm1
+MODULE LOC CC BUG
+1 24972 24
+5
+0
+2 24973 31
+4
+1
+3 24974 29
+5
+1
+4 24975
+7
+2
+0
+5 24976 12
+2
+0
+6 24977 106 13
+0
+7 24978 15
+3
+0
+・・・・・・・・・・・・・・・・・・・・・・・・・・・・
+
+列 名
+
+意
+
+味
+
+MODULE モジュールID
+LOC
+
+Lines Of Code
+（規模）
+
+CC
+
+サイクロマティック数
+（複雑度）
+
+BUG
+
+バグの有無
+
+(C) 2007-2024 Hirohisa AMAN
+
+※有り：1, 無し：0
+
+45
+
+45
+
+【R】 LOC の
+ヒストグラムとカーネル密度推定
+ ヒストグラム
+
+ カーネル密度推定
+
+hist(cm1$LOC)
+
+plot(density(cm1$LOC))
+
+(C) 2007-2024 Hirohisa AMAN
+
+46
+
+ヒストグラム: histogram
+カーネル密度推定（カーネルみつどすいてい）: kernel density estimation
+
+46
+
+（参考）カーネル密度推定
+ 各データについて，それを中心とした確率密度
+関数（正確にはカーネル関数）を考え，それらを
+合成して全体の確率密度を推定するというもの
+
+(C) 2007-2024 Hirohisa AMAN
+
+47
+
+参考（さんこう）: reference
+確率密度関数（かくりつみつどかんすう）: probability density function
+カーネル関数（カーネルかんすう）: kernel function
+合成（ごうせい）: combine
+
+47
+
+【R】 LOC のヒストグラム（続き）
+ LOC < 200 に限定して描き直してみると
+hist(cm1$LOC[cm1$LOC < 200])
+前ページのカーネル密度
+推定からも予想できるが，
+20 行未満のものが非常
+に多い傾向にあることが
+分かる
+
+(C) 2007-2024 Hirohisa AMAN
+
+48
+
+限定する（げんていする）: limit to
+20 行未満（20 ぎょうみまん）: less than 20 lines
+非常に多い（ひじょうにおおい）: many
+傾向（けいこう）: tendency
+
+48
+
+メトリクス値の分布でよくある形
+ 「右に歪んだ」（right-skewed）分布
+※「右に裾が長い」（right-tailed）分布ともいう
+頻度（度数）
+
+メトリクス値（測定値）
+(C) 2007-2024 Hirohisa AMAN
+
+49
+
+49
+
+対数変換： 𝑥 → log 𝑥
+
+※ x に 0 が含まれる場合
+は +1 して log(x+1)
+
+ 右に歪んだ分布の場合，対数変換を施すこと
+で分析しやすくなる場合がある
+（例）変換前では多くのデータが小さい範囲に集中し
+ているが，対数（log）をとることで分散化できる
+
+plot(density(log(cm1$LOC)))
+
+(C) 2007-2024 Hirohisa AMAN
+
+50
+
+対数変換（たいすうへんかん）: log transformation
+分散化（ぶんさんか）: decentralization
+
+50
+
+[12] Exercise-3
+(by this Friday)
+
+【演習３】 （宿題：homework）
+ サイクロマティック数（列名：CC）についても
+LOC と同様にヒストグラムの作成とカーネル
+密度推定を行いなさい
+ ただし，いずれも対数変換を行うこと
+「Plots」エリアの
+「Export」メニューに
+「Save as PDF」が
+あるのでこれを使って
+グラフを PDF として
+保存して提出しなさい
+(C) 2007-2024 Hirohisa AMAN
+
+51
+
+Perform the log transformation for CC values and make PDF files of its histogram
+and kernel density estimation.
+Submit those PDF files by this Friday.
+You can save the graphs in PDF format by choosing “Export”  “Save as PDF”
+on Rstudio.
+
+51
+
+【R】 平均値と中央値
+ LOC の平均値と中央値
+
+mean(cm1$LOC)
+median(cm1$LOC)
+
+いずれも右に歪んだ分布
+になっているため，平均値
+の方が中央値よりも大きい
+
+29.6099
+16
+
+ サイクロマティック数の平均値と中央値
+
+mean(cm1$CC)
+median(cm1$CC)
+(C) 2007-2024 Hirohisa AMAN
+
+5.182178
+3
+52
+
+平均値（へいきんち）: mean
+中央値（ちゅうおうち）: median
+
+52
+
+【R】 バグの有無で違いを見る
+ バグ有りモジュールの LOC 値だけを取り出す
+には
+
+cm1$LOC[cm1$BUG==1]
+BUG 列の値が 1 となっている場合のLOC 値だけを抽出
+※ cm1$BUG==1 は TRUE, FALSE のベクトルとなる
+
+ 同様にバグの無いモジュールだけを取り出す
+には cm1$BUG==0 と書く
+(C) 2007-2024 Hirohisa AMAN
+
+53
+
+53
+
+【R】 バグの有無で違いを見る（LOC）
+ バグ有りモジュールでの LOC 値の平均値と
+中央値
+
+mean(cm1$LOC[cm1$BUG==1])
+median(cm1$LOC[cm1$BUG==1])
+
+62.77083
+42.5
+
+明らかに差がある
+
+ 一方，バグ無しモジュールでは
+
+mean(cm1$LOC[cm1$BUG==0])
+median(cm1$LOC[cm1$BUG==0])
+(C) 2007-2024 Hirohisa AMAN
+
+26.12691
+15
+54
+
+54
+
+【演習４】（宿題：homework）
+ バグ有りモジュールとバグ無しモジュールでの
+サイクロマティック数に注目し，
+その平均値と中央値を求めなさい
+[12] Exercise-4
+(by this Friday)
+
+(C) 2007-2024 Hirohisa AMAN
+
+55
+
+Answer the mean values and the medians of the buggy modules and of the nonbuggy ones.
+Deadline: this Friday
+
+55
+
+まとめ
+ 保守の種類：複数のタイプ；回帰テストも重要
+適応保守，是正保守，緊急保守，改良保守，
+完全化保守，予防保守
+
+ 品質管理
+ チェックシートは個人でも実践しやすい手法
+ レビュー，テストの重要性
+
+ ソフトウェアメトリクス
+ ソフトウェアの特徴を数値化
+ 評価にも使え，テストと関係が深い
+(C) 2007-2024 Hirohisa AMAN
+
+56
+
+保守（ほしゅ）の種類（しゅるい）: kind of maintenance
+複数（ふくすう）: two or more
+回帰（かいき）テスト：regression testing
+適応（てきおう）保守：adaptive maintenance）
+是正（ぜせい）保守：corrective maintenance）
+緊急（きんきゅう）保守：emergency maintenance）
+改良（改良）保守：maintenance enhancement）
+完全化（かんぜんか）保守：perfective maintenance）
+予防（よぼう）保守：preventive maintenance）
+品質管理（ひんしつかんり）： quality management
+個人（こじん）: private individual
+実践（じっせん）しやすい: easy to practice
+特徴（とくちょう）: character, feature
+数値化（すうちか）: quantification
+テストと関係（かんけい）が深い（ふかい）: tightly related to testing
+
+56
+
+宿題（homework）
+“[12] Exercise-3” でPDFファイルを提出し，
+“[12] Exercise-4” に答えなさい
+(金曜日まで）
+Finish “[12] Exercise-3, Exercise-4”
+by 23:59, this Friday
+注意：quiz のスコアは成績の一部となります
+（Note: Your quiz score will be a part of your final evaluation）
+(C) 2007-2024 Hirohisa AMAN
+
+57
+
+57
+
+【演習１】 是正保守と予防保守
+（解答例）
+ 是正保守は，ソフトウェアで起こってしまった
+問題を修正するものである
+ 一方，予防保守は，問題が表面化する前に行
+う修正である
+ つまり，問題が表面化してから対処するのが
+是正保守であり，表面化する前に対処するの
+が予防保守である
+(C) 2007-2024 Hirohisa AMAN
+
+14
+
+表面化（ひょうめんか）してから対処（たいしょ）する: deal with it after occurring
+表面化する前に対処する： deal with it before occurring
+
+14
+
+【演習２】 （解答例）
+ find_max
+ LOC = 10，サイクロマティック数 = 3
+
+ selection_sort
+ LOC = 9，サイクロマティック数 = 2
+
+ main
+ LOC = 21，サイクロマティック数 = 4
+
+(C) 2007-2024 Hirohisa AMAN
+
+41
+
+41
+
+

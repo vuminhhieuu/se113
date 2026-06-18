@@ -1,0 +1,1600 @@
+ソフトウェアテスト
+[13] バグ予測とテスト計画
+Software Testing
+[13] Bug Prediction and Test Plan
+あまん ひろひさ
+
+阿萬 裕久（AMAN Hirohisa）
+aman@ehime-u.ac.jp
+
+(C) 2007-2024 Hirohisa AMAN
+
+1
+
+1
+
+Fault-Prone モジュール分析
+ バグのことをソフトウェア工学ではフォールト
+（fault）と呼ぶことも多い
+ プログラマの誤り（error）により，プログラム中に
+フォールトが作り込まれる．結果，プログラムの実
+行中に障害，故障，不具合（failure）が発生する．
+
+ メトリクスによりフォールトがありそうな（FaultProne）モジュールの特徴を見つける
+(C) 2007-2024 Hirohisa AMAN
+
+2
+
+Fault-Prone モジュール分析（Fault-Prone モジュールぶんせき）: Fault-Prone
+module analysis
+バグ: bug
+ソフトウェア工学（こうがく）: software engineering
+障害（しょうがい）
+故障（こしょう）
+不具合（ふぐあい）
+特徴（とくちょう）: characteristics, features
+
+2
+
+Fault-Prone モジュール分析の意義
+ ソフトウェア品質保証に必要な活動：
+ テスト
+ レビュー
+
+ これらの活動の計画に役立てる：
+フォールト（fault）がどの部分にありそうか特定
+する
+※直感的には「事故が起こりやすい交差点はどこか？」という考え方
+
+(C) 2007-2024 Hirohisa AMAN
+
+3
+
+意義（いぎ）: purpose
+ソフトウェア品質保証（ソフトウェアひんしつほしょう）: software quality assurance
+テスト：testing
+レビュー：reviewing
+活動（かつどう）: activity
+計画（けいかく）: planning
+直感的（ちょっかんてき）: intuitive
+事故が起こりやすい（じこがおこりやすい）: an accident is likely to occur
+交差点（こうさてん）: intersection
+
+3
+
+フォールト（バグ）の分布に着目
+ フォールト（バグ）は人間によって誤って作られ
+ている
+ １つ１つのバグだけに注目してもそれぞれ原因が
+違うので，それだけでは解析が難しい
+ 全体の傾向をとらえる目的で統計学的アプローチ
+が重要になる
+
+ フォールト（バグ）が，これまでにどういった分
+布になっていたのかを見てみる
+(C) 2007-2024 Hirohisa AMAN
+
+4
+
+誤って（あやまって）: at fault
+原因が違う（げんいんがちがう）: different causes
+統計学的アプローチ（とうけいがくてきアプローチ）: statistical approach
+分布（ぶんぷ）: distribution
+
+4
+
+パレートの原理
+ バグの約80%は，約20%のモジュールに存在
+一様に分散
+ではなく
+
+一部に
+集中
+
+(C) 2007-2024 Hirohisa AMAN
+
+5
+
+パレートの原理（パレートのげんり）: Pareto principle
+一様に分散（いちようにぶんさん）: spread uniformly
+一部に集中（いちぶにしゅうちゅう）: concentrated in fewer parts
+
+5
+
+Rstudio を起動しなさい
+ これから Rstudio を使ったデータ分析を行い
+ます
+ Teams から lecture-materials.zipをダウ
+ロードしなさい（この中に Rscript13.R と
+data13.csv があります）
+ Rscript13.R を Rstuio で開きなさい
+(C) 2007-2024 Hirohisa AMAN
+
+6
+
+Now we perform a data analysis exercise using Rstudio.
+Download “lecture-materizls.zip” from Microsoft Teams.
+The zip file contains “Rscript13.R” and “data13.csv”
+Open “Rscript13.R” by Rstudio
+
+6
+
+前回と同じメトリクスのデータを使う
+ まずは前回と同じ NASA 公開のデータを使う
+ データファイル名 data13.csv
+ この内容を data という名前のデータフレームとし
+て読み込みます
+
+data = read.csv( file.choose( ))
+
+(C) 2007-2024 Hirohisa AMAN
+
+7
+
+Load the metric data file (data13.csv) as a data frame “data” in R
+
+7
+
+まずは簡単な分析を
+ モジュール集合を「バグ無し」と「バグ有り」の２
+種類に分割し，
+ サイクロマティック数の違いを見る
+ バグ予測のために（サイクロマティック数の）閾値を見つ
+ける
+バグ無し
+8
+
+3
+11
+
+5
+
+バグ有り
+
+14
+
+比較
+
+8
+
+20
+12
+
+(C) 2007-2024 Hirohisa AMAN
+
+8
+
+簡単（かんたん）な分析（ぶんせき）: a simple analysis
+モジュール集合（モジュールしゅうごう）: set of modules
+バグ無し（バグなし）: non buggy
+バグ有り（バグあり）: buggy
+分割（ぶんかつ）: partition
+サイクロマティック数： cyclomatic number
+違い（ちがい）: difference
+バグ予測（バグよそく）: bug prediction
+閾値（しきいち）: threshold
+比較（ひかく）: compare
+
+8
+
+列名
+
+箱ひげ図
+
+列名
+
+データフレーム
+
+boxplot(CC~BUG, data=data)
+
+大まかであるが
+分布の違いが
+見てとれる
+縦軸：サイクロマティック数
+横軸：バグの有無
+（0 = なし，1 = あり）
+
+(C) 2007-2024 Hirohisa AMAN
+
+9
+
+箱ひげ図（はこひげず）: boxplot
+大まか（おおまか）: rough
+分布（ぶんぷ）の違い（ちがい）: difference in distribution
+縦軸（たてじく）: vertical axis, Y axis
+横軸（よこじく）: horizontal axis, X axis
+有無（うむ）: presence or absence
+
+9
+
+要約統計量でも比較
+ バグ無しとバグ有りでサイクロマティック数を
+分けて summary 関数でチェック
+
+cc0 = data$CC[data$BUG==0]
+cc1 = data$CC[data$BUG==1]
+summary(cc0)
+
+summary(cc1)
+
+Min. 1st Qu.
+1.000
+1.000
+
+Median
+2.000
+
+Mean 3rd Qu.
+4.705
+5.000
+
+Max.
+96.000
+
+Min. 1st Qu.
+1.000
+3.000
+
+Median
+5.000
+
+Mean 3rd Qu.
+9.729 11.250
+
+Max.
+73.000
+
+(C) 2007-2024 Hirohisa AMAN
+
+10
+
+要約統計量（ようやくとうけいりょう）: summary statistics
+
+10
+
+メトリクスの閾値を考える
+ データを見ると，サイクロマティック数はバグの
+有無と関係がありそうだといえる
+ サイクロマティック数が大きい方が疑わしい
+
+ そこで，ある値より大きいようであればバグ有り
+と予測することにしてみる
+Yes
+
+バグ有り
+
+CC > 𝝉
+
+No
+
+バグ無し
+(C) 2007-2024 Hirohisa AMAN
+
+11
+
+閾値（しきいち）: threshold
+有無（うむ）: presence or absence
+サイクロマティック数が大きいほうが疑わしい： the higher the cyclomatic number, the
+more suspicious
+
+11
+
+データセットを分割
+ 簡単な予測モデルを考える
+ この予測モデルを構築するには訓練データが必要
+ さらに，予測モデルの能力を評価するには，
+テストデータも必要
+
+ そこで data を2つに分割してこれらを用意す
+ることにする
+
+(C) 2007-2024 Hirohisa AMAN
+
+12
+
+予測モデル（よそくモデル）: prediction model
+構築する（こうちくする）: build
+訓練する（くんれんする）: train
+訓練データ（くんれんデータ）: training data
+能力を評価（のうりょくをひょうか）: evaluate the performance
+テストデータ: test data
+分割する（ぶんかつする）: divide
+
+12
+
+ランダムに振り分ける
+ まずは行番号 1 ～ nrow(data) をシャッフ
+ルする：次の関数 sample でシャッフルされた
+行番号のリストを得る
+
+set.seed(1234)
+idx = sample( nrow(data) )
+
+(C) 2007-2024 Hirohisa AMAN
+
+13
+
+行番号（ぎょうばんごう）: line (row) number
+
+13
+
+シャッフル後のデータを分割
+ 訓練データ（d.train）：最初の 300 個
+
+d.train = data[idx[1:300], ]
+ テストデータ（d.test）：残り（205個）
+
+d.test = data[idx[301:nrow(data)], ]
+
+(C) 2007-2024 Hirohisa AMAN
+
+14
+
+訓練データ: training data
+テストデータ: test data
+
+14
+
+（例）サイクロマティック数の閾値を10に
+した場合（１／６）
+ 簡単な例として，サイクロマティック数（CC）が
+10 を超えるようであればバグ有りと予測する
+としよう
+ 訓練データでこれに該当するモジュールでの
+バグの有無を確認してみる
+
+d.train$BUG[d.train$CC>10]
+[1] 0 0 0 1 1 0 0 0 0 0 0 0 1 1 0 1 0 0 0 0 0 1 0 0 1 1 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0
+(C) 2007-2024 Hirohisa AMAN
+
+15
+
+Suppose we predict that the module is buggy if its cyclomatic number > 10
+
+15
+
+（例）サイクロマティック数の閾値を10に
+した場合（２／６）
+ 「バグ有りと予測」した結果を result として
+result = d.train$BUG[d.train$CC>10]
+[1] 0 0 0 1 1 0 0 0 0 0 0 0 1 1 0 1 0 0 0 0 0 1 0 0 1 1 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0
+
+length(result)
+
+sum(result)
+予測の中で正解した個数
+
+予測した個数
+
+[1] 41
+
+[1] 10
+(C) 2007-2024 Hirohisa AMAN
+
+16
+
+予測（よそく）: prediction
+正解（せいかい）: correct
+
+16
+
+（例）サイクロマティック数の閾値を10に
+した場合（３／６）
+ 結果を整理すると
+length(result)
+
+sum(result)
+予測の中で正解した個数
+
+予測した個数
+
+[1] 41
+
+[1] 10
+実際
+
+訓練データを使った
+予測の結果
+
+Buggy
+
+Non Buggy
+
+Buggy
+
+10
+
+31
+
+予測
+
+合計
+
+41
+
+Non Buggy
+合計
+(C) 2007-2024 Hirohisa AMAN
+
+17
+
+17
+
+（例）サイクロマティック数の閾値を10に
+した場合（４／６）
+ 実際にバグ有りだった個数は
+sum(d.train$BUG)
+実際にバグ有りの個数
+
+[1] 30
+訓練データを使った
+予測の結果
+予測
+
+Buggy
+Non Buggy
+合計
+
+実際
+Buggy
+
+Non Buggy
+
+10
+20
+
+31
+
+合計
+
+41
+
+30
+(C) 2007-2024 Hirohisa AMAN
+
+18
+
+18
+
+再現率と適合率
+再現率
+
+実際に
+バグ有り
+（正解
+集合）
+
+実際に
+バグ有り
+（正解
+集合）
+予測
+成功
+
+予測
+成功
+
+割合で見る
+
+バグ有り
+と予測
+
+予測
+成功
+
+適合率
+バグ有り
+と予測
+(C) 2007-2024 Hirohisa AMAN
+
+19
+
+再現率（さいげんりつ）： recall
+適合率（てきごうりつ）: precision
+成功（せいこう）: success
+
+19
+
+（例）サイクロマティック数の閾値を10に
+した場合（５／６）
+実際
+
+訓練データを使った
+予測の結果
+
+Buggy
+
+Buggy
+
+10
+
+予測
+
+Non Buggy
+
+合計
+
+41
+
+Non Buggy
+合計
+
+再現率
+
+30
+
+10
+≅ 0.333
+30
+
+適合率
+
+(C) 2007-2024 Hirohisa AMAN
+
+10
+≅ 0.244
+41
+20
+
+20
+
+F値
+ 再現率と適合率の調和平均
+1
+F値
+
+F値
+
+1
+適合率
+
+1
+再現率
+2
+1
+1
+2
+
+1
+再現率
+
+1
+適合率
+(C) 2007-2024 Hirohisa AMAN
+
+2・再現率・適合率
+再現率 適合率
+21
+
+F 値（Fち）: F value, F score
+調和平均（ちょうわへいきん）: harmonic mean
+
+21
+
+（参考）調和平均の例
+小学生の算数の問題
+ 家と駅の間を車で往復しました．その際の移
+動速度は，行きが30km/h，帰りは50km/hで
+した．平均の移動速度は？
+移動距離
+行きの時間
+移動距離
+帰りの時間
+平均速度
+
+30
+
+行きの時間
+
+移動距離
+30
+
+50
+
+帰りの時間
+
+移動距離
+50
+
+2・移動距離
+行きの時間 帰りの時間
+
+2・移動距離
+移動距離 移動距離
+30
+50
+
+(C) 2007-2024 Hirohisa AMAN
+
+1
+1 1
+2 30
+
+1
+50
+
+𝟑𝟕. 𝟓
+
+22
+
+小学生（しょうがくせい）: elementary school student
+算数（さんすう）: math
+家（いえ）: home
+駅（えき）: station
+車（くるま）: car
+往復（おうふく）: round trip
+速度（そくど）: speed
+移動距離（いどうきょり）: distance
+
+22
+
+（例）サイクロマティック数の閾値を10に
+した場合（６／６）
+再現率
+
+10
+≅ 0.333
+30
+
+適合率
+
+10
+≅ 0.244
+41
+
+ この場合の F 値は
+F値
+
+2・再現率・適合率
+再現率 適合率
+
+10 10
+・
+30 41 ≅ 0.282
+10
+10
+41
+30
+
+2・
+
+(C) 2007-2024 Hirohisa AMAN
+
+23
+
+23
+
+[13] Exercise-1
+
+【演習１】 （宿題：homework）
+ メトリクスとしてサイクロマティック数（CC）では
+なく LOC を使うことにする
+ 訓練データに対して，LOC の閾値を 30 とし
+た場合の再現率，適合率，F値を答えなさい
+p15 -- p23
+を参考にしなさい
+
+(C) 2007-2024 Hirohisa AMAN
+
+24
+
+Let us use the metric LOC for our bug prediction, rather than the cyclomatic
+number (CC).
+Compute the recall, the precision and the F value when we use 30 as our
+threshold.
+(see pages 13—23)
+
+24
+
+F 値の計算を行う関数（１／５）
+ F 値を計算する関数を作っていく
+ まずは再現率（recall）の計算について考える
+再現率
+
+バグ有りと予測して正解した個数
+実際にバグ有りだった個数
+
+result = d.train$BUG[d.train$CC>10]
+recall = sum(result)/sum(d.train$BUG)
+(C) 2007-2024 Hirohisa AMAN
+
+25
+
+Let us consider a function for computing the F value.
+バグ有りと予測（バグありとよそく）：predicted as buggy modules
+正解した（せいかいした）: the prediction was correct
+実際にバグ有りだった（じっさいにバグありだった）: they were buggy
+
+25
+
+F 値の計算を行う関数（２／５）
+ 次に，適合率（precision）は
+適合率
+
+バグ有りと予測して正解した個数
+バグ有りと予測した個数
+
+result = d.train$BUG[d.train$CC>10]
+recall = sum(result)/sum(d.train$BUG)
+precision = sum(result)/sum(d.train$CC>10)
+
+(C) 2007-2024 Hirohisa AMAN
+
+26
+
+バグ有りと予測（バグありとよそく）：predicted as buggy modules
+正解した（せいかいした）: the prediction was correct
+
+26
+
+F 値の計算を行う関数（３／５）
+ 表記を簡単にするため，次のように置き換え
+ることにする
+d.train$BUG
+d.train$CC>10
+
+bug
+target
+
+result = bug[target]
+recall = sum(result)/sum(bug)
+precision = sum(result)/sum(target)
+(C) 2007-2024 Hirohisa AMAN
+
+27
+
+表記（ひょうき）: notation
+簡単（かんたん）にする： simplify
+置き換える（おきかえる）: replace
+
+27
+
+F 値の計算を行う関数（４／５）
+F値
+
+2・再現率・適合率
+再現率 適合率
+
+ 次のようにして F 値が求まる
+result = bug[target]
+recall = sum(result)/sum(bug)
+precision = sum(result)/sum(target)
+2*recall*precision/(recall + precision)
+(C) 2007-2024 Hirohisa AMAN
+
+28
+
+28
+
+F 値の計算を行う関数（５／５）
+ 先ほど置き換えた記号を引数として，Rで使用
+できる関数を定義すると次のようになる
+f.value = function(bug, target){
+result = bug[target]
+recall = sum(result)/sum(bug)
+precision = sum(result)/sum(target)
+2*recall*precision/(recall + precision)
+}
+(C) 2007-2024 Hirohisa AMAN
+
+29
+
+置き換えた記号（おきかえたきごう）: replaced symbol
+引数（ひきすう）: argument
+関数（かんすう）を定義（定義）する: define a function
+
+29
+
+作成した関数を使う
+ 次のようにして呼び出せば F 値の計算を行っ
+てくれる
+バグの有無
+
+メトリクス値で予測
+
+f.value(d.train$BUG, d.train$CC>10)
+
+[1] 0.2816901
+
+(C) 2007-2024 Hirohisa AMAN
+
+30
+
+Utilize the function we made.
+呼び出す（よびだす）: call
+バグの有無（バグのうむ）: presence or absence of bugs
+メトリクス値で予測（メトリクスちでよそく）: predict it using the metric value
+
+30
+
+テストデータで検証
+ 訓練データ（d.train）ではなく
+テストデータ（d.test）について予測してみる
+ F 値で評価する
+f.value(d.test$BUG, d.test$CC>10)
+[1] 0.2051282
+
+サイクロマティック数
+だけの判定なので
+性能は低い…
+
+(C) 2007-2024 Hirohisa AMAN
+
+31
+
+Predict bugs in test data set (d.test)
+サイクロマティック数だけの判定（サイクロマティックすうだけのはんてい）: judgement
+using only the cyclomatic number
+性能は低い（せいのうはひくい）: low performance
+
+31
+
+10-minutes rest break
+
+１０分休憩
+(C) 2007-2024 Hirohisa AMAN
+
+32
+
+32
+
+テストの優先順位付け
+ バグがあるかもしれないモジュールを
+優先的にテストすることを考える
+ 完璧ではないが，メトリクス値を使うと
+優先順位付けができる
+メトリクス値の大きい順（降順）に
+テストするという方法
+(C) 2007-2024 Hirohisa AMAN
+
+33
+
+優先順位付け（ゆうせんじゅんいづけ）: prioritization
+バグがあるかもしれない（バグがあるかもしれない）: it might have a bug (fault)
+メトリクス値の大きい順（メトリクスちのおおきいじゅん）, 降順（こうじゅん）: in descending
+order of the metric value
+
+33
+
+サイクロマティック数の大きい順にテスト
+ テストデータ（d.test）のモジュールを
+サイクロマティック数（d.test$CC）の
+大きい順（降順）に並べる
+order(d.test$CC, decreasing=T)
+
+ その順番でバグの有無を記録する
+found.bugs =
+d.test$BUG[order(d.test$CC, decreasing=T)]
+(C) 2007-2024 Hirohisa AMAN
+
+34
+
+大きい順に並べる（おおきいじゅんにならべる）: sort them in descending
+(decreasing) order
+バグの有無（バグのうむ）: presence or absence of bug
+記録する（きろくする）: record, store
+
+34
+
+バグの検出数を累積する
+ 変数 found.bugs には順番に
+バグの有無（1 or 0）が記録されている
+0 0 0 0 1 0 1 0 0 0 0 0 0 ……
+
+ これを累積する（足していく）ことで
+「それまでに見つかったバグの数」を調べる
+for ( i in 2:length(found.bugs) ){
+found.bugs[i] = found.bugs[i‐1] + found.bugs[i]
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+35
+
+バグの検出数（バグのけんしゅつすう）: number of detected (found) bugs
+累積する（るいせきする）: accumulate
+
+35
+
+累積バグ検出数をグラフで表す
+ 累積した found.bugs をグラフで表す
+plot(found.bugs, type='l')
+
+検出された
+バグの総数
+
+テストした
+モジュール数
+(C) 2007-2024 Hirohisa AMAN
+
+36
+
+累積バグ検出数（るいせきバグけんしゅつすう）: cumulative number of detected
+bugs
+
+36
+
+80% のバグをどれだけ早く見つけたか
+ 全体のバグのうち，80% のバグをどれだけ少
+ないテストで見つけることができたか？
+b80 = max(found.bugs)*0.8
+sum(found.bugs<b80)/length(found.bugs)
+max(found.bugs)
+b80
+sum(found.bugs<b80)
+小さいほどテストは効率的
+
+length(found.bugs)
+
+[1] 0.4195122
+(C) 2007-2024 Hirohisa AMAN
+
+37
+
+バグを早く見つける（バグをはやくみつける）: detect bugs earlier
+テストの効率（テストのこうりつ）: testing efficiency
+小さいほどテストは効率的（こうりつてき）：the lower the value, the higher the
+efficiency
+
+37
+
+[13] Exercise-2
+
+【演習２】 （宿題：homework）
+ メトリクスとして LOC を使い，その大きい順
+にテストを行ったとする
+テストデータについて，８０％のバグを見つけ
+るのに必要なテストの割合を答えなさい
+（サイクロマティック数の場合は 0.4195122だった）
+
+ メトリクスとして CALL を使った場合について
+も答えなさい
+p34 -- p37
+を参考にしなさい
+(C) 2007-2024 Hirohisa AMAN
+
+38
+
+Let us use the metric LOC for our bug prediction, rather than the cyclomatic
+number (CC).
+Compute the ratio of run tests to detect 80% of bugs.
+Also compute such a ratio using the metric CALL.
+(see pages 34—37)
+
+38
+
+複数のメトリクスを使った予測
+ 単一のメトリクスだけでバグ予測を行うよりも
+複数のメトリクスを使った方がより精度の高い
+予測ができるのでは？
+ 各メトリクスを説明変数（予測の材料）とした次
+式の線形重回帰モデルは使えないか？
+
+𝑦
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+CALL
+
+CC
+
+𝑏
+
+LOC
+
+（ただし，𝑎 , 𝑎 , 𝑎 , 𝑏 はいずれも定数）
+(C) 2007-2024 Hirohisa AMAN
+
+39
+
+単一の（たんいつの）: single
+複数の（ふくすうの）: two or more
+精度の高い（せいどのたかい）: high accuracy
+説明変数（せつめいへんすう）: explanatory variables
+材料（ざいりょう）: material, input
+線形重回帰モデル（せんけいじゅうかいきモデル）: linear multiple regression model
+
+39
+
+１つ困ったことが．．．
+ このままだと目的変数 𝒚 の値域が
+
+𝒚
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+∞, ∞
+
+𝑏
+
+ 予測したいのはバグの有無の可能性で，仮に
+これを 𝒑 とおくと（確率と同様に） 𝒑 の値域は
+𝟎, 𝟏 でなければ困る
+𝑦 と 𝑝 の間で何か適切な変換を行う必要がある
+(C) 2007-2024 Hirohisa AMAN
+
+40
+
+値域（ちいき）: range
+可能性（かのうせい）: possibility
+確率（かくりつ）: probability
+適切な変換（てきせつなへんかん）: proper transformation
+
+40
+
+ロジット変換
+ 𝑝 を log
+
+に置き換えることをロジット変換
+
+という（ただし，0
+ 𝑝
+
+0.5 : log
+
+𝑝
+
+1）
+log
+
+.
+
+log 1
+
+.
+
+0
+
+ 𝑝 ≅ 1 : log
+
+≅ log
+
+log ∞
+
+∞
+
+ 𝑝 ≅ 0 : log
+
+≅ log
+
+log 0
+
+∞
+
+可能性 𝑝 が50%の時に 0 となり，それよりも上ならばプラスに，
+下ならばマイナスになる．しかも値域は ∞, ∞ になっている．
+(C) 2007-2024 Hirohisa AMAN
+
+41
+
+ロジット変換（ロジットへんかん）: logit transformation
+
+41
+
+目的変数 y を 𝑝 のロジット変換に
+𝒚
+
+log
+
+𝑝
+1
+
+𝑝
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑏
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑎 𝑥
+
+𝑏
+
+ これをロジスティック回帰モデルという
+(C) 2007-2024 Hirohisa AMAN
+
+42
+
+ロジスティック回帰モデル（ロジスティックかいきモデル）: logistic regression model
+
+42
+
+ロジスティック回帰モデルの別表現
+ 先ほどの数式で左辺が 𝑝 となるよう変形
+
+𝑝
+𝑦
+
+𝑎 𝑥
+
+1
+1 𝑒
+𝑎 𝑥
+
+𝑦
+
+𝑎 𝑥
+
+𝑏
+
+𝑝
+
+ニューラルネットワークの活性化関数
+でよく使われるシグモイド関数と同じ
+
+0
+
+50%
+𝑦
+
+0
+𝑦
+
+(C) 2007-2024 Hirohisa AMAN
+
+43
+
+別表現（べつひょうげん）: another expression
+ニューラルネットワーク: neural network
+活性化関数（かっせいかかんすう）: activation function
+シグモイド関数：sigmoid function
+
+43
+
+R でロジスティック回帰モデルを作る
+ 関数 glm を使う
+model = glm(BUG ~ CC+CALL+LOC, d.train,
+family="binomial")
+summary(model)
+Call:
+glm(formula = BUG ~ CC + CALL + LOC, family = "binomial", data = d.train)
+Deviance Residuals:
+Min
+1Q
+Median
+‐1.6280 ‐0.4119 ‐0.3388
+
+3Q
+‐0.3103
+
+Max
+2.4587
+
+Coefficients:
+Estimate Std. Error z value Pr(>|z|)
+(Intercept) ‐3.00685
+0.29626 ‐10.149 < 2e‐16 ***
+CC
+‐0.17097
+0.06649 ‐2.571 0.01013 *
+2.225 0.02607 *
+CALL
+0.14645
+0.06581
+LOC
+0.03375
+0.01202
+2.808 0.00499 **
+‐‐‐
+Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Dispersion parameter for binomial family taken to be 1)
+Null deviance: 195.05
+Residual deviance: 168.69
+AIC: 176.69
+
+on 299
+on 296
+
+log
+
+𝑝
+1 𝑝
+0.17𝑥
+
+0.15𝑥
+
+0.03𝑥
+
+3.01
+
+degrees of freedom
+degrees of freedom
+
+Number of Fisher Scoring iterations: 5
+
+(C) 2007-2024 Hirohisa AMAN
+
+44
+
+44
+
+予測結果の取得
+ テストデータに対する予測結果を取得する
+predict(model, type="response", d.test)
+99
+505
+124
+97 …………………
+0.053450137 0.067460143 0.148106912 0.050136245 …………………
+……………………………………………………………………………………………………………………………………………………
+
+この中から出力された確率のみを取り出す
+
+result = predict(model, type="response", d.test)
+result = as.vector(result)
+
+(C) 2007-2024 Hirohisa AMAN
+
+45
+
+予測結果（よそくけっか）: prediction results
+取得（しゅとく）する： get, obtain
+確率（かくりつ）: probability
+
+45
+
+確率の高い順にテスト
+ テストデータ（d.test）のモジュールを
+ロジスティック回帰モデルの出力した確率
+（result）の高い順（降順）に並べる
+ その順番でバグの有無を記録する
+found.bugs =
+d.test$BUG[order(result, decreasing=T)]
+
+(C) 2007-2024 Hirohisa AMAN
+
+46
+
+高い順に並べる（たかいじゅんにならべる）: sort them in descending (decreasing)
+order
+バグの有無（バグのうむ）: presence or absence of bug
+記録する（きろくする）: record, store
+
+46
+
+バグの検出数を累積する
+ 変数 found.bugs には順番に
+バグの有無（1 or 0）が記録されている
+0 0 0 0 1 0 1 0 0 0 0 0 0 ……
+
+ これを累積する（足していく）ことで
+「それまでに見つかったバグの数」を調べる
+for ( i in 2:length(found.bugs) ){
+found.bugs[i] = found.bugs[i‐1] + found.bugs[i]
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+47
+
+バグの検出数（バグのけんしゅつすう）: number of detected (found) bugs
+累積する（るいせきする）: accumulate
+
+47
+
+累積バグ検出数をグラフで表す
+ 累積した found.bugs をグラフで表す
+plot(found.bugs, type='l')
+
+検出された
+バグの総数
+
+テストした
+モジュール数
+(C) 2007-2024 Hirohisa AMAN
+
+48
+
+累積バグ検出数（るいせきバグけんしゅつすう）: cumulative number of detected
+bugs
+
+48
+
+80% のバグをどれだけ早く見つけたか
+ 全体のバグのうち，80% のバグをどれだけ少
+ないテストで見つけることができたか？
+b80 = max(found.bugs)*0.8
+sum(found.bugs<b80)/length(found.bugs)
+小さいほどテストは効率的
+
+[1] 0.4585366
+サイクロマティック数だけの場合
+
+[1] 0.4195122
+(C) 2007-2024 Hirohisa AMAN
+
+49
+
+バグを早く見つける（バグをはやくみつける）: detect bugs earlier
+テストの効率（テストのこうりつ）: testing efficiency
+小さいほどテストは効率的（こうりつてき）：the lower the value, the higher the
+efficiency
+
+49
+
+なぜ性能が良くならなかったのか？
+ バグ有りとバグ無しのサンプル数の不均一性
+が影響している
+ バグ無しのサンプルが圧倒的に多い
+
+sum(d.train$BUG==1)
+sum(d.train$BUG==0)
+
+[1] 30
+[1] 270
+
+ 全体の誤差が最小となるようにパラメータ調整が
+行われるため，結果的にバグ無しと予測しやすい
+モデルになってしまう
+(C) 2007-2024 Hirohisa AMAN
+
+50
+
+Why did not the performance get better?
+不均一性（ふきんいつせい）: imbalance
+圧倒的に多い（あっとうてきにおおい）: great majority
+全体の誤差（ぜんたいのござ）: whole error
+パラメータ調整（パラメータちょうせい）: parameter adjustment
+結果的に（けっかてきに）: eventually
+バグ無しと予測しやすいモデル（バグなしとよそくしやすいモデル）: model that tends
+to predict modules as non buggy
+
+50
+
+どうやって対処するか？
+ 基本的な方策は大きく分けて２種類
+①学習での重みを変える：少ない方（バグ有り）のサン
+プルに対する誤差をより重くする；あるいは，多い方の
+サンプルに対する誤差を軽くする
+②均一性のある訓練データを与える：訓練データにお
+けるバグ有りとバグ無しのサンプル数を概ね同じ（５０
+：５０）にする
+ここでは②のアプローチをとることにする
+(C) 2007-2024 Hirohisa AMAN
+
+51
+
+対処する（たいしょする）: deal
+方策（ほうさく）: measure
+学習（がくしゅう）: learning, training
+重み（おもみ）: weight
+均一性のある（きんいつせいのある）: balanced
+
+51
+
+アンダーサンプリングと
+オーバーサンプリング
+ アンダーサンプリング
+多数派（バグ無し）をすべて使うのではなく，無作為抽
+出して得られる一部のサンプルのみを使う
+単純にアンダーサンプリングを行うと，
+訓練データが極端に少なくなってしまう
+
+ オーバーサンプリング
+少数派（バグ有り）を水増しして使う
+水増しの方法に注意：
+単純に同じサンプルを繰り返し選ぶだけで学習できるか疑問
+(C) 2007-2024 Hirohisa AMAN
+
+52
+
+アンダーサンプリング：undersampling
+オーバーサンプリング：oversampling
+多数派（たすうは）: majority
+少数派（しょうすは）: minority
+無作為抽出（むさくいちゅうしゅつ）: random sampling
+水増し（みずまし）: pad
+
+52
+
+SMOTE アルゴリズム
+Synthetic Minority Over-sampling Technique
+
+ 少数派のサンプルを人工的に作成する（近傍
+データを使ってランダムに作る）ことでオーバ
+ーサンプリングを行う
+
+ 同時に多数派に対してはアンダーサンプリング
+も行う
+(C) 2007-2024 Hirohisa AMAN
+
+53
+
+近傍データ（きんぼうデータ）: neighborhood data
+
+53
+
+SMOTE アルゴリズムで訓練データを
+用意する（１／３）
+ まずは専用のパッケージをインストール
+
+install.packages("smotefamily")
+ そして，それを読み込む
+
+library(smotefamily)
+(C) 2007-2024 Hirohisa AMAN
+
+54
+
+54
+
+SMOTE アルゴリズムで訓練データを
+用意する（２／３）
+ SMOTE アルゴリズムでデータセットを作る
+（ここでは乱数の種を設定してある）
+メトリクス値の書いて
+
+set.seed(1234)
+ある列のみを指定
+d.train.smote
+= SMOTE(d.train[,c(2,3,4)],
+d.train$BUG, K = 10)$data
+目的変数（バグかどうか）
+
+合成で使う近傍の個数
+
+(C) 2007-2024 Hirohisa AMAN
+
+55
+
+d.train[, c(2,3,4)] … the part of the training dataset corresponding to the
+explanatory variables (three metrics columns)
+d.train$BUG … the prediction targets
+K = 10 … the number of neighborhood data that we use to generate artificial data
+Set.seed(1234) … setting the random seed
+Why we set the random seed?
+ Because you can obtain the same results as the lecture note
+
+55
+
+SMOTE アルゴリズムで訓練データを
+用意する（３／３）
+ SMOTE アルゴリズムで作られたデータの
+フォーマットがロジスティック回帰モデルで
+使うものと少しだけ違うので調整する
+names(d.train.smote)[4] = "BUG"
+d.train.smote$BUG = as.numeric(d.train.smote$BUG)
+
+(C) 2007-2024 Hirohisa AMAN
+
+56
+
+To align the format of dataframe with the one expected in the logistic regression
+model, we do the above adjustment
+
+56
+
+SMOTE アルゴリズムによる
+訓練データでモデルを再構築
+ ロジスティック回帰モデルを作り直し，
+テストデータに対する予測を行う
+model = glm(BUG ~ CC+CALL+LOC,
+d.train.smote, family="binomial")
+result = predict(model, type="response", d.test)
+result = as.vector(result)
+
+(C) 2007-2024 Hirohisa AMAN
+
+57
+
+57
+
+テストの効率を評価
+ 改めてテストの効率を評価
+found.bugs = d.test$BUG[order(result, decreasing = T)]
+for ( i in 2:length(found.bugs) ){
+found.bugs[i] = found.bugs[i‐1] + found.bugs[i]
+}
+plot(found.bugs, type='l')
+b80 = max(found.bugs)*0.8
+sum(found.bugs<b80)/length(found.bugs)
+
+[1] 0.4
+(C) 2007-2024 Hirohisa AMAN
+
+少し改善
+された結果
+になった
+58
+
+改善された結果（かいぜんされたけっか）: improved outcome
+
+58
+
+他にもいろいろな予測モデルがある
+ ロジスティック回帰モデルは基本的なモデル
+であるが，最良なモデルとは限らない
+ 他にも機械学習モデルは多くあるので，
+他のモデルを使うことでテストをより効率化
+できる可能性はある
+
+(C) 2007-2024 Hirohisa AMAN
+
+59
+
+基本的なモデル（きほんてきなモデル）: fundamental model
+機械学習モデル（きかいがくしゅうモデル）: machine learning model
+
+59
+
+[13] Exercise-3
+
+【演習３】 （宿題：homework）
+ 乱数の種を 9876 に再設定し，
+set.seed(9876)
+
+訓練データとテストデータへの分割をやり直し
+なさい
+ そして，訓練データに対して，サイクロマティッ
+ク数の閾値を 10 とした場合の再現率，適合
+率，並びに F値を答えなさい
+p13 -- p23
+を参考にしなさい
+(C) 2007-2024 Hirohisa AMAN
+
+60
+
+Set the random number seed as “set.seed(9876) ”
+Then, redo dividing dataset into the training data and the test data,
+and re-compute the recall, the precision and the F value when we use 10 as our
+threshold.
+(see pages 13—23)
+
+60
+
+[13] Exercise-4
+
+【演習４】 （宿題：homework）
+ 演習３の続きとして，SMOTEアルゴリズムを
+使ってロジスティック回帰モデルを作りなさい
+（p55 のRスクリプトでも
+set.seed(9876)
+
+と指定すること）
+ そして，テストデータに対するテストの効率を
+答えなさい
+p54 –- p58
+を参考にしなさい
+(C) 2007-2024 Hirohisa AMAN
+
+61
+
+After you did the exercise-3, build the SMOTE algorithm-based logistic
+regression model.
+Notice that you have to set the random seed as 9876 in the R script on page 55.
+Then, compute the ratio of run tests achieving 80% bug detection.
+(see pages 54—58)
+
+61
+
+宿題（homework）
+“[13] Exercise-1, 2, 3, 4” に答えなさい
+(金曜日まで）
+Finish “[13] Exercise-1, 2, 3, 4”
+by 23:59, this Friday
+next
+
+注意：quiz のスコアは成績の一部となります
+（Note: Your quiz score will be a part of your final evaluation）
+(C) 2007-2024 Hirohisa AMAN
+
+62
+
+62
+
+

@@ -1,0 +1,430 @@
+=== SoftwareTesting-01.txt: Software Testing ===
+Number of slides: 15
+  Slide 01: 自己紹介 （１／２）
+  Slide 02: 自己紹介 （２／２）
+  Slide 03: 本講義のスケジュール （第 1--4 回）
+  Slide 04: 本講義のスケジュール （第 5--8 回）
+  Slide 05: 本講義のスケジュール （第 9--12 回）
+  Slide 06: 本講義のスケジュール （第13--15回）
+  Slide 07: クイズ，演習，期末試験（すべて必須）
+  Slide 08: 演習[5]の内容
+  Slide 09: 演習[7]の内容
+  Slide 10: 演習[10], [11]の内容
+  Slide 11: 演習[14], [15] の内容
+  Slide 12: その他の回の講義
+  Slide 13: 準備しておくこと
+
+=== SoftwareTesting-02.txt: Software Testing ===
+Number of slides: 45
+  Slide 01: ソフトウェアの役割
+  Slide 02: （参考）２０００年までに流通した主な
+  Slide 03: ソフトウェア工学（Software Engineering）
+  Slide 04: ちょっと脱線…人月の話
+  Slide 05: ソフトウェアの責任は重大
+  Slide 06: ソフトウェアの特徴 （１／４）
+  Slide 07: ソフトウェアの特徴 （２／４）
+  Slide 08: ソフトウェアの特徴 （３／４）
+  Slide 09: 保守のしやすさ（保守性）の重要性
+  Slide 10: ソフトウェアの特徴 （４／４）
+  Slide 11: 再利用
+  Slide 12: ブラックボックス的な再利用
+  Slide 13: ホワイトボックス的な再利用
+  Slide 14: 【演習１】
+  Slide 15: 良いソフトウェアとは
+  Slide 16: ユーザ側の視点（１） 要求仕様の満足
+  Slide 17: ユーザ側の視点（２） 操作性
+  Slide 18: 開発者側の視点（１） コストと期間
+  Slide 19: 開発者側の視点（２） 保守性
+  Slide 20: （参考）
+  Slide 21: 10-minutes rest break
+  Slide 22: ソフトウェアの分類
+  Slide 23: 基本ソフトウェア
+  Slide 24: つまり「アプリ」
+  Slide 25: ミドルウェア
+  Slide 26: ミドルウェアの位置付け
+  Slide 27: 組込みソフトウェア
+  Slide 28: 【演習２】 組込みソフトウェアの開発や保守
+  Slide 29: ライフサイクル
+  Slide 30: ソフトウェア危機 （Software Crisis）
+  Slide 31: （１）コンピュータの進展を妨げる
+  Slide 32: （２）社会的問題へ発展の恐れ
+  Slide 33: （３）コストの増大
+  Slide 34: 「ソフトウェア工学」の誕生
+  Slide 35: 現在・将来の課題
+  Slide 36: 要求分析に関する難しさ
+  Slide 37: 再利用の難しさ
+  Slide 38: プロジェクト管理の難しさ
+  Slide 39: 見積りの難しさ
+  Slide 40: まとめ
+  Slide 41: 宿題（homework）
+  Slide 42: 【演習１】
+  Slide 43: 【演習２】（解答例）
+
+=== SoftwareTesting-03.txt: Software Testing ===
+Number of slides: 46
+  Slide 01: ソフトウェア開発の大まかな流れ
+  Slide 02: （０） 開発計画
+  Slide 03: （０） 開発計画
+  Slide 04: （０） 開発計画： 開発方法の決定
+  Slide 05: （１） 要求分析
+  Slide 06: （１） 要求分析
+  Slide 07: 【例】 掲示通知システム
+  Slide 08: 【演習１】
+  Slide 09: （２） 設計
+  Slide 10: （２－１） 外部設計
+  Slide 11: （２－２） 内部設計
+  Slide 12: 【例】 掲示通知システム
+  Slide 13: 【例】 掲示通知システム
+  Slide 14: （３） 実装（プログラミング）
+  Slide 15: 成果物
+  Slide 16: 【例】 掲示通知システム
+  Slide 17: （４） テスト
+  Slide 18: 成果物 テスト仕様書
+  Slide 19: （４） テスト
+  Slide 20: 10-minutes rest break
+  Slide 21: （５） 運用・保守
+  Slide 22: （５） 運用・保守
+  Slide 23: （補足）用語の使い分け
+  Slide 24: 【例】 掲示通知システム
+  Slide 25: 【演習２】
+  Slide 26: プロセスモデル
+  Slide 27: プロセスモデルの代表例
+  Slide 28: ウォータフォール（waterfall）モデル
+  Slide 29: ウォータフォールモデル： 特長
+  Slide 30: ウォータフォールモデル： 問題点（１）
+  Slide 31: ウォータフォールモデル： 問題点（２）
+  Slide 32: ウォータフォールモデル： 問題点（３）
+  Slide 33: ウォータフォールモデル： 問題点（４）
+  Slide 34: Ｖモデル
+  Slide 35: プロトタイピング（prototyping）
+  Slide 36: スパイラル（spiral）モデル
+  Slide 37: スパイラルモデルの基本サイクル
+  Slide 38: スパイラルモデルの直感的イメージ
+  Slide 39: その他の手法・モデル
+  Slide 40: その他の手法・モデル
+  Slide 41: まとめ
+  Slide 42: 宿題（homework）
+  Slide 43: 【演習１】 （解答例）
+  Slide 44: 【演習２】 （解答）
+
+=== SoftwareTesting-04.txt: Software Testing ===
+Number of slides: 45
+  Slide 01: テスト工程
+  Slide 02: テストの目的と内容
+  Slide 03: テストの難しさ
+  Slide 04: テストの大事さ：
+  Slide 05: 用語：
+  Slide 06: テストの例（１）：長さの変換
+  Slide 07: テストの例（２） ：三角形問題 （※有名な問題）
+  Slide 08: 三角形問題に対するテストケース例
+  Slide 09: 【演習１】
+  Slide 10: テストで重要なこと
+  Slide 11: テスト容易性（testability）
+  Slide 12: テスト容易性の向上
+  Slide 13: Vモデルでの対応
+  Slide 14: モジュール（module）
+  Slide 15: 単体テスト，結合テスト
+  Slide 16: システムテスト，受入れ・運用テスト
+  Slide 17: テストの分類
+  Slide 18: ブラックボックステスト手法（１）
+  Slide 19: 同値関係（equivalence relation）
+  Slide 20: 10-minutes rest break
+  Slide 21: 同値分割の例① （１／２）
+  Slide 22: 同値分割の例① （２／２）
+  Slide 23: 同値分割の例② （１／４）
+  Slide 24: 同値分割の例② （２／４）
+  Slide 25: 同値分割の例② （３／４）
+  Slide 26: 同値分割の例② （４／４）
+  Slide 27: 同値分割法の手順
+  Slide 28: ブラックボックステスト法（２）
+  Slide 29: なぜ条件の変わり目に着目するのか
+  Slide 30: 境界値分析法の例
+  Slide 31: 【演習２】
+  Slide 32: （参考：その他の手法）直交表を利用
+  Slide 33: 例えば，ワープロでの文字修飾で
+  Slide 34: 直交表の作り方
+  Slide 35: 直交表の作り方（つづき）
+  Slide 36: 【演習３】
+  Slide 37: ２機能の組合せに関する有効性
+  Slide 38: まとめ
+  Slide 39: 予告（Notice）
+  Slide 40: 宿題（homework）
+  Slide 41: 【演習１】 解答例
+  Slide 42: 【演習２】 解答例
+  Slide 43: 【演習３】 解答
+
+=== SoftwareTesting-06.txt: Software Testing ===
+Number of slides: 43
+  Slide 01: テストの分類
+  Slide 02: ホワイトボックステスト法
+  Slide 03: ホワイトボックステスト法（１）
+  Slide 04: テスト対象の例（１）
+  Slide 05: テスト対象の例（２）
+  Slide 06: 命令網羅の例： x = 1, y = 0
+  Slide 07: 命令網羅率 100% の例
+  Slide 08: フローチャートを描いた場合
+  Slide 09: フローチャートを描いた場合
+  Slide 10: 命令網羅率の自動測定
+  Slide 11: 重要
+  Slide 12: ホワイトボックステスト法（２）
+  Slide 13: 分岐網羅の例： x = 1, y = 0
+  Slide 14: 分岐網羅率 100% の例
+  Slide 15: フローチャートを描いた場合
+  Slide 16: フローチャートを描いた場合
+  Slide 17: 別の例でも考えてみよう
+  Slide 18: 分岐網羅率75％ （=3/4） の例
+  Slide 19: （注）プログラム中の
+  Slide 20: 10-minutes rest break
+  Slide 21: 【演習２】
+  Slide 22: 演習２ 用メモ
+  Slide 23: ホワイトボックステスト法（３）
+  Slide 24: 条件網羅率100％の例
+  Slide 25: （２）分岐網羅 C1 と
+  Slide 26: 三種類の包含関係
+  Slide 27: よくある間違い
+  Slide 28: 三種類のホワイトボックステスト
+  Slide 29: ブラックボックステストとの関係
+  Slide 30: 現実的にはブラックボックステストをや
+  Slide 31: テストの分類
+  Slide 32: ランダムテスト法
+  Slide 33: 例えば，ポアソン分布を考える
+  Slide 34: ランダムテスト法の利点・欠点
+  Slide 35: テスト法の種類と適用段階
+  Slide 36: さまざまな要求のテスト
+  Slide 37: まとめ
+  Slide 38: 宿題（homework）
+  Slide 39: 重要（Important Notice）
+  Slide 40: 【演習１】 解答：①と②で１００％
+  Slide 41: 【演習２】 解答
+
+=== SoftwareTesting-08.txt: Software Testing ===
+Number of slides: 65
+  Slide 01: テストの評価
+  Slide 02: テストの評価（１）
+  Slide 03: テストの評価（２）
+  Slide 04: どうやって「バグ総数」を知るのか
+  Slide 05: バグ数推定法① 捕獲・再捕獲法（１／４）
+  Slide 06: バグ数推定法① 捕獲・再捕獲法 （２／４）
+  Slide 07: バグ数推定法① 捕獲・再捕獲法 （３／４）
+  Slide 08: バグ数推定法① 捕獲・再捕獲法 （４／４）
+  Slide 09: 捕獲・再捕獲法の欠点
+  Slide 10: バグ数推定法②
+  Slide 11: バグ数推定法②
+  Slide 12: バグ数推定法②
+  Slide 13: ２段階エディット法の特徴
+  Slide 14: 【演習１】
+  Slide 15: バグ数推定法③
+  Slide 16: バグ数推定法③
+  Slide 17: バグ数推定法③
+  Slide 18: バグ数推定法③
+  Slide 19: バグ数推定法③
+  Slide 20: バグ数推定法④
+  Slide 21: 【演習２】 残存バグ数を予測せよ
+  Slide 22: テストの評価（３）
+  Slide 23: MTBF による評価
+  Slide 24: （ここまでの）まとめ
+  Slide 25: 10-minutes rest break
+  Slide 26: ソフトウェア信頼度成長モデル
+  Slide 27: 成長曲線（growth curve）
+  Slide 28: ソフトウェア信頼度成長モデル
+  Slide 29: バグ数の確率過程モデル
+  Slide 30: ※田栗ほか：やさしい統計入門，講談社（2007）
+  Slide 31: （参考）
+  Slide 32: （参考）
+  Slide 33: ポアソン過程（Poisson Process）
+  Slide 34: バグ数の期待値について（１/３）
+  Slide 35: バグ数の期待値について（２/３）
+  Slide 36: バグ数の期待値について（３/３）
+  Slide 37: 代表的なバグ検出数モデル：
+  Slide 38: （用語）NHPPの平均値関数と強度関数
+  Slide 39: （参考）同次ポアソン過程
+  Slide 40: 代表的な NHPP モデル
+  Slide 41: 多くの NHPP モデルで設定される仮定
+  Slide 42: 多くの NHPP モデルで設定される仮定
+  Slide 43: ①指数形ソフトウェア信頼度成長モデル
+  Slide 44: 実際に利用する場合
+  Slide 45: 【R演習】 数値例
+  Slide 46: 【R演習】 数値例：ＣＳＶ データの内容
+  Slide 47: 成長曲線当てはめの例
+  Slide 48: 【R演習】 成長曲線当てはめの例
+  Slide 49: 【R演習】
+  Slide 50: 【R演習】 成長曲線当てはめの例
+  Slide 51: ②遅延Ｓ字形ソフトウェア信頼度成長モ
+  Slide 52: ②遅延Ｓ字形ソフトウェア信頼度成長モデル
+  Slide 53: ②遅延Ｓ字形ソフトウェア信頼度成長モデル
+  Slide 54: ②遅延Ｓ字形ソフトウェア信頼度成長モデル
+  Slide 55: 【R演習】 数値例
+  Slide 56: 【R演習】 数値例：ＣＳＶ データの内容
+  Slide 57: 【R演習】 遅延Ｓ字形曲線の当てはめ
+  Slide 58: 【R演習】
+  Slide 59: 【R演習】 成長曲線当てはめの例
+  Slide 60: 【R演習】 成長曲線当てはめの例
+  Slide 61: 宿題（homework）
+  Slide 62: 【演習１】 解答
+  Slide 63: 【演習２】 解答
+
+=== SoftwareTesting-09.txt: Software Testing ===
+Number of slides: 42
+  Slide 01: プログラミングの位置付け
+  Slide 02: ソフトウェア開発 ≠ プログラミング
+  Slide 03: プログラミングで大事なこと
+  Slide 04: プログラムの書き方・作り方
+  Slide 05: （１）見やすく・分かりやすく
+  Slide 06: 変数名には意味をもたせる
+  Slide 07: 変数名，関数名での
+  Slide 08: 関数名では機能と戻り値を意識する
+  Slide 09: 【演習１】 関数名を考えよ
+  Slide 10: （２）間違いを防ぐように
+  Slide 11: （３）シンプルな構造に
+  Slide 12: 条件分岐が多くならないように
+  Slide 13: サイクロマティック数（cyclomatic number）
+  Slide 14: （４）環境に依存しないように
+  Slide 15: （５）コメント文は適切に
+  Slide 16: （６）変更しやすいように
+  Slide 17: 【演習２】 ハードコーディングについて
+  Slide 18: 10-minutes rest break
+  Slide 19: マクロを使う場合の慣例
+  Slide 20: リファクタリング（refactoring）
+  Slide 21: XP（eXtreme Programming）
+  Slide 22: XPの実践項目（プラクティス）
+  Slide 23: ①計画ゲーム
+  Slide 24: ③メタファ
+  Slide 25: ⑤テスティング
+  Slide 26: テストファーストの例
+  Slide 27: ⑥リファクタリング
+  Slide 28: 不吉なにおいの例
+  Slide 29: 【演習３】 リファクタリングを考えよ
+  Slide 30: ⑦ペア・プログラミング
+  Slide 31: ⑧共同所有
+  Slide 32: ⑩週４０時間労働
+  Slide 33: ⑫コーディング標準
+  Slide 34: （テスト ＋ プログラミング）
+  Slide 35: テスト駆動開発の特徴
+  Slide 36: まとめ
+  Slide 37: 宿題（homework）
+  Slide 38: 【演習１】 関数名を考えよ(解答例)
+  Slide 39: 【演習２】 ハードコーディングについて
+  Slide 40: 【演習３】 リファクタリングを考えよ
+
+=== SoftwareTesting-12.txt: Software Testing ===
+Number of slides: 58
+  Slide 01: 品質の概念
+  Slide 02: 品質管理
+  Slide 03: 工場での大量生産の例（１／２）
+  Slide 04: 工場での大量生産の例（２／２）
+  Slide 05: これをレポート作成に例えると
+  Slide 06: ソフトウェアの場合
+  Slide 07: 作るだけでなく保守も大事
+  Slide 08: 保守の分類
+  Slide 09: 保守の分類（１／３）
+  Slide 10: 保守の分類（２／３）
+  Slide 11: 保守の分類（３／３）
+  Slide 12: 【演習１】 是正保守と予防保守
+  Slide 13: 保守で必要なテスト： 回帰テスト
+  Slide 14: 品質管理の話題に戻ります
+  Slide 15: 総合的品質管理
+  Slide 16: 日本での TQC 活動の特徴
+  Slide 17: （１）重点管理
+  Slide 18: （２）源流管理
+  Slide 19: （３）再発防止
+  Slide 20: （４）データによる事実の把握
+  Slide 21: （５）標準化
+  Slide 22: （６） PDCA サイクル
+  Slide 23: データ分析の例：
+  Slide 24: データ分析の例：
+  Slide 25: データ分析の例：
+  Slide 26: データ分析の例：
+  Slide 27: 10-minutes rest break
+  Slide 28: 品質管理の実例
+  Slide 29: ソフトウェアの品質保証
+  Slide 30: （例）プログラミングでの品質管理
+  Slide 31: （例１）プログラムの長さ
+  Slide 32: （例２）プログラムの複雑さ
+  Slide 33: （例３）他の人でも理解できるか
+  Slide 34: ソフトウェアメトリクス
+  Slide 35: 代表的なメトリクス①
+  Slide 36: 代表的なメトリクス②
+  Slide 37: サイクロマティック数とテスト
+  Slide 38: 【演習２】
+  Slide 39: データ分析
+  Slide 40: 実際のデータを見てみる
+  Slide 41: 【R】 ＣＳＶ データの読み込み
+  Slide 42: 【R】 ＣＳＶ データの読み込み・結果
+  Slide 43: 【R】 LOC の
+  Slide 44: （参考）カーネル密度推定
+  Slide 45: 【R】 LOC のヒストグラム（続き）
+  Slide 46: メトリクス値の分布でよくある形
+  Slide 47: 対数変換： 𝑥 → log 𝑥
+  Slide 48: [12] Exercise-3
+  Slide 49: 【R】 平均値と中央値
+  Slide 50: 【R】 バグの有無で違いを見る
+  Slide 51: 【R】 バグの有無で違いを見る（LOC）
+  Slide 52: 【演習４】（宿題：homework）
+  Slide 53: まとめ
+  Slide 54: 宿題（homework）
+  Slide 55: 【演習１】 是正保守と予防保守
+  Slide 56: 【演習２】 （解答例）
+
+=== SoftwareTesting-13.txt: Software Testing ===
+Number of slides: 63
+  Slide 01: Fault-Prone モジュール分析
+  Slide 02: Fault-Prone モジュール分析の意義
+  Slide 03: フォールト（バグ）の分布に着目
+  Slide 04: パレートの原理
+  Slide 05: Rstudio を起動しなさい
+  Slide 06: 前回と同じメトリクスのデータを使う
+  Slide 07: まずは簡単な分析を
+  Slide 08: 列名
+  Slide 09: 要約統計量でも比較
+  Slide 10: メトリクスの閾値を考える
+  Slide 11: データセットを分割
+  Slide 12: ランダムに振り分ける
+  Slide 13: シャッフル後のデータを分割
+  Slide 14: （例）サイクロマティック数の閾値を10に
+  Slide 15: （例）サイクロマティック数の閾値を10に
+  Slide 16: （例）サイクロマティック数の閾値を10に
+  Slide 17: （例）サイクロマティック数の閾値を10に
+  Slide 18: 再現率と適合率
+  Slide 19: （例）サイクロマティック数の閾値を10に
+  Slide 20: F値
+  Slide 21: （参考）調和平均の例
+  Slide 22: （例）サイクロマティック数の閾値を10に
+  Slide 23: [13] Exercise-1
+  Slide 24: F 値の計算を行う関数（１／５）
+  Slide 25: F 値の計算を行う関数（２／５）
+  Slide 26: F 値の計算を行う関数（３／５）
+  Slide 27: F 値の計算を行う関数（４／５）
+  Slide 28: F 値の計算を行う関数（５／５）
+  Slide 29: 作成した関数を使う
+  Slide 30: テストデータで検証
+  Slide 31: 10-minutes rest break
+  Slide 32: テストの優先順位付け
+  Slide 33: サイクロマティック数の大きい順にテスト
+  Slide 34: バグの検出数を累積する
+  Slide 35: 累積バグ検出数をグラフで表す
+  Slide 36: 80% のバグをどれだけ早く見つけたか
+  Slide 37: [13] Exercise-2
+  Slide 38: 複数のメトリクスを使った予測
+  Slide 39: １つ困ったことが．．．
+  Slide 40: ロジット変換
+  Slide 41: 目的変数 y を 𝑝 のロジット変換に
+  Slide 42: ロジスティック回帰モデルの別表現
+  Slide 43: R でロジスティック回帰モデルを作る
+  Slide 44: 予測結果の取得
+  Slide 45: 確率の高い順にテスト
+  Slide 46: バグの検出数を累積する
+  Slide 47: 累積バグ検出数をグラフで表す
+  Slide 48: 80% のバグをどれだけ早く見つけたか
+  Slide 49: なぜ性能が良くならなかったのか？
+  Slide 50: どうやって対処するか？
+  Slide 51: アンダーサンプリングと
+  Slide 52: SMOTE アルゴリズム
+  Slide 53: SMOTE アルゴリズムで訓練データを
+  Slide 54: SMOTE アルゴリズムで訓練データを
+  Slide 55: SMOTE アルゴリズムで訓練データを
+  Slide 56: SMOTE アルゴリズムによる
+  Slide 57: テストの効率を評価
+  Slide 58: 他にもいろいろな予測モデルがある
+  Slide 59: [13] Exercise-3
+  Slide 60: [13] Exercise-4
+  Slide 61: 宿題（homework）

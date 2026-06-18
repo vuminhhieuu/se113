@@ -1,0 +1,1586 @@
+ソフトウェアテスト
+[6] ホワイトボックステスト
+Software Testing
+[6] White Box Testing Techniques
+あまん ひろひさ
+
+阿萬 裕久（AMAN Hirohisa）
+aman@ehime-u.ac.jp
+
+(C) 2007-2024 Hirohisa AMAN
+
+1
+
+1
+
+テストの分類
+ ブラックボックステスト
+
+第4回で説明，第５回に演習
+
+プログラムの中身は見ないもの（ブラックボックス）と
+して，仕様に基づいた動作テストを行う
+
+ ホワイトボックステスト
+プログラムの内部構造（主にフローチャート）に基づ
+いた動作テストを行う
+
+ ランダムテスト
+テストケースをランダムに（無作為に）作成して動作
+テストを行う
+(C) 2007-2024 Hirohisa AMAN
+
+2
+
+ブラックボックステスト：black box testing
+仕様に基づいた（しようにもとづいた）：based on the specification
+ホワイトボックステスト：white box testing
+内部構造（ないぶこうぞう）：internal structure
+フローチャート：flowchart
+ランダムテスト：random testing
+無作為に（むさくいに）：at random
+
+2
+
+ホワイトボックステスト法
+ 仕様ではなくソースプログラムの構造（中身）
+に注目してテストケースを設計する方法
+ 要求仕様に沿ったテストではない
+ ソースプログラムでの構造の複雑さ
+（条件の組合せ等）に対処するもの
+ ブラックボックステストを補足するテスト
+
+(C) 2007-2024 Hirohisa AMAN
+
+3
+
+構造（こうぞう）：structure
+中身（なかみ）：contents
+構造の複雑さ（ふくざつさ）：structural complexity
+条件（条件）の組合せ（くみあわせ）：combination of conditions
+対処する（たいしょする）：deal with, address
+補足する（ほそくする）テスト：supplemental tests, additional tests
+
+3
+
+ホワイトボックステスト法（１）
+命令網羅法
+ すべての命令文を１回以上実行する
+ １個のテストケース（実行パス）だけでは無理な場
+合もある
+ しかし，異なるテストケースをいくつか実行し，そ
+の集合を考えれば網羅は可能
+ 実行できた命令の割合を命令網羅率という
+ これを C0 ともいう
+
+(C) 2007-2024 Hirohisa AMAN
+
+4
+
+命令網羅法（めいれいもうらほう）：statement coverage method
+命令文（めいれいぶん）：statement
+集合（しゅうごう）：set, collection
+割合（わりあい）：rate
+
+4
+
+テスト対象の例（１）
+void foo(int x){
+int sum, n;
+sum = 0;
+for ( n = 1; n < x; n++ ){
+sum += n;
+}
+printf("%d∖n", sum);
+}
+
+【入力】
+引数 x
+【出力】
+printf で出力される値
+
+x > 1 ならば，すべての命令を実行できる
+（命令網羅率=100%）
+テストケースの例
+入力 x = 2，出力 sum = 1
+(C) 2007-2024 Hirohisa AMAN
+
+5
+
+引数（ひきすう）：arguments
+すべての命令（めいれい）: all statements
+実行（じっこう）: execution
+命令網羅率（めいれいもうらりつ）: statement coverage
+
+5
+
+テスト対象の例（２）
+void foo(int x, int y){
+int sum, n;
+sum = 0;
+for ( n = 0; n < x; n++ ){
+sum += n;
+}
+if ( sum < y ){
+printf("%d∖n", sum);
+}
+else{
+printf("%d∖n", y);
+}
+}
+
+【入力】
+引数 x, y
+【出力】
+printf で出力される値
+
+(C) 2007-2024 Hirohisa AMAN
+
+6
+
+引数（ひきすう）：arguments
+
+6
+
+命令網羅の例： x = 1, y = 0
+ソースコード
+
+実行
+
+void foo(int x, int y){
+
+---
+
+int sum, n;
+
+○
+
+sum = 0;
+
+○
+
+for ( n = 0; n < x; n++ ){
+
+○
+○
+
+sum += n;
+}
+
+---
+
+if ( sum < y ){
+
+○
+
+printf("%d∖n", sum);
+
+☓
+
+}
+
+---
+
+else{
+
+---
+
+printf("%d∖n", y);
+}
+}
+
+○
+-----
+
+命令網羅率（C0）
+6
+≒ 85.7%
+7
+
+← sum = 0 なので
+【注意】
+あらかじめ「どれを実行
+可能な命令として数える
+か」を定義しておく必要
+がある
+
+(C) 2007-2024 Hirohisa AMAN
+
+7
+
+実行可能な命令（じっこうかのうなめいれい）：executable statement
+定義（ていぎ）: define
+
+7
+
+命令網羅率 100% の例
+x=1, y=0
+
+x=1, y=1
+
+total
+
+---
+
+---
+
+---
+
+int sum, n;
+
+○
+
+○
+
+○
+
+sum = 0;
+
+○
+
+○
+
+○
+
+for ( n = 0; n < x; n++ ){
+
+○
+
+○
+
+○
+
+○
+
+○
+
+○
+
+}
+
+---
+
+---
+
+---
+
+if ( sum < y ){
+
+○
+
+○
+
+○
+
+☓
+
+○
+
+○
+
+}
+
+---
+
+---
+
+---
+
+else{
+
+---
+
+---
+
+---
+
+○
+
+☓
+
+○
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+ソースコード
+void foo(int x, int y){
+
+sum += n;
+
+printf("%d∖n", sum);
+
+printf("%d∖n", y);
+}
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+8
+
+命令網羅率（めいれいもうらりつ）：statement coverage
+
+8
+
+フローチャートを描いた場合
+テストケース① x = 1, y = 0
+START
+
+一部の命令が
+実行されていない
+
+sum = 0
+n=0
+
+n<x
+n++
+
+sum < y
+F
+
+F
+
+T
+sum 出力
+
+y 出力
+
+T
+sum += n
+END
+(C) 2007-2024 Hirohisa AMAN
+
+9
+
+9
+
+フローチャートを描いた場合
+テストケース② x = 1, y = 1
+START
+
+sum = 0
+n=0
+
+n<x
+n++
+
+sum < y
+F
+
+F
+
+テストケース①で
+実行されなかった
+命令をカバー
+
+T
+sum 出力
+
+y 出力
+
+T
+sum += n
+END
+(C) 2007-2024 Hirohisa AMAN
+
+10
+
+10
+
+命令網羅率の自動測定
+ 自分で命令の実行をチェックして数えるのは
+簡単な作業ではない
+ すべての命令について，それを実行したかど
+うかを監視すればよい
+コンパイラ gcc にはそのためのオプションがあり，
+gcov というツールと一緒に使えば自動的にチェック
+できる
+来週の演習でこれを使用する
+(C) 2007-2024 Hirohisa AMAN
+
+11
+
+命令（めいれい）の実行（じっこう）: execution of statement
+簡単（かんたん）な作業（さぎょう）ではない: it is not an easy task
+自動測定（じどうそくてい）: automatic measurement
+監視（かんし）する: monitor
+Note: Compiler “gcc” has the option for supporting the statement execution
+monitoring, and you can check them using the gcc-related tool, “gcov”.
+(You will learn how to use the tool next week’s exercise)
+
+11
+
+重要
+次回はホワイトボックステスト
+の演習(Exercise)を⾏います
+全員 PC を持ってくること．
+そして，gcc と gcov が必要なので，
+必ずインストールしておくこと．
+
+(C) 2007-2024 Hirohisa AMAN
+
+12
+
+Notice: all students must use your PC in the next week’s exercise.
+You must install “gcc” and “gcov“ on your PC before the exercise;
+When you install “gcc”, the coverage checking tool “gcov” will also be installed
+automatically.
+
+12
+
+ホワイトボックステスト法（２）
+分岐網羅法
+ すべての条件分岐（if 文, while 文, for 文）
+において，True（真）となる場合と False（偽）
+となる場合をそれぞれ１回以上実行する
+ やはり，複数のテストケースの集合でもって網羅
+できればよい
+ 全条件の「T」と「F」を経験した割合を分岐網羅率
+という
+ これを C1 ともいう
+(C) 2007-2024 Hirohisa AMAN
+
+13
+
+分岐網羅法（ぶんきもうらほう）：branch coverage method
+条件分岐（じょうけんぶんき）：conditional branch
+真（しん）：true
+偽（ぎ）：false
+テストケースの集合（しゅうごう）：set of test cases
+全条件（ぜんじょうけん）の T と F を経験（けいけん）した割合：the rate of experienced
+(executed) T and F to the all conditions
+
+13
+
+分岐網羅の例： x = 1, y = 0
+ソースコード
+
+実行
+
+T, F
+
+void foo(int x, int y){
+
+---
+
+---
+
+int sum, n;
+
+○
+
+---
+
+sum = 0;
+
+○
+
+---
+
+for ( n = 0; n < x; n++ ){
+
+○
+
+T
+
+○
+
+---
+
+}
+
+---
+
+---
+
+if ( sum < y ){
+
+○
+
+F
+
+☓
+
+---
+
+}
+
+---
+
+---
+
+else{
+
+---
+
+---
+
+○
+
+---
+
+---
+
+---
+
+---
+
+---
+
+sum += n;
+
+printf("%d∖n", sum);
+
+printf("%d∖n", y);
+}
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+F
+
+分岐網羅率(C1)
+3
+75%
+4
+
+14
+
+14
+
+分岐網羅率 100% の例
+x=1, y=0
+
+x=1, y=1
+
+total
+
+---
+
+---
+
+---
+
+int sum, n;
+
+---
+
+---
+
+---
+
+sum = 0;
+
+---
+
+---
+
+---
+
+ソースコード
+void foo(int x, int y){
+
+for ( n = 0; n < x; n++ ){
+sum += n;
+}
+
+T
+
+F
+
+F
+
+T
+
+F
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+F
+
+if ( sum < y ){
+
+T
+
+T
+
+F
+
+---
+
+---
+
+---
+
+}
+
+---
+
+---
+
+---
+
+else{
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+printf("%d∖n", sum);
+
+printf("%d∖n", y);
+}
+}
+
+T
+
+(C) 2007-2024 Hirohisa AMAN
+
+15
+
+分岐網羅率（ぶんきもうらりつ）：branch coverage
+
+15
+
+フローチャートを描いた場合
+テストケース① x = 1, y = 0
+START
+TとFの
+両方を経験
+
+F のみ
+を経験
+
+n=0
+
+n<x
+n++
+
+そのため，
+分岐網羅率
+(C1)は 3/4
+
+sum = 0
+
+sum < y
+F
+
+F
+
+T
+sum 出力
+
+y 出力
+
+T
+sum += n
+END
+(C) 2007-2024 Hirohisa AMAN
+
+16
+
+16
+
+フローチャートを描いた場合
+テストケース② x = 1, y = 1
+テストケース①で
+実行されなかった
+「T」側をカバー
+
+START
+
+sum = 0
+n=0
+
+n<x
+n++
+
+sum < y
+F
+
+F
+
+T
+sum 出力
+
+y 出力
+
+T
+sum += n
+END
+(C) 2007-2024 Hirohisa AMAN
+
+17
+
+17
+
+別の例でも考えてみよう
+ パスワードの簡易的なセキュリティチェックを
+行うプログラムを考える
+【チェック項目】
+ パスワードの長さは6文字以上になっているか？
+ パスワードがユーザ名と同じになっていないか？
+
+(C) 2007-2024 Hirohisa AMAN
+
+18
+
+簡易的な（かんいてきな）：simplified
+
+18
+
+分岐網羅率75％ （=3/4） の例
+テストケース
+
+START
+
+T
+
+パスワード長
+>= 6
+
+①
+③
+
+F
+
+F
+
+No 出力
+
+（ユーザ名，パスワード）
+① （"taro", ""）
+② （"taro", "foobar"）
+③ （"taro", "taro"）
+
+②
+
+パスワード
+!= ユーザ名
+
+②
+
+T
+OK 出力
+
+END
+
+パスワード長で6未満と
+6以上があり，ユーザ名
+とパスワードが違うもの
+と同じものとがあるが，
+網羅できていない
+
+(C) 2007-2024 Hirohisa AMAN
+
+19
+
+パスワード長（ちょう）：length of password
+6未満（6みまん）：less than 6
+6以上（6いじょう）：greater than or equal to 6
+
+19
+
+（注）プログラム中の
+
+} は命令として数えない
+【演習１】
+命令網羅率と分岐網羅率を計算せよ
+
+ 右のコードについて if ( n < 0 ){
+n *= ‐1;
+２つのテストケースを
+}
+実行した
+sum = 0;
+ (n, limit)
+= (2, 1), (-2, 0)
+
+ この場合の
+命令網羅率（C0）と
+分岐網羅率（C1）を
+計算せよ
+
+for ( i = 0; i < n; i++ ){
+sum += i;
+if ( sum > limit ){
+sum = 0;
+}
+}
+printf("%d∖n", sum);
+
+(C) 2007-2024 Hirohisa AMAN
+
+20
+
+“}” は命令（めいれい）として数えない（かぞえない）：do not count “}” as a statement
+
+20
+
+10-minutes rest break
+
+１０分休憩
+(C) 2007-2024 Hirohisa AMAN
+
+22
+
+22
+
+【演習２】
+分岐網羅率を計算せよ
+ 右の関数を
+is_prime(1);
+is_prime(2);
+
+と呼出してテスト
+した場合の
+分岐網羅率（C1）
+を計算せよ
+
+（注） return 文を実行
+すると，その時点で関数
+が終了する点に注意せよ
+
+int is_prime(int n){
+int k;
+if ( n < 2 ){
+return 0;
+}
+for ( k = 2; k < n; k++ ){
+if ( n % k == 0 ){
+return 0;
+}
+}
+return 1;
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+23
+
+注（ちゅう） = 注意（ちゅうい）： notice, note
+return 文（ぶん）を実行（じっこう）すると，その時点（じてん）で関数（かんすう）が終了（
+しゅうりょう）する：the function exits right after the return statement execution
+関数を呼出す（よびだす）：call the function
+
+23
+
+演習２ 用メモ
+
+n=1, n=2 それぞれについて，
+実行の有無を確認しながら，
+条件の T, F をメモしていくとよい
+
+n=1
+実行 条件
+
+n=2
+実行 条件
+
+total
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+}
+
+---
+
+---
+
+---
+
+return 1;
+
+---
+
+---
+
+---
+
+ソースコード
+int k;
+if ( n < 2 ){
+return 0;
+}
+for ( k = 2; k < n; k++ ){
+if ( n % k == 0 ){
+return 0;
+}
+
+(C) 2007-2024 Hirohisa AMAN
+
+24
+
+24
+
+ホワイトボックステスト法（３）
+条件網羅法
+ すべての条件分岐について，T・Fの組合わせ
+を網羅できるよう実行する
+ 例えば，２つの条件分岐があったとすると
+(F, F), (F,T), (T,F), (T,T)
+
+最悪の場合，
+のすべてをテストする
+テストの計算量は
+ これらを実行できた割合を
+O(2n)
+条件網羅率といい，
+C2 ともいう
+ ただし，実行不可能な組合せは無視する
+(C) 2007-2024 Hirohisa AMAN
+
+26
+
+条件網羅法（じょうけんもうらほう）：condition coverage method
+T/F の組合せ（くみあわせ）を網羅（もうら）：cover all combinations of True and False
+実行不可能（じっこうふかのう）：infeasible
+無視（むし）する：omit
+最悪（さいあく）の場合（ばあい）：the worst case
+計算量（けいさんりょう）：computational complexity
+
+26
+
+条件網羅率100％の例
+START
+
+組合せ
+
+F
+
+ユーザ名 同
+とパス
+ワード 違
+
+T
+
+パスワード長
+>= 6
+F
+
+パスワード
+!= ユーザ名
+
+No 出力
+
+T
+OK 出力
+
+END
+
+パスワード長
+<6
+>= 6
+ー
+
+②
+
+①
+
+③
+
+テストケース
+（ユーザ名，パスワード）
+① （"taro", ""）
+② （"momotaro", "momotaro"）
+③ （"taro", "foobar"）
+
+(C) 2007-2024 Hirohisa AMAN
+
+27
+
+同 = 同じ（おなじ）：same
+違 = 違う（ちがう）：different
+
+27
+
+（２）分岐網羅 C1 と
+（３）条件網羅 C2 の違い
+T
+
+x>0
+F
+
+処理A
+処理B
+T
+
+y>0
+F
+
+テストケース
+① x = 1, y = 1
+
+② x = 0, y = 0
+
+（２）分岐網羅率
+= 100%
+
+（３）条件網羅率
+= 50%
+
+T F
+x>0 ① ②
+y>0 ① ②
+
+x>0 y>0
+② F
+F
+F
+T
+T
+F
+① T
+T
+
+処理C
+処理D
+
+(C) 2007-2024 Hirohisa AMAN
+
+28
+
+28
+
+三種類の包含関係
+ C2:100%
+⇒ C1:100%
+ C1:100%
+⇒ C0:100％
+
+C2:100%
+
+C1:100%
+
+(C) 2007-2024 Hirohisa AMAN
+
+C0:100%
+
+29
+
+包含関係（ほうがんかんけい）：inclusion relation
+
+29
+
+よくある間違い
+ 「C1:100% ⇒ C0:100％」ということは
+「C1 ≦ C0」が成り立つのではないか？
+誤り
+（例）
+
+T
+
+この命題は，あくまでも網羅率
+100% の場合を言っているだ
+けで他の場合については保証
+されない
+
+x>0
+F
+
+命令A
+
+命令B
+
+左の条件が偽（F）の場合，
+C1 = 1/2 = 50%
+C0 = 1/3 ≒ 33.3%
+
+(C) 2007-2024 Hirohisa AMAN
+
+30
+
+命題（めいだい）：proposition
+網羅率（もうらりつ）100%の場合（ばあい）を言っているだけ：it mentions only the case
+of 100% coverage
+他（ほか）の場合については保証（ほしょう）されない： it gives no assurance regarding
+the other cases
+
+30
+
+三種類のホワイトボックステスト
+ 命令網羅（C0）は容易に実現できる
+ 分岐網羅（C1）はやや複雑だが，大規模でな
+い限り網羅率を高めることはできる（ただし，
+条件分岐が多くなると厳しくなる）
+ 条件網羅（C2）は大規模・複雑になると実現
+可能性はかなり厳しくなる
+例えばスマートフォンの状態遷移を考えると，各画
+面でタップできるアイコンの個数だけ分岐がある
+ので，組合せ総数は爆発的に増えていく
+(C) 2007-2024 Hirohisa AMAN
+
+31
+
+容易に（よういに）：easy
+複雑（ふくざつ）：complex
+大規模（だいきぼ）：large scale
+厳しい（きびしい）：hard
+状態遷移（じょうたいせんい）：state transition
+タップ：tap
+組合せ総数（くみあわせそうすう）：total number of combinations
+爆発的（ばくはつてき）に増える：explode
+
+31
+
+ブラックボックステストとの関係
+ ホワイトボックステストは，同値分割法といった
+ブラックボックステストに比べると弱い
+ そもそも要求仕様通りかどうかをテストしていない
+ しかし，ブラックボックステストで見落とされがちな
+「条件の複雑な組合せ」をチェックできる
+ また，（仕様ではなく）プログラムに起因する問題
+があるかもしれない
+ブラックボックステストを補強するという働き
+
+(C) 2007-2024 Hirohisa AMAN
+
+32
+
+要求仕様（ようきゅうしよう）通り（どおり）かどうか：whether it satisfies the requirements
+specification or not
+見落とされがち（みおとされがち）: be likely to be overlooked, missed
+プログラムに起因（きいん）する問題（もんだい）：problem caused by the program
+補強する（ほきょうする）：support, reinforce
+
+32
+
+現実的にはブラックボックステストをや
+った上で網羅率（C0, C1）を気にする
+ 仕様を満たしているか確認するのは当然必要
+なのでブラックボックステストによりいくつかの
+テストケースを実行する
+ その際に命令網羅率，分岐網羅率を気にする
+ことで，ブラックボックステストで気が付かなか
+ったチェックの漏れを無くす
+ 最も基本なのは命令網羅率（C0）であり，これが
+100% になっていない場合，つまり，実行されな
+い命令があるようではダメ
+(C) 2007-2024 Hirohisa AMAN
+
+33
+
+気にする：pay attention to
+漏れ（もれ）: overlooking
+
+33
+
+テストの分類
+ ブラックボックステスト
+プログラムの中身は見ないもの（ブラックボックス）と
+して，仕様に基づいた動作テストを行う
+
+ ホワイトボックステスト
+プログラムの内部構造（主にフローチャート）に基づ
+いた動作テストを行う
+
+ ランダムテスト
+テストケースをランダムに（無作為に）作成して動作
+テストを行う
+(C) 2007-2024 Hirohisa AMAN
+
+34
+
+ランダムテスト法
+ 入力データをランダム（無作為）に作成
+する方法
+ どのような確率分布に従ってランダムデー
+タを発生させるか，考慮すべき場合もある
+正規分布
+
+ポアソン分布
+
+(C) 2007-2024 Hirohisa AMAN
+
+ランダムテスト：random testing
+確率分布（かくりつぶんぷ）：probability distribution
+正規分布（せいきぶんぷ）：normal distribution
+ポアソン分布（ポアソンぶんぷ）：Poisson distribution
+一様分布（いちようぶんぷ）：uniform distribution
+
+一様分布
+
+35
+
+例えば，ポアソン分布を考える
+ サーバへリクエストが送られてくる場合
+そのような状況をシミュレーショ
+ンする場合，単位時間における
+リクエスト件数はポアソン分布で
+モデル化できる
+
+発生確率
+
+ポアソン分布
+
+ランダムなデータとはいえ，
+現実に即したテストができる
+リクエスト件数
+
+(C) 2007-2024 Hirohisa AMAN
+
+サーバへリクエストが送られてくる：requests are sent to a server
+単位時間（たんいじかん）：unit time
+リクエスト件数（リクエストけんすう）：number of requests
+現実に即した（げんじつにそくした）：realistic, close-to-reality
+
+36
+
+ランダムテスト法の利点・欠点
+ 利点
+ 多数のテストケースを自動的に生成できる
+ テスト設計者，開発者が思いつかないよう
+なテストケースが見つかることもある
+ 欠点
+ 仕様に従ったテストができるわけではない
+ テストケース数の割に網羅率は低い
+(C) 2007-2024 Hirohisa AMAN
+
+37
+
+利点（りてん）：pros
+欠点（けってん）：cons
+自動的（じどうてき）に生成（せいせい）する：automatically generate
+テスト設計者（テストせっけいしゃ）：test designer
+開発者（かいはつしゃ）：developer
+思いつかない（おもいつかない）：not come up with
+テストケース数の割（わり）に網羅率（もうらりつ）は低い（ひくい）：produce a low
+coverage for the number of test cases
+
+テスト法の種類と適用段階
+ ブラックボックステスト法
+単体テストからシステムテストまで幅広く使える
+
+ ホワイトボックステスト法
+単体テスト・（小規模な）結合テストが限界
+（システム全体の制御フローを網羅するのは難しい）
+
+ ランダムテスト法
+さまざまな入力パターンを試すことで想定外のミスが
+無いか確認する
+(C) 2007-2024 Hirohisa AMAN
+
+38
+
+幅広く使える（はばひろくつかえる）：broadly applicable to
+システム全体（ぜんたい）の制御フロー（せいぎょフロー）を網羅（もうら）するのは難しい
+（むつかしい）：it is hard to cover the all control flows of the whole system
+さまざまな入力パターン：various input patterns
+想定外（そうていがい）のミス：unexpected error
+
+さまざまな要求のテスト
+ これまで紹介した手法は主に入出力の正しさ
+をテストするもの
+ しかし実際には他にもいろんなテストが必要
+いろいろな想定が必要
+（知識や経験も大事）
+
+例えば，
+ 性能テスト（応答時間，処理速度）
+ 記憶域テスト（必要とされるメモリやハードディスク
+の容量）
+ ストレステスト（過負荷状態でのテスト）
+(C) 2007-2024 Hirohisa AMAN
+
+いろいろな想定（そうてい）：various assumption
+知識（ちしき）：knowledge
+経験（けいけん）：experience
+性能（せいのう）：performance
+応答時間（おうとうじかん）：response time
+処理速度（しょりそくど）：processing speed
+記憶域（きおくいき）：storage
+容量（ようりょう）：volume
+過負荷状態（かふかじょうたい）：overload state
+
+39
+
+まとめ
+ ホワイトボックステスト：実行パスの網羅性
+ 命令網羅（C0）： 全ての命令を実行
+ 分岐網羅（C1）： 全ての分岐で T と F を実行
+ 条件網羅（C2）： 全ての分岐の組合せで T と F を
+実行
+
+ ランダムテスト： 入力データをランダムに発生
+ 他にも，負荷をかけて動作させるといったことも
+大事
+(C) 2007-2024 Hirohisa AMAN
+
+40
+
+実行パス（じっこうパス）：execution path
+全ての命令（すべてのめいれい）を実行（じっこう）：execute all statements
+全ての分岐（すべてのぶんき）で T と F を実行：execute both True and False cases
+for all branches
+全ての分岐の組合せで T と F を実行：execute all combinations of True and False
+cases for all branches
+負荷（ふか）をかけて動作（どうさ）させる：operate the system with putting a load on it
+
+40
+
+宿題（homework）
+
+“[06] quiz” に答えなさい
+（今週の金曜日まで）
+Answer “[06] quiz”
+by this Friday 23:59
+注意：quiz のスコアは成績の一部となります
+（Note: Your quiz score will be a part of your final evaluation）
+(C) 2007-2024 Hirohisa AMAN
+
+41
+
+41
+
+重要（Important Notice）
+
+来週は演習を行います．
+全員 PC が必要であり，gcc
+と gcov も必要です．
+Next week’s lecture is an exercise.
+You all must do exercises on your PC.
+Install gcc and gcov on your PC
+before the lesson.
+(C) 2007-2024 Hirohisa AMAN
+
+42
+
+42
+
+【演習１】 解答：①と②で１００％
+テストケース
+START
+
+（n, limit） =
+① （2, 1）
+② （-2, 0）
+
+i=0
+F
+
+n<0
+
+① ②
+
+i<n
+
+T
+
+n *= -1
+
+①
+
+F
+
+sum 出力
+sum = 0
+
+T
+sum += i
+
+i++
+
+①
+sum > limit
+T
+
+F
+①
+
+②
+
+sum = 0
+END
+(C) 2007-2024 Hirohisa AMAN
+
+21
+
+21
+
+【演習２】 解答
+
+分岐網羅率(C1)
+3
+50%
+6
+
+ソースコード
+
+n=1
+実行 条件
+
+n=2
+実行 条件
+
+total
+
+int k;
+
+○
+
+---
+
+---
+
+---
+
+T
+
+○
+○
+
+if ( n < 2 ){
+
+○
+
+return 0;
+
+○
+
+---
+
+☓
+
+---
+
+---
+
+---
+
+---
+
+F
+
+F
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+}
+for ( k = 2; k < n; k++ ){
+if ( n % k == 0 ){
+return 0;
+
+☓
+
+○
+
+☓
+
+☓
+
+☓
+
+}
+}
+return 1;
+
+☓
+
+---
+
+---
+
+(C) 2007-2024 Hirohisa AMAN
+
+☓
+
+○
+
+F
+
+T
+
+F
+
+25
+
+25
+
+

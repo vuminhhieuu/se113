@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE113 — Kiểm chứng phần mềm | Ôn tập & Phòng lab thi</title>
+<style>
+/* ============================================================
+   THEME: Academic Clean
+   ============================================================ */
+:root {
+  --bg: #fafaf7;
+  --bg-elev: #ffffff;
+  --bg-soft: #f1efe8;
+  --text: #1e2433;
+  --text-soft: #5b6478;
+  --text-muted: #8a93a6;
+  --border: #e3e0d4;
+  --border-strong: #c8c4b3;
+  --accent: #0f4c75;
+  --accent-soft: #d6e4f0;
+  --accent-light: #eef4fa;
+  --teal: #1b6b78;
+  --gold: #b08820;
+  --success: #2d7a4a;
+  --success-soft: #e1f0e7;
+  --danger: #b53a3a;
+  --danger-soft: #f5e1e1;
+  --warning: #c47a1c;
+  --warning-soft: #faecd6;
+  --code-bg: #f5f3eb;
+  --code-text: #2a3142;
+  --code-keyword: #0f4c75;
+  --code-string: #2d7a4a;
+  --code-comment: #8a93a6;
+  --shadow-sm: 0 1px 2px rgba(20, 30, 50, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 30, 50, 0.08);
+  --shadow-lg: 0 12px 32px rgba(20, 30, 50, 0.12);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-serif: 'Georgia', 'Iowan Old Style', 'Cambria', 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Hiragino Sans', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Cascadia Mono', 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+  --font-jp: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #161922;
+  --bg-elev: #1e2230;
+  --bg-soft: #252a3a;
+  --text: #e6e8ef;
+  --text-soft: #b1b6c7;
+  --text-muted: #7a8093;
+  --border: #2c3142;
+  --border-strong: #3d4358;
+  --accent: #6bb1e0;
+  --accent-soft: #1f3a52;
+  --accent-light: #1a2c3e;
+  --teal: #4dc4d4;
+  --gold: #d4a838;
+  --success: #6fcc8f;
+  --success-soft: #1f3a2a;
+  --danger: #e07a7a;
+  --danger-soft: #3d2222;
+  --warning: #e8b566;
+  --warning-soft: #3a2e1a;
+  --code-bg: #11141d;
+  --code-text: #d5d9e3;
+  --code-keyword: #6bb1e0;
+  --code-string: #6fcc8f;
+  --code-comment: #7a8093;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 { font-size: 2.4rem; margin: 0 0 1.5rem; }
+h2 {
+  font-size: 1.85rem;
+  margin: 2.5rem 0 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  color: var(--accent);
+}
+h3 { font-size: 1.35rem; margin: 1.8rem 0 0.8rem; color: var(--teal); }
+h4 { font-size: 1.1rem; margin: 1.3rem 0 0.6rem; }
+
+p { margin: 0.7rem 0; }
+ul, ol { padding-left: 1.5rem; margin: 0.8rem 0; }
+li { margin: 0.3rem 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: 1.55;
+  margin: 1rem 0;
+}
+pre code { background: none; border: none; padding: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  background: var(--bg-elev);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.95em;
+}
+th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+th {
+  background: var(--bg-soft);
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 2px solid var(--border-strong);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--accent-light); }
+
+blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-light);
+  padding: 0.8rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-soft);
+}
+
+hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+.jp { font-family: var(--font-jp); }
+
+/* Memo card */
+.memo {
+  background: linear-gradient(135deg, var(--warning-soft), transparent);
+  border-left: 4px solid var(--warning);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1rem 0;
+}
+.memo::before {
+  content: "ℹ Ghi nhớ ";
+  color: var(--warning);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.danger-note {
+  background: linear-gradient(135deg, var(--danger-soft), transparent);
+  border-left: 4px solid var(--danger);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1rem 0;
+}
+.danger-note::before {
+  content: "⚠ Cảnh báo ";
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.success-note {
+  background: linear-gradient(135deg, var(--success-soft), transparent);
+  border-left: 4px solid var(--success);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1rem 0;
+}
+
+/* ============================================================
+   VIEW SYSTEM
+   ============================================================ */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.topbar .brand-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  color: white;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.topbar .actions { display: flex; gap: 0.5rem; align-items: center; }
+
+.iconbtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.iconbtn:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+.iconbtn svg { width: 18px; height: 18px; }
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.btn.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.btn.primary:hover { background: var(--teal); border-color: var(--teal); color: white; }
+.btn.success { background: var(--success); border-color: var(--success); color: white; }
+.btn.success:hover { background: var(--success); opacity: 0.9; color: white; }
+.btn.danger-outline { color: var(--danger); border-color: var(--danger); }
+.btn.danger-outline:hover { background: var(--danger); color: white; }
+.btn.lg { padding: 0.85rem 1.6rem; font-size: 1rem; }
+
+/* ============================================================
+   HOME VIEW
+   ============================================================ */
+.home-hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2rem;
+  text-align: center;
+}
+.home-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.78rem;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.home-hero h1 {
+  font-size: 2.8rem;
+  margin: 0 0 0.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.home-hero .lead {
+  font-size: 1.15rem;
+  color: var(--text-soft);
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.home-cards {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.card .card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.card .card-icon svg { width: 26px; height: 26px; }
+.card h3 { margin: 0 0 0.4rem; color: var(--text); }
+.card p { color: var(--text-soft); font-size: 0.95rem; margin: 0 0 1rem; flex-grow: 1; }
+.card .card-meta { font-size: 0.82rem; color: var(--text-muted); }
+
+.home-stats {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.stat {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  text-align: center;
+}
+.stat .num {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat .lbl { font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem; }
+
+/* ============================================================
+   STUDY VIEW
+   ============================================================ */
+.study-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 56px);
+}
+.study-sidebar {
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  padding: 1.2rem 0.8rem;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.study-sidebar .toc-search {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.study-sidebar .toc-search:focus { outline: none; border-color: var(--accent); }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item { margin: 0.1rem 0; }
+.toc-link {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  color: var(--text-soft);
+  font-size: 0.93rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+}
+.toc-link:hover { background: var(--accent-light); color: var(--accent); text-decoration: none; }
+.toc-link.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.toc-link.sub {
+  padding-left: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.study-content {
+  padding: 2rem 3rem 5rem;
+  max-width: 920px;
+}
+.study-content section { scroll-margin-top: 70px; }
+
+/* ============================================================
+   QUIZ SELECT VIEW
+   ============================================================ */
+.quiz-select-wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 2rem; }
+.quiz-select-wrap h1 { text-align: center; }
+.quiz-select-wrap .lead { text-align: center; color: var(--text-soft); margin-bottom: 2.5rem; }
+
+.quiz-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+.quiz-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.quiz-card:hover { box-shadow: var(--shadow-md); border-color: var(--accent); }
+.quiz-card .badge {
+  display: inline-block;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+.quiz-card h3 { margin-top: 0; }
+.quiz-card .topics {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.6rem 0 1.2rem;
+  line-height: 1.6;
+}
+.quiz-card .meta {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+.quiz-card .meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+/* Featured Random Mix card */
+.quiz-card.featured {
+  position: relative;
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+  color: white;
+  border: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  padding: 1.8rem 2rem;
+}
+.quiz-card.featured::before {
+  content: "★ ĐỀ MÔ PHỎNG SÁT THI THẬT";
+  position: absolute;
+  top: 0.85rem;
+  right: -2.5rem;
+  background: var(--gold);
+  color: white;
+  padding: 0.25rem 3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(35deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.quiz-card.featured h3 { color: white; font-size: 1.5rem; margin-bottom: 0.3rem; }
+.quiz-card.featured .text-soft { color: rgba(255,255,255,0.85) !important; }
+.quiz-card.featured .topics { color: rgba(255,255,255,0.75); }
+.quiz-card.featured .meta { color: rgba(255,255,255,0.9); }
+.quiz-card.featured .badge {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.quiz-card.featured .btn {
+  background: white;
+  color: var(--accent);
+  border-color: white;
+  font-weight: 600;
+}
+.quiz-card.featured .btn:hover {
+  background: var(--gold);
+  color: white;
+  border-color: var(--gold);
+}
+.quiz-card.featured .featured-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.quiz-card.featured .featured-extras {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  backdrop-filter: blur(10px);
+  align-self: center;
+}
+.quiz-card.featured .featured-extras h4 {
+  color: white;
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+}
+.quiz-card.featured .featured-extras ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.9);
+}
+.quiz-card.featured .featured-extras li { margin: 0.25rem 0; }
+@media (max-width: 720px) {
+  .quiz-card.featured { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   EXAM RULES MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 35, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.modal-backdrop.active { display: flex; }
+.modal {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.modal h2 { margin-top: 0; }
+.modal .rules { background: var(--bg-soft); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1rem 0; }
+.modal .rules li { margin: 0.45rem 0; }
+.modal .actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.5rem; }
+
+/* ============================================================
+   QUIZ EXAM VIEW
+   ============================================================ */
+.exam-header {
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+.exam-title { font-family: var(--font-serif); font-weight: 600; color: var(--accent); }
+.exam-progress {
+  flex: 1;
+  margin: 0 1.5rem;
+  height: 6px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 350px;
+}
+.exam-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  transition: width 0.3s;
+}
+
+.timer {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: var(--bg-soft);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.timer.warning { color: var(--warning); border-color: var(--warning); animation: pulse 1.5s infinite; }
+.timer.danger { color: var(--danger); border-color: var(--danger); animation: pulse 0.8s infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.exam-shell {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.exam-main {
+  padding: 1.8rem 2rem;
+}
+.question-num { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.3rem; }
+.question-jp {
+  font-family: var(--font-jp);
+  font-size: 1.18rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  line-height: 1.55;
+}
+.question-en {
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+.q-code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin: 0.8rem 0 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.options { display: flex; flex-direction: column; gap: 0.6rem; }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.option:hover { border-color: var(--accent); background: var(--accent-light); }
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.option.correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.option .letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: var(--bg);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.option.selected .letter {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.option.correct .letter { background: var(--success); color: white; border-color: var(--success); }
+.option.wrong .letter { background: var(--danger); color: white; border-color: var(--danger); }
+.option .opt-text { flex: 1; }
+.option .opt-jp { font-family: var(--font-jp); font-size: 0.98rem; margin-bottom: 0.15rem; }
+.option .opt-en { font-size: 0.88rem; color: var(--text-soft); font-style: italic; }
+
+.exam-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Palette */
+.palette-aside {
+  background: var(--bg-elev);
+  border-left: 1px solid var(--border);
+  padding: 1.5rem 1.2rem;
+  position: sticky;
+  top: 65px;
+  height: fit-content;
+  max-height: calc(100vh - 65px);
+  overflow-y: auto;
+}
+.palette-aside h4 { margin-top: 0; font-size: 0.92rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.palette-btn {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text-soft);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.palette-btn:hover { border-color: var(--accent); }
+.palette-btn.answered {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.palette-btn.current {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.palette-legend { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; }
+.palette-legend div { display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
+.palette-legend .sw {
+  width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--border);
+}
+.palette-legend .sw.answered { background: var(--accent); border-color: var(--accent); }
+.palette-legend .sw.current { outline: 2px solid var(--gold); outline-offset: 1px; }
+.palette-summary {
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+.palette-summary div { display: flex; justify-content: space-between; margin: 0.2rem 0; }
+.palette-summary strong { color: var(--accent); }
+
+/* ============================================================
+   RESULT VIEW
+   ============================================================ */
+.result-wrap { max-width: 1080px; margin: 0 auto; padding: 2rem; }
+.result-hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.result-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+}
+.grade-A { background: linear-gradient(135deg, #2d7a4a, #5cb368); }
+.grade-B { background: linear-gradient(135deg, #1b6b78, #4dc4d4); }
+.grade-C { background: linear-gradient(135deg, #c47a1c, #e8b566); }
+.grade-D { background: linear-gradient(135deg, #b08820, #d4a838); }
+.grade-F { background: linear-gradient(135deg, #b53a3a, #e07a7a); }
+.result-score {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin: 0.5rem 0;
+}
+.result-percent { font-size: 1.1rem; color: var(--text-soft); }
+.result-meta { color: var(--text-muted); font-size: 0.92rem; margin-top: 0.6rem; }
+
+.result-section {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.5rem;
+}
+.result-section h2 {
+  font-size: 1.35rem;
+  margin: 0 0 1rem;
+  border: none;
+  padding-bottom: 0;
+}
+
+.topic-bar { margin: 0.7rem 0; }
+.topic-bar .lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+.topic-bar .lbl .name { color: var(--text); }
+.topic-bar .lbl .stat { color: var(--text-soft); font-family: var(--font-mono); }
+.topic-bar .track {
+  height: 8px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.topic-bar .fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s ease-out;
+  border-radius: 999px;
+}
+.topic-bar .fill.good { background: var(--success); }
+.topic-bar .fill.mid { background: var(--warning); }
+.topic-bar .fill.bad { background: var(--danger); }
+
+.review-q {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.3rem;
+  margin: 1rem 0;
+  background: var(--bg);
+}
+.review-q.correct-q { border-left: 4px solid var(--success); }
+.review-q.wrong-q { border-left: 4px solid var(--danger); }
+.review-q .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+.review-q .head .num { font-family: var(--font-mono); color: var(--text-muted); }
+.review-q .head .status.ok { color: var(--success); }
+.review-q .head .status.no { color: var(--danger); }
+.review-q .answer-row { font-size: 0.92rem; color: var(--text-soft); margin: 0.25rem 0; }
+.review-q .answer-row .let { font-family: var(--font-mono); font-weight: 700; padding: 0.05em 0.4em; border-radius: 3px; }
+.review-q .answer-row .let.ok { background: var(--success-soft); color: var(--success); }
+.review-q .answer-row .let.no { background: var(--danger-soft); color: var(--danger); }
+.review-q .explain {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--accent-light);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.93rem;
+  color: var(--text);
+}
+.review-q .explain::before { content: "💡 "; }
+
+.result-actions { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+@media (max-width: 920px) {
+  .study-shell { grid-template-columns: 1fr; }
+  .study-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .study-content { padding: 1.5rem 1rem 3rem; }
+  .exam-shell { grid-template-columns: 1fr; }
+  .palette-aside {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    max-height: none;
+  }
+  .home-hero h1 { font-size: 2rem; }
+  .home-hero .lead { font-size: 1rem; }
+  .topbar { padding: 0.6rem 1rem; }
+  .exam-header { padding: 0.5rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exam-progress { margin: 0; order: 3; flex-basis: 100%; }
+  .result-grade { width: 90px; height: 90px; font-size: 2.8rem; }
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.text-muted { color: var(--text-muted); }
+.text-soft { color: var(--text-soft); }
+.text-center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.flex-row { display: flex; gap: 0.6rem; align-items: center; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOPBAR
+     ============================================================ -->
+<header class="topbar" id="topbar">
+  <div class="brand" onclick="goHome()">
+    <div class="brand-mark">SE</div>
+    <span>SE113 · Kiểm chứng phần mềm</span>
+  </div>
+  <div class="actions">
+    <button class="iconbtn" id="themeToggle" onclick="toggleTheme()" title="Chuyển dark/light">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="btn" onclick="goHome()" id="homeBtn">🏠 Trang chủ</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HOME VIEW
+     ============================================================ -->
+<div class="view active" id="view-home">
+  <div class="home-hero">
+    <div class="eyebrow">Software Testing · ソフトウェアテスト</div>
+    <h1>Ôn tập & Phòng lab thi</h1>
+    <p class="lead">
+      Tổng hợp 9 lecture (SE Engineering, Process, Black-box, White-box, Reliability, XP/TDD,
+      Quality Management, Bug Prediction) thành tài liệu tiếng Việt cho người mới
+      và bộ thi mô phỏng 60 phút.
+    </p>
+  </div>
+
+  <div class="home-cards">
+    <div class="card" onclick="goStudy()">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <h3>📚 Tài liệu ôn tập</h3>
+      <p>11 phần lý thuyết chi tiết bằng tiếng Việt — định nghĩa, công thức, ví dụ tính toán step-by-step, bảng thuật ngữ Anh-Nhật-Việt.</p>
+      <div class="card-meta">~57 KB · Đọc &amp; tra cứu</div>
+    </div>
+
+    <div class="card" onclick="goQuizSelect()">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      </div>
+      <h3>🎯 Phòng lab thi</h3>
+      <p>Chọn 1 trong 4 bộ đề mô phỏng. 30 câu trắc nghiệm song ngữ JP–EN. Đếm ngược 60 phút. Chấm điểm + phân tích chủ đề.</p>
+      <div class="card-meta">4 bộ × 30 câu · 60 phút/bộ</div>
+    </div>
+
+    <div class="card" onclick="goStudy('phan-9')">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+      </div>
+      <h3>📐 Cheat sheet công thức</h3>
+      <p>Tổng hợp công thức quan trọng nhất: C0/C1/C2, two-stage edit (a·b/c), SRGM, Recall/Precision/F-value.</p>
+      <div class="card-meta">Jump → Phần 9</div>
+    </div>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat"><div class="num">9</div><div class="lbl">Lectures được tổng hợp</div></div>
+    <div class="stat"><div class="num">11</div><div class="lbl">Phần lý thuyết</div></div>
+    <div class="stat"><div class="num">120</div><div class="lbl">Câu trắc nghiệm</div></div>
+    <div class="stat"><div class="num">60</div><div class="lbl">Phút mỗi bộ thi</div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STUDY VIEW
+     ============================================================ -->
+<div class="view" id="view-study">
+  <div class="study-shell">
+    <aside class="study-sidebar" id="studySidebar">
+      <input type="search" class="toc-search" id="tocSearch" placeholder="🔍 Tìm trong tài liệu...">
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+    <main class="study-content" id="studyContent">
+      <!-- content injected by JS -->
+    </main>
+  </div>
+</div>
+
+<!-- ============================================================
+     QUIZ SELECT VIEW
+     ============================================================ -->
+<div class="view" id="view-quiz-select">
+  <div class="quiz-select-wrap">
+    <h1>🎯 Phòng lab thi</h1>
+    <p class="lead">Chọn 1 bộ đề để bắt đầu. Mỗi bộ 30 câu, thời gian 60 phút.</p>
+    <div class="quiz-cards" id="quizCards"></div>
+  </div>
+</div>
+
+<!-- Exam rules modal -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal">
+    <h2>📋 Quy định kỳ thi</h2>
+    <p>Bạn sắp bắt đầu <strong id="rulesSetTitle"></strong>. Vui lòng đọc kỹ:</p>
+    <ul class="rules">
+      <li>⏱ Thời gian: <strong>60 phút</strong> — đếm ngược tự động.</li>
+      <li>📝 Tổng số câu: <strong>30 câu trắc nghiệm</strong>.</li>
+      <li>🔒 Đáp án và giải thích chỉ hiện <strong>sau khi nộp bài</strong>.</li>
+      <li>🧭 Có thể nhảy giữa các câu qua palette bên phải.</li>
+      <li>💾 Bài làm tự động lưu — refresh trang không mất.</li>
+      <li>⏰ Hết giờ tự động nộp bài.</li>
+    </ul>
+    <div class="actions">
+      <button class="btn" onclick="closeRulesModal()">Huỷ</button>
+      <button class="btn primary" onclick="startExamConfirmed()">Bắt đầu thi →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Submit confirm modal -->
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal">
+    <h2>📤 Nộp bài?</h2>
+    <p id="submitInfo"></p>
+    <div class="actions">
+      <button class="btn" onclick="closeSubmitModal()">Tiếp tục làm</button>
+      <button class="btn primary" onclick="confirmSubmit()">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- Resume modal -->
+<div class="modal-backdrop" id="resumeModal">
+  <div class="modal">
+    <h2>💾 Tiếp tục bài thi?</h2>
+    <p id="resumeInfo"></p>
+    <div class="actions">
+      <button class="btn danger-outline" onclick="discardSavedExam()">Bắt đầu mới</button>
+      <button class="btn primary" onclick="resumeSavedExam()">Tiếp tục</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     EXAM VIEW
+     ============================================================ -->
+<div class="view" id="view-exam">
+  <header class="exam-header">
+    <div class="exam-title" id="examTitle">Bộ thi</div>
+    <div class="exam-progress"><div class="exam-progress-fill" id="examProgress" style="width:0%"></div></div>
+    <div class="timer" id="examTimer">60:00</div>
+  </header>
+  <div class="exam-shell">
+    <main class="exam-main" id="examMain">
+      <!-- question rendered here -->
+    </main>
+    <aside class="palette-aside">
+      <h4>Tiến độ</h4>
+      <div class="palette-summary" id="paletteSummary"></div>
+      <div class="palette" id="palette"></div>
+      <div class="palette-legend">
+        <div><span class="sw"></span> Chưa trả lời</div>
+        <div><span class="sw answered"></span> Đã trả lời</div>
+        <div><span class="sw current"></span> Đang xem</div>
+      </div>
+      <button class="btn success" style="width:100%; margin-top:1.2rem;" onclick="submitExam()">📤 Nộp bài</button>
+    </aside>
+  </div>
+</div>
+
+<!-- ============================================================
+     RESULT VIEW
+     ============================================================ -->
+<div class="view" id="view-result">
+  <div class="result-wrap" id="resultWrap"></div>
+</div>
+
+<script>
+/* ============================================================
+   APP STATE & ROUTER
+   ============================================================ */
+const STATE = {
+  view: 'home',
+  examSet: null,
+  examStartTime: null,
+  examTimeLeft: 3600,
+  examAnswers: {},     // {questionIndex: optionIndex}
+  examCurrent: 0,
+  timerHandle: null,
+  saveHandle: null,
+  studyData: null
+};
+
+const STORAGE_KEY = 'se113_exam_state_v1';
+const THEME_KEY = 'se113_theme';
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  STATE.view = name;
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  if (STATE.view === 'exam') {
+    if (!confirm('Rời khỏi sẽ tạm dừng nhưng bài vẫn được lưu. Quay về trang chủ?')) return;
+    clearInterval(STATE.timerHandle);
+    saveExamState();
+  }
+  showView('home');
+}
+
+function goStudy(jumpToId) {
+  showView('study');
+  if (jumpToId) {
+    setTimeout(() => {
+      const el = document.getElementById(jumpToId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  }
+}
+
+function goQuizSelect() {
+  showView('quiz-select');
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem(THEME_KEY, next);
+  updateThemeIcon(next);
+}
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (theme === 'dark') {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  }
+}
+(function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+})();
+</script>
+<script id="quiz-data-script">
+/* ============================================================
+   QUIZ DATA — 4 bộ × 30 câu
+   ============================================================ */
+const QUIZZES = {
+  set1: {
+    title: "Bộ 1 — Foundations & Process",
+    subtitle: "Lectures 01–04 · SE Engineering, Process, Black-box Testing",
+    topics: {
+      "SE tổng quan": [1,2,3,20,21],
+      "Đặc trưng PM & Reuse": [4,25,29],
+      "Requirements & Phân loại": [5,27],
+      "Development process": [6,7,12],
+      "Error/Fault/Failure": [8],
+      "Process models": [9,10,11,24],
+      "Module & Test concepts": [22,13,26],
+      "Black-box techniques": [14,15,16,17,18],
+      "Triangle problem": [19],
+      "Testability": [23,30],
+      "Orthogonal array": [28]
+    },
+    questions: [
+      {jp:"ソフトウェア工学（Software Engineering）の主な目的は何か？",en:"What is the main purpose of Software Engineering?",options:[{jp:"プログラミング言語を発明すること",en:"To invent programming languages"},{jp:"良質のソフトウェアを効率的に開発すること",en:"To develop high-quality software efficiently"},{jp:"ハードウェアを設計すること",en:"To design hardware"},{jp:"コンピュータの処理速度を上げること",en:"To increase computer processing speed"}],correct:1,topic:"SE tổng quan",explain:"Software Engineering sinh ra sau Software Crisis 1968 với mục tiêu phát triển phần mềm <b>chất lượng cao</b> một cách <b>hiệu quả</b>. Các lựa chọn khác đều ngoài phạm vi."},
+      {jp:"「人月」（man-month）とは何を表す単位か？",en:"What does the unit 'man-month' represent?",options:[{jp:"1人が1ヶ月で稼ぐ給料",en:"Salary of one person per month"},{jp:"開発にかかる工数（労力）の単位",en:"Unit of effort (workload) for development"},{jp:"プロジェクトの納期",en:"Project deadline"},{jp:"ソフトウェアの規模",en:"Software size"}],correct:1,topic:"SE tổng quan",explain:"人月 = số người × số tháng. Đây là đơn vị đo <b>effort</b>. Sai lầm 'Mythical Man-Month': thêm người vào dự án trễ deadline thường làm hỗn loạn hơn."},
+      {jp:"ソフトウェアの特徴として正しくないものはどれか？",en:"Which is NOT a characteristic of software?",options:[{jp:"物理的ではなく論理的な存在である",en:"It is logical, not physical"},{jp:"開発工程に作業が集中する",en:"Work is concentrated in the development phase"},{jp:"ハードウェアより再利用が容易",en:"Easier to reuse than hardware"},{jp:"運用・保守の期間が長い",en:"Operation and maintenance period is long"}],correct:2,topic:"SE tổng quan",explain:"Giáo trình chỉ rõ ngược lại: phần mềm <b>khó tái sử dụng</b> hơn phần cứng. Phần cứng dùng linh kiện sẵn có; phần mềm cần customize. A, B, D đều là đặc trưng đúng."},
+      {jp:"コードクローン（code clone）の主な問題点は何か？",en:"What is the main problem with code clones?",options:[{jp:"コンパイル時間が長くなる",en:"Compilation time becomes long"},{jp:"修正時にすべてのコピー先を同じように修正する必要がある",en:"All copies need to be modified consistently when fixing"},{jp:"実行速度が遅くなる",en:"Execution becomes slow"},{jp:"メモリ使用量が増える",en:"Memory usage increases"}],correct:1,topic:"Đặc trưng PM & Reuse",explain:"Code clone gây vấn đề khi fix bug: phải sửa 50 nơi đã copy. Bỏ sót 1 chỗ = còn bug. Giải pháp: gom đoạn lặp thành function."},
+      {jp:"「機能仕様」と「非機能仕様」の違いとして正しいのはどれか？",en:"Which correctly distinguishes 'functional' and 'non-functional' requirements?",options:[{jp:"機能仕様は実現すべき機能、非機能仕様は実現の仕方",en:"Functional = what to implement, Non-functional = how to implement"},{jp:"機能仕様はユーザ向け、非機能仕様は開発者向け",en:"Functional = for users, Non-functional = for developers"},{jp:"機能仕様は重要、非機能仕様は重要でない",en:"Functional is important, Non-functional is not"},{jp:"機能仕様は文書化される、非機能仕様は文書化されない",en:"Functional is documented, Non-functional is not"}],correct:0,topic:"Requirements & Phân loại",explain:"Functional: WHAT (vd: cho phép xác thực user). Non-functional: HOW (vd: xác thực 500 user trong 3 giây — performance, security, usability)."},
+      {jp:"ソフトウェア開発プロセスの順番として正しいのはどれか？",en:"Which is the correct order of the software development process?",options:[{jp:"設計 → 要求分析 → 実装 → テスト",en:"Design → Requirements → Implementation → Testing"},{jp:"要求分析 → 設計 → 実装 → テスト → 運用・保守",en:"Requirements → Design → Implementation → Testing → Operation/Maintenance"},{jp:"実装 → 要求分析 → 設計 → テスト",en:"Implementation → Requirements → Design → Testing"},{jp:"要求分析 → 実装 → 設計 → テスト",en:"Requirements → Implementation → Design → Testing"}],correct:1,topic:"Development process",explain:"5 pha cơ bản (sau pha 0 = planning): Requirements → Design → Implementation → Testing → Operation/Maintenance. Đúng theo Waterfall."},
+      {jp:"外部設計（external design）の主な成果物は何か？",en:"What is the main deliverable of external design?",options:[{jp:"ソースコード",en:"Source code"},{jp:"外部仕様書",en:"External specification"},{jp:"テスト報告書",en:"Test report"},{jp:"運用マニュアル",en:"Operation manual"}],correct:1,topic:"Development process",explain:"External design sinh ra External Specification — chia subsystems, định nghĩa interface. Source code = Implementation, Test report = Testing."},
+      {jp:"用語の関係について正しいのはどれか？",en:"Which is correct about the relationship between these terms?",options:[{jp:"エラー → フォールト → 障害",en:"Error → Fault → Failure"},{jp:"障害 → フォールト → エラー",en:"Failure → Fault → Error"},{jp:"フォールト → エラー → 障害",en:"Fault → Error → Failure"},{jp:"エラー → 障害 → フォールト",en:"Error → Failure → Fault"}],correct:0,topic:"Error/Fault/Failure",explain:"Quan hệ nhân quả: <b>Error</b> (lỗi người) → tạo ra <b>Fault</b> (defect trong code) → khi chạy gây <b>Failure</b> (hiện tượng sai). 'Bug' là từ thông dụng dùng cho cả 3."},
+      {jp:"ウォータフォールモデルの問題点として正しくないものはどれか？",en:"Which is NOT a problem of the Waterfall model?",options:[{jp:"要求分析が完全に終わるとは限らない",en:"Requirements analysis may not be complete"},{jp:"上流工程の遅延が下流に直接影響する",en:"Upstream delays directly affect downstream"},{jp:"テストが後半に集中する",en:"Testing is concentrated in the late stage"},{jp:"プロジェクトの進捗が把握しにくい",en:"Project progress is hard to track"}],correct:3,topic:"Process models",explain:"Ngược lại, <b>dễ track tiến độ</b> là <b>ưu điểm</b> của Waterfall (lý do phổ biến trong dự án lớn). A, B, C là 3/4 vấn đề chính."},
+      {jp:"Ｖモデルの本質はウォータフォールモデルと何が違うか？",en:"What is the essential difference between V-model and Waterfall model?",options:[{jp:"開発の順番が違う",en:"The development order is different"},{jp:"テスト工程を詳細化し、上流工程と対応付ける",en:"Test phases are detailed and linked to upstream phases"},{jp:"プロトタイプを使う",en:"Uses prototypes"},{jp:"繰り返し開発を行う",en:"Iterative development"}],correct:1,topic:"Process models",explain:"V-model bản chất giống Waterfall, khác ở chỗ phân chia test thành 4 mức (unit/integration/system/acceptance) và gắn với pha thiết kế tương ứng. C = Prototyping, D = Spiral."},
+      {jp:"スパイラルモデルの特徴は何か？",en:"What is the characteristic of the Spiral model?",options:[{jp:"リスク駆動型の管理プロセス",en:"Risk-driven management process"},{jp:"一直線に進める",en:"Proceed in a straight line"},{jp:"プロトタイプを作らない",en:"No prototypes"},{jp:"小規模プロジェクトに向いている",en:"Suitable for small projects"}],correct:0,topic:"Process models",explain:"Spiral là <b>risk-driven</b>: mỗi vòng đánh giá rủi ro. Phù hợp dự án <b>lớn</b>. 4 bước: Mục tiêu → Đánh giá → Tạo/thực hiện → Kế hoạch."},
+      {jp:"単体テスト（unit testing）の対象は何か？",en:"What is the target of unit testing?",options:[{jp:"システム全体",en:"The entire system"},{jp:"1つのモジュール（関数）",en:"A single module (function)"},{jp:"複数のサブシステム",en:"Multiple subsystems"},{jp:"ユーザの実運用",en:"User's actual operation"}],correct:1,topic:"Module & Test concepts",explain:"Unit test: 1 module/function. Integration: nhiều module. System: toàn hệ thống. Acceptance: khách hàng test. Trong C: module = function; Java: class."},
+      {jp:"テストケース（test case）とは何か？",en:"What is a test case?",options:[{jp:"テストツールの名前",en:"The name of a test tool"},{jp:"ある特定の入力データ・条件と期待される出力の組",en:"A specific input data/condition and the expected output"},{jp:"バグのリスト",en:"A list of bugs"},{jp:"テスト計画書",en:"Test plan document"}],correct:1,topic:"Module & Test concepts",explain:"Test case = cặp (input cụ thể, output mong đợi). Test suite = tập test case. Testing domain = tập đủ để chứng minh không có lỗi (lý tưởng)."},
+      {jp:"ブラックボックステスト（Black-box testing）の特徴は何か？",en:"What is the characteristic of black-box testing?",options:[{jp:"プログラムの内部構造に基づいてテスト",en:"Test based on internal structure of program"},{jp:"プログラムの中身を見ずに仕様に基づいてテスト",en:"Test based on specification without seeing internal code"},{jp:"ランダムに入力を生成してテスト",en:"Test by generating random inputs"},{jp:"すべてのテスト手法を組み合わせる",en:"Combines all testing techniques"}],correct:1,topic:"Black-box techniques",explain:"Black-box: dựa vào <b>specification</b>, KHÔNG nhìn code. Đối lập White-box. Random là cách thứ 3 độc lập."},
+      {jp:"同値分割法で「同値関係」が満たすべき性質に含まれないものはどれか？",en:"Which property is NOT required for the equivalence relation?",options:[{jp:"反射律（reflexivity）",en:"Reflexivity"},{jp:"対称律（symmetry）",en:"Symmetry"},{jp:"推移律（transitivity）",en:"Transitivity"},{jp:"順序律（ordering）",en:"Ordering"}],correct:3,topic:"Black-box techniques",explain:"Equivalence relation cần 3 tính chất: reflexivity, symmetry, transitivity. Ordering KHÔNG yêu cầu — quan hệ < không có symmetry."},
+      {jp:"同値分割法の手順として正しいのはどれか？",en:"What is the correct procedure for equivalence partitioning?",options:[{jp:"すべての入力をテストする",en:"Test all possible inputs"},{jp:"有効・無効同値クラスを設定 → 有効の組合せ → 無効を1個だけ含む組合せ",en:"Define valid/invalid classes → Combine valid → Combine with only 1 invalid"},{jp:"ランダムに入力を選ぶ",en:"Randomly select inputs"},{jp:"プログラムの中身を見て分割する",en:"Look at code and divide"}],correct:1,topic:"Black-box techniques",explain:"3 bước: (1) Liệt kê valid/invalid class. (2) Tổ hợp valid classes. (3) Tổ hợp chứa 1 invalid (để cô lập lỗi)."},
+      {jp:"境界値分析法（boundary value analysis）で重要なのは何か？",en:"What is important in boundary value analysis?",options:[{jp:"条件の変わり目（境界）に着目してテストケースを作る",en:"Focus on condition boundaries"},{jp:"すべての境界値をテストする必要はない",en:"No need to test all boundary values"},{jp:"境界値の中央でテストする",en:"Test in the middle of boundary values"},{jp:"境界値はランダムに選ぶ",en:"Boundary values are selected randomly"}],correct:0,topic:"Black-box techniques",explain:"Bug thường nằm ở <b>boundary</b>. Ví dụ <code>if (score > 90)</code> → test 90, 91 để phát hiện <code>></code> vs <code>>=</code>."},
+      {jp:"成績評価で「90点以上ならばS」の場合、境界値分析で必要なテスト値は？",en:"For spec 'score ≥ 90 → S', which test values are needed?",options:[{jp:"50, 60, 70",en:"50, 60, 70"},{jp:"89, 90, 91",en:"89, 90, 91"},{jp:"0, 100",en:"0, 100"},{jp:"95, 99, 100",en:"95, 99, 100"}],correct:1,topic:"Black-box techniques",explain:"Boundary = 90. Test 89/90/91 phát hiện sai như <code>></code> thay <code>>=</code> → 90 sai. A là test bình thường. C là edge của input range."},
+      {jp:"三角形問題で「3辺 (3, 4, 7)」は三角形になるか？",en:"In the triangle problem, can sides (3, 4, 7) form a triangle?",options:[{jp:"はい、不等辺三角形",en:"Yes, scalene triangle"},{jp:"はい、二等辺三角形",en:"Yes, isosceles triangle"},{jp:"いいえ、線分になる",en:"No, becomes a line segment"},{jp:"はい、正三角形",en:"Yes, equilateral triangle"}],correct:2,topic:"Triangle problem",explain:"Quy tắc tam giác: cạnh dài nhất < tổng 2 cạnh còn lại. 7 = 3+4 → degenerate (đoạn thẳng), không thành tam giác."},
+      {jp:"ソフトウェア危機（Software Crisis）が提唱された年は？",en:"When was 'Software Crisis' proposed?",options:[{jp:"1950年",en:"1950"},{jp:"1968年",en:"1968"},{jp:"1990年",en:"1990"},{jp:"2000年",en:"2000"}],correct:1,topic:"SE tổng quan",explain:"Software Crisis được đề xuất năm 1968 tại hội nghị NATO → khai sinh ngành Software Engineering. 3 vấn đề: cản trở tiến bộ máy tính, vấn đề xã hội, chi phí tăng."},
+      {jp:"「QCD」が表すものは何か？",en:"What does 'QCD' represent?",options:[{jp:"Quality, Cost, Delivery (品質、コスト、納期)",en:"Quality, Cost, Delivery"},{jp:"Quick, Clean, Direct",en:"Quick, Clean, Direct"},{jp:"Question, Check, Done",en:"Question, Check, Done"},{jp:"Quality, Code, Documentation",en:"Quality, Code, Documentation"}],correct:0,topic:"SE tổng quan",explain:"QCD = 3 cột trụ sản xuất. Đối lập KKD (Kan-Keiken-Dokyo = Cảm tính-Kinh nghiệm-Gan dạ) là kiểu quản lý kém."},
+      {jp:"モジュール（module）とは何か？",en:"What is a module?",options:[{jp:"ソースファイルのこと",en:"Just a source file"},{jp:"分離可能な、差し替えができるプログラムの単位",en:"A separable, replaceable program unit"},{jp:"コンパイラのオプション",en:"A compiler option"},{jp:"ライブラリのファイル",en:"A library file"}],correct:1,topic:"Module & Test concepts",explain:"Module = đơn vị tách rời, thay thế được. C: function. Java: class. Đơn vị nhỏ nhất 'test riêng' được."},
+      {jp:"「テスト容易性」（testability）の向上に役立たないものはどれか？",en:"Which does NOT help improve testability?",options:[{jp:"うまく関数に分けて独立してテストできるようにする",en:"Divide into functions for independent testing"},{jp:"その場しのぎでとりあえず動かすコード",en:"Ad-hoc code that just barely works"},{jp:"機能とプログラムの対応を明確にする",en:"Clarify functionality-code correspondence"},{jp:"設計段階からテストを念頭に置く",en:"Consider testing from design phase"}],correct:1,topic:"Testability",explain:"'Code chạy được là xong' là anti-pattern — gây khó test, khó bảo trì. A, C, D là 3 cách tăng testability theo giáo trình."},
+      {jp:"プロトタイピングの目的は何か？",en:"What is the purpose of prototyping?",options:[{jp:"完成品を作る",en:"Build the final product"},{jp:"試作品を作って要求や設計を確認する",en:"Build a prototype to verify requirements/design"},{jp:"パフォーマンスを測定する",en:"Measure performance"},{jp:"バグを修正する",en:"Fix bugs"}],correct:1,topic:"Process models",explain:"Prototype/mock-up dùng để xác nhận với khách hàng requirements/design TRƯỚC khi code thật. Tránh phải sửa lớn sau."},
+      {jp:"「ブラックボックス的な再利用」の例は？",en:"Which is an example of 'black-box-like reuse'?",options:[{jp:"ソースコードをコピー＆ペースト",en:"Copy-paste source code"},{jp:"C 言語の標準ライブラリの scanf や printf を呼ぶ",en:"Calling stdlib functions like scanf, printf"},{jp:"既存のコードを書き換える",en:"Modify existing code"},{jp:"チームメンバーがコードをレビューする",en:"Team members review code"}],correct:1,topic:"Đặc trưng PM & Reuse",explain:"Black-box reuse: dùng qua API/library, không quan tâm code (scanf, printf). White-box: copy-paste và sửa (code clone). A/C là white-box."},
+      {jp:"受入れテスト（acceptance testing）の主な実施者は誰か？",en:"Who mainly conducts acceptance testing?",options:[{jp:"開発者",en:"Developers"},{jp:"コンパイラ",en:"Compiler"},{jp:"顧客（ユーザ）",en:"Customers (users)"},{jp:"プロジェクトマネージャ",en:"Project manager"}],correct:2,topic:"Module & Test concepts",explain:"Acceptance test = khách hàng/user test trên môi trường thật để chấp nhận sản phẩm. Khác với system test do dev thực hiện."},
+      {jp:"「組込みソフトウェア」（embedded software）の特徴として正しいのはどれか？",en:"Which is true about embedded software?",options:[{jp:"汎用 PC で動作する",en:"Runs on general-purpose PCs"},{jp:"特定の機器に組込まれ、ハードウェアと一体化して動作",en:"Embedded in specific devices, operates with hardware"},{jp:"簡単にバージョンアップできる",en:"Easy to upgrade"},{jp:"信頼性は重要ではない",en:"Reliability is not important"}],correct:1,topic:"Requirements & Phân loại",explain:"Embedded: tích hợp thiết bị cụ thể (máy giặt, ô tô, thang máy), khó update, cần độ tin cậy rất cao, môi trường đa dạng."},
+      {jp:"直交表（orthogonal array）テストの利点は何か？",en:"What is the advantage of orthogonal array testing?",options:[{jp:"すべてのテストケースを実行する",en:"Executes all test cases"},{jp:"効率的に組合せを作ることができる",en:"Can efficiently create combinations"},{jp:"バグを 100% 検出する",en:"Detects 100% of bugs"},{jp:"ランダムにテストケースを生成",en:"Generates test cases randomly"}],correct:1,topic:"Orthogonal array",explain:"Orthogonal array giảm số tổ hợp cover được mọi cặp 2-chức năng. 4 chức năng: 24 test → chỉ cần 8. Kuhn 2004: 70-95% bug được phát hiện chỉ với tổ hợp 1-2 chức năng."},
+      {jp:"ソフトウェアのライフサイクルで通常一番長いのはどの段階か？",en:"Which phase of the software lifecycle is usually the longest?",options:[{jp:"要求分析",en:"Requirements analysis"},{jp:"設計",en:"Design"},{jp:"実装",en:"Implementation"},{jp:"運用・保守",en:"Operation/Maintenance"}],correct:3,topic:"Đặc trưng PM & Reuse",explain:"Operation/Maintenance thường kéo dài 10-30 năm, lâu hơn tất cả pha phát triển cộng lại. → Maintainability cực quan trọng. VD: hệ thống COBOL ngân hàng từ 1970s vẫn chạy."},
+      {jp:"テストで最も重要なことは何か？",en:"What is the most important thing in testing?",options:[{jp:"すべての入力値をテストすること",en:"Test all possible input values"},{jp:"結果を記録し、適切に伝えること",en:"Record results and communicate properly"},{jp:"バグを開発者にすぐ報告すること",en:"Report bugs to developers immediately"},{jp:"テストを長時間行うこと",en:"Perform tests for a long time"}],correct:1,topic:"Testability",explain:"Giáo trình nhấn mạnh: (1) Ghi lại kết quả (case nào, ai tìm, bug gì). (2) Truyền đạt rõ ràng (không nói chung chung). A bất khả thi (vô hạn input)."}
+    ]
+  },
+  set2: {
+    title: "Bộ 2 — White-box & Reliability",
+    subtitle: "Lectures 06, 08 · White-box Testing, SRGM, Bug Estimation",
+    topics: {
+      "White-box định nghĩa & phạm vi": [1,12,29],
+      "C0/C1/C2 lý thuyết": [2,3,28,6],
+      "C0/C1/C2 tính toán": [4,5,8,9],
+      "Quy ước đếm statement": [7],
+      "Random testing & non-functional": [10,11,30],
+      "Test evaluation tổng quan": [13,14],
+      "Capture-recapture": [15,16],
+      "Two-stage edit": [17,18,19,20],
+      "SRGM (Exp/Delayed S/NHPP)": [21,22,23,27],
+      "Bug density": [24,25],
+      "MTBF": [26]
+    },
+    questions: [
+      {jp:"ホワイトボックステストの定義として正しいのはどれか？",en:"Which correctly defines white-box testing?",options:[{jp:"仕様だけに基づいたテスト",en:"Testing based only on specifications"},{jp:"プログラムの内部構造（フローチャート）に基づいたテスト",en:"Testing based on internal structure (flowchart)"},{jp:"ランダムな入力でテスト",en:"Testing with random inputs"},{jp:"ユーザの操作を真似たテスト",en:"Testing that mimics user operations"}],correct:1,topic:"White-box định nghĩa & phạm vi",explain:"White-box dựa vào <b>cấu trúc bên trong</b> code (flowchart). Khác Black-box (chỉ nhìn spec). Mục đích: kiểm tra mọi nhánh, mọi câu lệnh."},
+      {jp:"命令網羅（C0）が達成される条件は何か？",en:"When is statement coverage (C0) achieved?",options:[{jp:"すべての分岐が実行された",en:"All branches were executed"},{jp:"すべての命令が少なくとも1回実行された",en:"All statements were executed at least once"},{jp:"すべての条件の組合せがテストされた",en:"All condition combinations were tested"},{jp:"すべての入力値がテストされた",en:"All input values were tested"}],correct:1,topic:"C0/C1/C2 lý thuyết",explain:"C0 (命令網羅): mỗi câu lệnh executable chạy ít nhất 1 lần. Yếu nhất trong 3 coverage. A là C1, C là C2."},
+      {jp:"分岐網羅（C1）の達成条件は何か？",en:"When is branch coverage (C1) achieved?",options:[{jp:"すべての条件分岐で True と False の両方を経験した",en:"Both True and False experienced for every branch"},{jp:"すべての命令が実行された",en:"All statements were executed"},{jp:"すべての条件の組合せをテストした",en:"All combinations of conditions tested"},{jp:"ループが完了した",en:"Loops are completed"}],correct:0,topic:"C0/C1/C2 lý thuyết",explain:"C1 (分岐網羅): mỗi nhánh (if/while/for) phải đi cả T và F ít nhất 1 lần. Mạnh hơn C0, yếu hơn C2."},
+      {jp:"次のプログラムでC1（分岐網羅率）を100%にするには最低何個のテストケースが必要か？\n\nif (x > 0) { foo(); }\nif (y > 0) { bar(); }",en:"What is the minimum number of test cases to achieve C1 = 100% for:\n\nif (x > 0) { foo(); }\nif (y > 0) { bar(); }",options:[{jp:"1個",en:"1"},{jp:"2個",en:"2"},{jp:"4個",en:"4"},{jp:"8個",en:"8"}],correct:1,topic:"C0/C1/C2 tính toán",explain:"Cần 2 test: (x=1, y=1) → cả 2 cond T. (x=-1, y=-1) → cả 2 cond F. → C1 = 100%. (Nếu hỏi C2 = 100% sẽ cần 4 test.)"},
+      {jp:"上記のプログラムで条件網羅（C2）100% に必要な最低テストケース数は？",en:"What is the minimum to achieve C2 = 100% for the same program?",options:[{jp:"1個",en:"1"},{jp:"2個",en:"2"},{jp:"4個",en:"4"},{jp:"16個",en:"16"}],correct:2,topic:"C0/C1/C2 tính toán",explain:"C2 cần mọi tổ hợp T/F. 2 condition độc lập → 2² = 4 tổ hợp: (T,T), (T,F), (F,T), (F,F). Mỗi tổ hợp ≥ 1 test."},
+      {jp:"「C2:100% ⇒ C1:100% ⇒ C0:100%」という関係について正しいのはどれか？",en:"Which is correct about 'C2:100% ⇒ C1:100% ⇒ C0:100%'?",options:[{jp:"任意のカバレッジ値に対してC2 ≥ C1 ≥ C0 が成り立つ",en:"C2 ≥ C1 ≥ C0 holds for any coverage value"},{jp:"100%の場合のみに成り立ち、それ以外の場合は保証されない",en:"Holds only for 100%, not guaranteed otherwise"},{jp:"すべての場合に C0 ≥ C1 ≥ C2 が成り立つ",en:"C0 ≥ C1 ≥ C2 always holds"},{jp:"関係はランダム",en:"The relation is random"}],correct:1,topic:"C0/C1/C2 lý thuyết",explain:"Quan hệ bao hàm CHỈ áp dụng khi coverage = 100%. Khi <100%, không có thứ tự cố định. Phản ví dụ: 1 if có T-branch 1 stmt, F-branch 2 stmt; test F → C0=2/3, C1=1/2 → C0 > C1."},
+      {jp:"ホワイトボックステストで、プログラム中の `}`（閉じ括弧）は通常どう扱うか？",en:"How is the closing bracket `}` typically treated?",options:[{jp:"命令として数える",en:"Counted as a statement"},{jp:"命令として数えない",en:"Not counted as a statement"},{jp:"分岐として数える",en:"Counted as a branch"},{jp:"コメントとして扱う",en:"Treated as a comment"}],correct:1,topic:"Quy ước đếm statement",explain:"Giáo trình rõ: `}` <b>không</b> tính statement. Tương tự `else` đơn không tính riêng. Chỉ tính lệnh thực sự: gán, gọi hàm, header điều kiện, return..."},
+      {jp:"次のコードで命令網羅率（C0）が100%になる入力はどれか？\n\nvoid foo(int x){\n  int sum = 0, n;\n  for (n = 0; n < x; n++) {\n    sum += n;\n  }\n  printf(\"%d\\n\", sum);\n}",en:"Which input achieves C0 = 100% for:\n\nvoid foo(int x){\n  int sum = 0, n;\n  for (n = 0; n < x; n++) {\n    sum += n;\n  }\n  printf(\"%d\\n\", sum);\n}",options:[{jp:"x = 0 だけ",en:"Only x = 0"},{jp:"x = 1 だけ",en:"Only x = 1"},{jp:"x = -1 だけ",en:"Only x = -1"},{jp:"どんな入力でも100%",en:"Any input achieves 100%"}],correct:1,topic:"C0/C1/C2 tính toán",explain:"x=0: vòng for không chạy (0<0=F) → sum+=n không chạy → C0 < 100%. x=1: vòng for chạy 1 lần → mọi câu lệnh đều chạy → C0 = 100%. x=-1: tương tự x=0."},
+      {jp:"次のコードを is_prime(1), is_prime(2) で呼び出した場合の C1 はどうなるか？\n\nint is_prime(int n){\n  if (n < 2) return 0;\n  for (k=2; k<n; k++)\n    if (n%k==0) return 0;\n  return 1;\n}",en:"Calling is_prime(1) and is_prime(2), what is C1?\n\nint is_prime(int n){\n  if (n < 2) return 0;\n  for (k=2; k<n; k++)\n    if (n%k==0) return 0;\n  return 1;\n}",options:[{jp:"1/6 ≈ 17%",en:"1/6 ≈ 17%"},{jp:"3/6 = 50%",en:"3/6 = 50%"},{jp:"5/6 ≈ 83%",en:"5/6 ≈ 83%"},{jp:"6/6 = 100%",en:"6/6 = 100%"}],correct:1,topic:"C0/C1/C2 tính toán",explain:"3 condition (A, B, C) → 6 nhánh. is_prime(1): A=T → return. is_prime(2): A=F, B=F (loop không vào), C không chạy. Đã thấy: A:T, A:F, B:F = 3/6 = <b>50%</b> (đáp án chính thức giáo trình)."},
+      {jp:"ランダムテスト法の利点として正しいものはどれか？",en:"Which is an advantage of random testing?",options:[{jp:"仕様に忠実なテストができる",en:"Faithful testing to specifications"},{jp:"多数のテストケースを自動的に生成でき、思いつかないようなケースを発見できる",en:"Auto-generates many test cases and finds unexpected cases"},{jp:"必ずバグを100%発見できる",en:"Always finds 100% of bugs"},{jp:"網羅率が必ず高くなる",en:"Coverage is always high"}],correct:1,topic:"Random testing & non-functional",explain:"Random testing tự động sinh nhiều case, đôi khi tìm ra case người thiết kế không nghĩ ra. Nhưng KHÔNG bám spec, coverage thấp/test case."},
+      {jp:"サーバへのリクエスト件数をシミュレーションするのに適した確率分布は？",en:"Which probability distribution is suitable for simulating server requests?",options:[{jp:"一様分布",en:"Uniform distribution"},{jp:"ポアソン分布",en:"Poisson distribution"},{jp:"正規分布",en:"Normal distribution"},{jp:"ベルヌーイ分布",en:"Bernoulli distribution"}],correct:1,topic:"Random testing & non-functional",explain:"Poisson distribution mô hình hoá 'sự kiện hiếm trong đơn vị thời gian' — request đến server, call đến tổng đài, tai nạn... Cũng dùng cho NHPP trong SRGM."},
+      {jp:"ホワイトボックステスト法は主にどのテスト段階で適用されるか？",en:"At which test phase is white-box testing primarily applied?",options:[{jp:"単体テスト・小規模な結合テスト",en:"Unit and small-scale integration testing"},{jp:"受入れテスト",en:"Acceptance testing"},{jp:"ストレステスト",en:"Stress testing"},{jp:"システム全体のテスト",en:"Whole system testing"}],correct:0,topic:"White-box định nghĩa & phạm vi",explain:"White-box phù hợp unit + integration nhỏ. System test thì code quá lớn, C1/C2 không khả thi. Acceptance là khách hàng test theo spec → black-box."},
+      {jp:"テストの評価方法として、3つあるうちのどれか？",en:"Which is one of the three test evaluation methods?",options:[{jp:"視覚的評価",en:"Visual evaluation"},{jp:"網羅率・バグ解決率・運用性に基づく評価",en:"Coverage / bug resolution rate / operability"},{jp:"コードの長さによる評価",en:"By code length"},{jp:"開発者の自信による評価",en:"By developer confidence"}],correct:1,topic:"Test evaluation tổng quan",explain:"3 cách đánh giá test: (1) Coverage (C0/C1/C2). (2) Bug resolution rate = bug fix/tổng. (3) Operability (MTBF)."},
+      {jp:"「バグの総数」を直接知ることは可能か？",en:"Is it possible to directly know the 'total number of bugs'?",options:[{jp:"はい、テストで全部見つけられる",en:"Yes, all can be found by testing"},{jp:"いいえ、統計的に推定するしかない",en:"No, can only be estimated statistically"},{jp:"コンパイラが自動的に教える",en:"Compiler tells automatically"},{jp:"ソースコードを読めば分かる",en:"Can be known by reading source"}],correct:1,topic:"Test evaluation tổng quan",explain:"Giáo trình ví: 'cũng như không biết 1 đời người mắc bệnh mấy lần' — chỉ có thể ước lượng thống kê. Tiền đề cho 4 phương pháp estimation."},
+      {jp:"捕獲・再捕獲法でバグ総数を推定する公式は？（n = 人工バグ数, x = 発見した人工バグ数, y = 発見した本物バグ数）",en:"Capture-recapture formula? (n = artificial bugs, x = detected artificial, y = detected real)",options:[{jp:"n + x + y",en:"n + x + y"},{jp:"n × y / x",en:"n × y / x"},{jp:"n × x / y",en:"n × x / y"},{jp:"(n + x) / y",en:"(n + x) / y"}],correct:1,topic:"Capture-recapture",explain:"Tỷ lệ phát hiện bug nhân tạo = tỷ lệ bug thật: n/Tổng_thật = x/y → <b>Tổng_thật = n × y / x</b>."},
+      {jp:"捕獲・再捕獲法の欠点は何か？",en:"Disadvantage of capture-recapture?",options:[{jp:"人工バグが「わざとらしく」、すぐ発見されてしまい、推定値が実際より小さくなる",en:"Artificial bugs are obvious, easily found, underestimation"},{jp:"計算が複雑",en:"Calculation is complex"},{jp:"1チームしか使えない",en:"Can use only 1 team"},{jp:"人工バグの作成が簡単すぎる",en:"Creating artificial bugs is too easy"}],correct:0,topic:"Capture-recapture",explain:"Bug nhân tạo dễ phát hiện hơn bug thật → x overestimate, y underestimate → <code>n×y/x</code> ra thấp hơn thực tế. Weakness lớn."},
+      {jp:"２段階エディット法でA=a, B=b, 共通=c のとき、バグ総数の推定値は？",en:"Two-stage edit: A=a, B=b, common=c. Estimated total?",options:[{jp:"a + b - c",en:"a + b - c"},{jp:"a × b / c",en:"a × b / c"},{jp:"(a + b) / c",en:"(a + b) / c"},{jp:"a × b - c",en:"a × b - c"}],correct:1,topic:"Two-stage edit",explain:"Cùng nguyên lý capture-recapture. A 'đánh dấu' a bug; B tìm b bug; c trùng: a/Tổng = c/b → <b>Tổng = a × b / c</b>. A+B-C là đã tìm (loại trùng)."},
+      {jp:"演習: A=10, B=50, 共通=5 の場合、バグ総数の推定値は？",en:"A=10, B=50, common=5. Estimated total?",options:[{jp:"55",en:"55"},{jp:"75",en:"75"},{jp:"100",en:"100"},{jp:"250",en:"250"}],correct:2,topic:"Two-stage edit",explain:"T = a×b/c = 10×50/5 = <b>100</b>. (Bài tập 1① của lec 08.)"},
+      {jp:"演習: A=100, B=80, 共通=20。未検出残存バグ数は？",en:"A=100, B=80, common=20. How many bugs remain undetected?",options:[{jp:"200",en:"200"},{jp:"240",en:"240"},{jp:"400",en:"400"},{jp:"60",en:"60"}],correct:1,topic:"Two-stage edit",explain:"Tổng = 100×80/20 = 400. Đã tìm = 100+80-20 = 160. Còn lại = 400-160 = <b>240</b>. Công thức: T − a − b + c."},
+      {jp:"２段階エディット法の特徴として正しいのはどれか？",en:"Which is correct about two-stage edit?",options:[{jp:"人工バグが必要",en:"Requires artificial bugs"},{jp:"1チームで十分",en:"One team is enough"},{jp:"2チームが必要で時間とコストがかかる",en:"Needs 2 teams, costs more time and money"},{jp:"推定値は常に実際より大きい",en:"Estimate is always higher than actual"}],correct:2,topic:"Two-stage edit",explain:"Cải tiến capture-recapture: KHÔNG cần bug nhân tạo, nhưng cần 2 team độc lập → tốn 2× chi phí. Vẫn ước lượng thấp hơn thực tế."},
+      {jp:"SRGMで、指数形モデルの平均値関数は？",en:"Mean value function of Exponential SRGM?",options:[{jp:"H(t) = a · t",en:"H(t) = a · t"},{jp:"H(t) = a · (1 − e^(−bt))",en:"H(t) = a · (1 − e^(−bt))"},{jp:"H(t) = a · (1 − (1 + bt) · e^(−bt))",en:"H(t) = a · (1 − (1 + bt) · e^(−bt))"},{jp:"H(t) = a · log(bt)",en:"H(t) = a · log(bt)"}],correct:1,topic:"SRGM (Exp/Delayed S/NHPP)",explain:"<b>Exponential SRGM: H(t) = a·(1 − e^(−bt))</b>. a = tổng bug khi t→∞. b = tốc độ phát hiện (constant). C là delayed S-shaped."},
+      {jp:"遅延Ｓ字形（delayed S-shaped）モデルの平均値関数は？",en:"Mean value function of Delayed S-shaped SRGM?",options:[{jp:"H(t) = a · (1 − e^(−bt))",en:"H(t) = a · (1 − e^(−bt))"},{jp:"H(t) = a · (1 − (1 + bt) · e^(−bt))",en:"H(t) = a · (1 − (1 + bt) · e^(−bt))"},{jp:"H(t) = a · e^(−bt)",en:"H(t) = a · e^(−bt)"},{jp:"H(t) = a · t^b",en:"H(t) = a · t^b"}],correct:1,topic:"SRGM (Exp/Delayed S/NHPP)",explain:"<b>Delayed S-shaped: H(t) = a·(1 − (1+bt)·e^(−bt))</b>. Hình chữ S. Phản ánh phần mềm phức tạp có độ trễ giữa 'phát hiện failure' và 'tìm ra fault'."},
+      {jp:"多くのNHPPモデルで共通する仮定は何か？",en:"Common assumption in most NHPP models?",options:[{jp:"バグ発見率は時間とともに増える",en:"Bug detection rate increases over time"},{jp:"単位時間あたりに発見されるバグ数は、残存しているバグ数に比例する",en:"Bugs found per unit time is proportional to remaining bugs"},{jp:"バグの発見はランダム",en:"Bug detection is purely random"},{jp:"バグの総数は無限",en:"Total bug count is infinite"}],correct:1,topic:"SRGM (Exp/Delayed S/NHPP)",explain:"Giả định cốt lõi: <code>h(t) = b(t)·(a − H(t))</code>. Trực giác: càng còn nhiều bug → càng dễ tìm; càng test lâu → bug còn ít → tốc độ giảm."},
+      {jp:"バグ密度を使った推定で、開発規模 20 KLOC、過去のバグ密度 2.5 件/KLOC の場合、予想総バグ数は？",en:"Bug density: project 20 KLOC, density 2.5 bugs/KLOC. Estimated total?",options:[{jp:"8",en:"8"},{jp:"50",en:"50"},{jp:"100",en:"100"},{jp:"250",en:"250"}],correct:1,topic:"Bug density",explain:"Tổng = mật độ × quy mô = 2.5 × 20 = <b>50 bug</b>."},
+      {jp:"上記の状況で、現在 38 件のバグを見つけている場合、未検出と予想されるバグ数は？",en:"38 bugs found in above case. How many undetected?",options:[{jp:"0",en:"0"},{jp:"12",en:"12"},{jp:"38",en:"38"},{jp:"50",en:"50"}],correct:1,topic:"Bug density",explain:"Tổng 50, đã tìm 38 → Còn = 50−38 = <b>12</b> (24%). Đáp án bài 2 lec 08."},
+      {jp:"MTBFとは何の略か？",en:"What does MTBF stand for?",options:[{jp:"Mean Time Between Failure",en:"Mean Time Between Failure"},{jp:"Maximum Time Before Failure",en:"Maximum Time Before Failure"},{jp:"Minimum Time Between Faults",en:"Minimum Time Between Faults"},{jp:"Mean Test of Bug Frequency",en:"Mean Test of Bug Frequency"}],correct:0,topic:"MTBF",explain:"<b>MTBF = Mean Time Between Failure</b>. Đo khoảng TB giữa 2 lần failure. MTBF dài → độ tin cậy cao. Cần môi trường test ≈ vận hành thật."},
+      {jp:"SRGM のパラメータ推定が「安定」になるのはいつか？",en:"When does SRGM parameter estimation become stable?",options:[{jp:"テスト開始直後",en:"Right after testing starts"},{jp:"テストが 50〜60% 完了した後",en:"After 50-60% of testing"},{jp:"テストが 100% 完了した後",en:"After 100%"},{jp:"テストの長さに無関係",en:"Regardless of duration"}],correct:1,topic:"SRGM (Exp/Delayed S/NHPP)",explain:"Giáo trình: ổn định khi đã test xong 50-60%. Trước đó đường cong chưa rõ hình dạng → fit không chính xác."},
+      {jp:"三種類のホワイトボックステスト（C0、C1、C2）について、現実的に最も実現しやすいのはどれか？",en:"Which is realistically easiest to achieve?",options:[{jp:"C0（命令網羅）",en:"C0 (statement)"},{jp:"C1（分岐網羅）",en:"C1 (branch)"},{jp:"C2（条件網羅）",en:"C2 (condition)"},{jp:"すべて同じ難易度",en:"All equally difficult"}],correct:0,topic:"C0/C1/C2 lý thuyết",explain:"C0 dễ nhất (chỉ ghé qua mỗi câu lệnh). C1 phức tạp hơn (cả T và F). C2 có thể bùng nổ 2ⁿ. 'C0 là cơ bản, ít nhất phải đạt 100%'."},
+      {jp:"「ブラックボックステストとホワイトボックステストの関係」について正しいのはどれか？",en:"Relationship between black-box and white-box testing?",options:[{jp:"ホワイトボックスはブラックボックスより強い",en:"White-box is stronger than black-box"},{jp:"ホワイトボックスは仕様通りかをテストしない、ブラックボックスを補強する役割",en:"White-box doesn't test spec compliance; complements black-box"},{jp:"どちらか一方しか使えない",en:"Only one can be used"},{jp:"ホワイトボックスは無意味",en:"White-box is meaningless"}],correct:1,topic:"White-box định nghĩa & phạm vi",explain:"White-box KHÔNG kiểm spec → 'yếu' ở khía cạnh đó. Nhưng phát hiện tổ hợp điều kiện phức tạp mà black-box bỏ sót → BỔ TRỢ. Thực tế: black-box trước → đo C0/C1 → bổ sung white-box."},
+      {jp:"性能テスト、記憶域テスト、ストレステストの共通点は何か？",en:"What do performance, storage, and stress testing have in common?",options:[{jp:"すべて入出力の正しさをテスト",en:"All test I/O correctness"},{jp:"いずれも非機能要件のテスト",en:"All test non-functional requirements"},{jp:"すべてランダムなテスト",en:"All are random tests"},{jp:"すべて単体テストに分類",en:"All are unit tests"}],correct:1,topic:"Random testing & non-functional",explain:"3 loại đều test <b>non-functional</b>: Performance (response time), Storage (memory/disk), Stress (overload). Khác functional test."}
+    ]
+  },
+  set3: {
+    title: "Bộ 3 — Programming & Quality",
+    subtitle: "Lectures 09, 12 · Programming Tips, XP/TDD, Quality, Metrics",
+    topics: {
+      "Vai trò programming, naming": [1,2,3],
+      "Hard-coding, Macro": [4,7],
+      "Cyclomatic number": [5,6,28],
+      "Refactoring": [8],
+      "XP practices": [9,10,11,14,15,30],
+      "TDD": [12,13],
+      "Quality management": [16,21],
+      "6 loại Maintenance": [17,18,19],
+      "Regression test": [20],
+      "TQC, PDCA, Pareto": [22,23,29],
+      "Software metrics": [24,25,26,27]
+    },
+    questions: [
+      {jp:"「ソフトウェア開発 ≠ プログラミング」と言う理由は？",en:"Why 'Software development ≠ Programming'?",options:[{jp:"設計、要求分析、マネジメントも必要だから",en:"Design, requirements, and management are also necessary"},{jp:"プログラミングは簡単だから",en:"Because programming is easy"},{jp:"ソフトウェアにはコードがないから",en:"Because software has no code"},{jp:"開発はテストだけで成立するから",en:"Because development consists only of testing"}],correct:0,topic:"Vai trò programming, naming",explain:"Phần mềm lớn (OS smartphone hàng triệu dòng) không thể chỉ bằng 'code giỏi' mà phải có cả: requirements analysis, design, project management."},
+      {jp:"プログラミングで「分かりやすさ」が重要な理由は？",en:"Why is 'readability' important in programming?",options:[{jp:"コンピュータが早く実行するため",en:"So computers execute faster"},{jp:"自分や他人が保守できるようにするため",en:"So oneself or others can maintain it"},{jp:"コンパイル時間が短くなるため",en:"To reduce compilation time"},{jp:"メモリ使用量を減らすため",en:"To reduce memory usage"}],correct:1,topic:"Vai trò programming, naming",explain:"Code chính bạn viết sau 6 tháng cũng có thể không hiểu. Người khác sửa code → cần hiểu. 'Self-only readable' code = không bảo trì được."},
+      {jp:"関数名の命名方法として、Yes/No を返す関数に適切なのは？",en:"For Yes/No returning functions, appropriate naming style?",options:[{jp:"get_xxx",en:"get_xxx"},{jp:"is_xxx, has_xxx",en:"is_xxx, has_xxx"},{jp:"print_xxx",en:"print_xxx"},{jp:"sort_xxx",en:"sort_xxx"}],correct:1,topic:"Vai trò programming, naming",explain:"Boolean function dùng tiền tố <code>is_</code>, <code>has_</code>, <code>can_</code>: is_empty, is_leap_year, has_next..."},
+      {jp:"ハードコーディングを避ける利点でないものはどれか？",en:"Which is NOT a benefit of avoiding hard-coding?",options:[{jp:"変更に強い",en:"Easier to modify"},{jp:"意味が把握しやすい",en:"Meaning is easier to understand"},{jp:"設定管理がしやすい",en:"Configuration management is easier"},{jp:"実行速度が速くなる",en:"Execution becomes faster"}],correct:3,topic:"Hard-coding, Macro",explain:"3 lợi ích: dễ thay đổi, dễ hiểu ý nghĩa, dễ quản lý cấu hình. Tốc độ KHÔNG đổi: macro thay thế ở compile-time → giống hệt khi run."},
+      {jp:"サイクロマティック数（cyclomatic number）の定義は？",en:"Definition of cyclomatic number?",options:[{jp:"ソースコードの行数",en:"Number of lines of source code"},{jp:"フローチャート中の独立したループの個数（= 条件分岐の個数 + 1）",en:"Independent loops in flowchart (= conditional branches + 1)"},{jp:"関数の引数の数",en:"Number of function arguments"},{jp:"コンパイル時のエラー数",en:"Number of compilation errors"}],correct:1,topic:"Cyclomatic number",explain:"Cyclomatic (McCabe) = số condition + 1. Đo độ phức tạp. >10: bảo trì xấu. Cũng = số path độc lập tối thiểu cần test."},
+      {jp:"次のコードのサイクロマティック数は？\n\nvoid f(int x) {\n  if (x > 0) {\n    if (x > 10) {\n      printf(\"big\");\n    }\n  }\n}",en:"Cyclomatic number of:\n\nvoid f(int x) {\n  if (x > 0) {\n    if (x > 10) {\n      printf(\"big\");\n    }\n  }\n}",options:[{jp:"1",en:"1"},{jp:"2",en:"2"},{jp:"3",en:"3"},{jp:"4",en:"4"}],correct:2,topic:"Cyclomatic number",explain:"2 condition (<code>x>0</code>, <code>x>10</code>) → cyclomatic = 2 + 1 = <b>3</b>. Đếm if/while/for/case + 1."},
+      {jp:"マクロ定義の慣例として一般的なのは？",en:"Common convention for macro definitions?",options:[{jp:"すべて小文字",en:"All lowercase"},{jp:"すべて大文字",en:"All uppercase"},{jp:"キャメルケース",en:"camelCase"},{jp:"アンダースコア無し",en:"No underscores"}],correct:1,topic:"Hard-coding, Macro",explain:"Quy ước C: macro VIẾT HOA (<code>#define SIZE 256</code>), biến viết thường. Đọc code biết ngay là macro hay biến."},
+      {jp:"リファクタリング（refactoring）の定義は？",en:"Definition of refactoring?",options:[{jp:"機能を追加する",en:"Add functionality"},{jp:"コードの機能や意味を変えずに、可読性や保守性を向上させる",en:"Improve readability/maintainability without changing functionality"},{jp:"バグを修正する",en:"Fix bugs"},{jp:"ソースコードを暗号化する",en:"Encrypt source code"}],correct:1,topic:"Refactoring",explain:"Refactoring = cải tiến code <b>mà không đổi behavior</b>. KHÔNG thêm chức năng (enhancement). KHÔNG fix bug (corrective)."},
+      {jp:"XP (eXtreme Programming) の特徴ではないものはどれか？",en:"Which is NOT a characteristic of XP?",options:[{jp:"少人数での短期間開発",en:"Small-team short-term development"},{jp:"大規模で長期間の開発に最適",en:"Optimal for large-scale long-term"},{jp:"アジャイル開発手法",en:"Agile development"},{jp:"テストファースト",en:"Test-first"}],correct:1,topic:"XP practices",explain:"XP phù hợp <b>dự án nhỏ, ngắn</b> (vài tháng). Dự án lớn dùng Waterfall/Spiral. XP là Agile, có 12 practices đặc trưng."},
+      {jp:"XP の「テストファースト」とは？",en:"What is XP's 'test-first'?",options:[{jp:"テストプログラムを先に書いてから実装する",en:"Write test programs before implementing"},{jp:"テストツールを最初にインストール",en:"Install test tools first"},{jp:"テストを最後にやる",en:"Do testing last"},{jp:"開発者ではなくテスターが担当",en:"Assigned to testers"}],correct:0,topic:"XP practices",explain:"Viết test case TRƯỚC khi code. Test case = 'specification cụ thể'. Sau đó code đủ pass. Nền tảng TDD."},
+      {jp:"ペア・プログラミングの利点として正しくないものはどれか？",en:"Which is NOT an advantage of pair programming?",options:[{jp:"単純なミスが減る",en:"Simple mistakes are reduced"},{jp:"リアルタイムでレビューが行われる",en:"Real-time review happens"},{jp:"個人で集中して作業できる",en:"Can focus alone"},{jp:"一人が壁にぶつかってもペアが助ける",en:"If one hits wall, pair helps"}],correct:2,topic:"XP practices",explain:"Pair programming = 2 người cùng máy. Ít sai sót, review tức thời, người kia gỡ khi bí, chia sẻ kiến thức. Cần đổi cặp thường xuyên."},
+      {jp:"テスト駆動開発（TDD）の流れとして正しいのは？",en:"Correct flow of TDD?",options:[{jp:"テスト → 実装 → デバッグ",en:"Test → Implement → Debug"},{jp:"テストケース作成 → テスト（失敗）→ プログラミング → テスト（成功）→ リファクタリング",en:"Write test → Test (fail) → Code → Test (pass) → Refactor"},{jp:"設計 → 実装 → テスト",en:"Design → Implement → Test"},{jp:"リファクタリング → テスト → 実装",en:"Refactor → Test → Implement"}],correct:1,topic:"TDD",explain:"TDD (Red-Green-Refactor): Viết test → Test fail → Code → Test pass → Refactor → lặp. Test fail ban đầu là dấu hiệu tốt — chứng tỏ test thực sự kiểm tra."},
+      {jp:"TDD の特徴として正しいものは？",en:"Characteristic of TDD?",options:[{jp:"目標が明確になり、バグの見逃しを防げる",en:"Goals become clear, prevents missing bugs"},{jp:"テストが不要になる",en:"Testing becomes unnecessary"},{jp:"設計を省ける",en:"Design can be skipped"},{jp:"コードの量が必ず減る",en:"Code quantity always decreases"}],correct:0,topic:"TDD",explain:"TDD: (1) Mục tiêu rõ (test = spec cụ thể). (2) Khó bỏ sót bug (test chạy liên tục)."},
+      {jp:"XPの「共同所有」（collective ownership）とは何か？",en:"What is XP's 'collective ownership'?",options:[{jp:"メンバーなら誰でも自由にすべてのコードを閲覧・修正できる",en:"Any member can freely view/modify all code"},{jp:"コードの著作権は会社のもの",en:"Code copyright belongs to company"},{jp:"全員が同じファイルを編集",en:"Everyone edits the same file"},{jp:"コードを公開する",en:"Open-source the code"}],correct:0,topic:"XP practices",explain:"Không có 'code thuộc 1 người', ai cũng sửa được. Lợi: không bottleneck. Cần version control."},
+      {jp:"XPの「メタファ」（Metaphor）の役割は？",en:"Role of XP's 'Metaphor'?",options:[{jp:"システムの構成や機能を例えて関係者で共有",en:"Use analogies for system structure to share"},{jp:"コードのコメントを増やす",en:"Add more comments"},{jp:"ファイル名を統一する",en:"Standardize file names"},{jp:"文字修飾を統一",en:"Standardize text formatting"}],correct:0,topic:"XP practices",explain:"Metaphor = ẩn dụ chung. VD: 'hệ thống như hộp thư bưu điện' → cả team hiểu rõ vai trò module, đỡ phải giải thích."},
+      {jp:"品質管理（quality management）の活動として最も適切な記述は？",en:"Best description of quality management?",options:[{jp:"顧客の要求を満たすように製品を提供し、なおかつ無駄なく経済的に行う",en:"Meet customer requirements economically without waste"},{jp:"バグを完全になくすこと",en:"Eliminate all bugs"},{jp:"開発期間を短くする",en:"Shorten development time"},{jp:"コストだけを下げる",en:"Reduce only cost"}],correct:0,topic:"Quality management",explain:"Quality management 2 mặt: (1) Đúng yêu cầu (chất lượng). (2) Kinh tế (không lãng phí effort)."},
+      {jp:"保守の分類（ISO 14764-2006）で、「環境の変化に対応するための修正」は？",en:"In ISO 14764, 'modification for environment change' is:",options:[{jp:"是正保守 (Corrective)",en:"Corrective"},{jp:"適応保守 (Adaptive)",en:"Adaptive"},{jp:"完全化保守 (Perfective)",en:"Perfective"},{jp:"予防保守 (Preventive)",en:"Preventive"}],correct:1,topic:"6 loại Maintenance",explain:"<b>Adaptive (適応保守)</b> = sửa để thích ứng môi trường (OS update, lib version, hardware). VD: app iOS 14 update cho iOS 17."},
+      {jp:"「障害として表面化する前に問題を発見し修正する」保守の種類は？",en:"'Modification before problems surface as failures' is what maintenance?",options:[{jp:"是正保守",en:"Corrective"},{jp:"緊急保守",en:"Emergency"},{jp:"予防保守",en:"Preventive"},{jp:"改良保守",en:"Enhancement"}],correct:2,topic:"6 loại Maintenance",explain:"<b>Preventive (予防保守)</b>: ngăn TRƯỚC khi vấn đề biểu hiện. Đối lập Corrective (sửa SAU KHI lỗi)."},
+      {jp:"是正保守と予防保守の違いとして最も正しいのは？",en:"Correct difference between corrective and preventive maintenance?",options:[{jp:"是正は問題が表面化してから対処、予防は表面化する前に対処",en:"Corrective addresses after surfacing, preventive before"},{jp:"是正は無料、予防は有料",en:"Corrective free, preventive paid"},{jp:"是正は自動、予防は手動",en:"Corrective auto, preventive manual"},{jp:"是正は短期間、予防は長期間",en:"Corrective short-term, preventive long-term"}],correct:0,topic:"6 loại Maintenance",explain:"Câu chốt: Corrective = sửa SAU KHI lỗi xảy ra. Preventive = sửa TRƯỚC KHI lỗi biểu hiện thành failure. Khác về <b>thời điểm xử lý</b>."},
+      {jp:"回帰テスト（regression testing）の目的は何か？",en:"Purpose of regression testing?",options:[{jp:"新機能をテストする",en:"Test new features"},{jp:"修正したモジュールと関連するモジュールを再テストする",en:"Re-test modified module and related ones"},{jp:"性能を測定する",en:"Measure performance"},{jp:"ユーザ受入れを確認",en:"Confirm user acceptance"}],correct:1,topic:"Regression test",explain:"Khi sửa code, có thể vô tình break module khác → phải test lại không chỉ module vừa sửa mà cả module liên quan. '1 dòng code đổi có thể làm sập hệ thống'."},
+      {jp:"総合的品質管理（TQC）の特徴として正しくないのは？",en:"Which is NOT a characteristic of TQC?",options:[{jp:"重点管理",en:"Priority management"},{jp:"源流管理",en:"Upstream management"},{jp:"KKD（経験・勘・度胸）",en:"KKD (Experience, Intuition, Guts)"},{jp:"PDCA サイクル",en:"PDCA cycle"}],correct:2,topic:"TQC, PDCA, Pareto",explain:"TQC dùng data-driven (見える化), ĐỐI LẬP với <b>KKD</b> (cảm tính). 6 TQC: 重点管理, 源流管理, 再発防止, データによる事実の把握, 標準化, PDCAサイクル."},
+      {jp:"PDCA サイクルの順序は？",en:"Order of PDCA cycle?",options:[{jp:"Plan → Do → Check → Action",en:"Plan → Do → Check → Action"},{jp:"Plan → Check → Do → Action",en:"Plan → Check → Do → Action"},{jp:"Do → Plan → Check → Action",en:"Do → Plan → Check → Action"},{jp:"Action → Plan → Do → Check",en:"Action → Plan → Do → Check"}],correct:0,topic:"TQC, PDCA, Pareto",explain:"<b>PDCA = Plan → Do → Check → Action</b> (rồi lặp). Vòng cải tiến liên tục cốt lõi TQC/TQM."},
+      {jp:"パレートの原理（80:20の法則）をソフトウェアに適用すると？",en:"Applying Pareto principle (80:20 rule) to software?",options:[{jp:"バグの 80% は 20% のモジュールに存在する",en:"80% of bugs exist in 20% of modules"},{jp:"バグの 80% は 80% のモジュールに存在する",en:"80% of bugs exist in 80% of modules"},{jp:"バグはすべてのモジュールに均等",en:"Bugs are evenly distributed"},{jp:"バグは 50% のモジュールに集中",en:"Bugs concentrate in 50% of modules"}],correct:0,topic:"TQC, PDCA, Pareto",explain:"<b>80% bug ở 20% module</b>. → Test/review ưu tiên 20% đó. Motivation cho Fault-Prone Module Analysis (lec 13)."},
+      {jp:"ソフトウェアメトリクスの目的は？",en:"Purpose of software metrics?",options:[{jp:"評価値を直接与える",en:"Directly provide evaluation values"},{jp:"特性を測定すること",en:"To measure characteristics"},{jp:"バグを修正する",en:"Fix bugs"},{jp:"コードを自動生成する",en:"Auto-generate code"}],correct:1,topic:"Software metrics",explain:"Metrics để <b>đo đặc tính</b>, KHÔNG phải đánh giá trực tiếp. VD: LOC đo quy mô — 'code dài' không đồng nghĩa 'code xấu'."},
+      {jp:"LOC（Lines Of Code）の一般的な数え方は？",en:"How is LOC generally counted?",options:[{jp:"コメント行と空行を含む",en:"Includes comments and blank lines"},{jp:"コメント行と空行は含めない",en:"Excludes comments and blank lines"},{jp:"ファイルサイズで数える",en:"Counted by file size"},{jp:"関数の数で数える",en:"By number of functions"}],correct:1,topic:"Software metrics",explain:"LOC tiêu chuẩn: <b>không tính</b> comment + blank line. KLOC = 1000 LOC. Dùng cho bug density (bug/KLOC)."},
+      {jp:"「右に歪んだ分布」（right-skewed distribution）について正しいのは？",en:"About right-skewed distribution?",options:[{jp:"平均値 > 中央値",en:"Mean > Median"},{jp:"平均値 < 中央値",en:"Mean < Median"},{jp:"平均値 = 中央値",en:"Mean = Median"},{jp:"対数変換すると右に歪む",en:"Becomes right-skewed after log"}],correct:0,topic:"Software metrics",explain:"Right-skewed = đuôi phải dài. Mean bị kéo về outliers → <b>mean > median</b>. LOC, cyclomatic thường right-skewed. Log transformation giúp phân tán."},
+      {jp:"CM1データセットで:\n- バグ有り: 平均 62.8, 中央値 42.5\n- バグ無し: 平均 26.1, 中央値 15\nこの結果から何が分かるか？",en:"In CM1 dataset:\n- Buggy: mean 62.8, median 42.5\n- Non-buggy: mean 26.1, median 15\nWhat does this suggest?",options:[{jp:"サイズの大きいモジュールほどバグが多い傾向",en:"Larger modules tend to have more bugs"},{jp:"サイズとバグは無関係",en:"Size and bugs are unrelated"},{jp:"小さいモジュールほどバグが多い",en:"Smaller modules have more bugs"},{jp:"バグ無しモジュールの方が複雑",en:"Non-buggy modules are more complex"}],correct:0,topic:"Software metrics",explain:"Module có bug có LOC TB 2.4× module không bug → <b>module lớn → nhiều bug hơn</b>. Cơ sở thực nghiệm cho fault-prone analysis."},
+      {jp:"プログラムの「複雑さ」を測る指標として代表的なのは？",en:"Representative metric for 'complexity'?",options:[{jp:"LOC",en:"LOC"},{jp:"サイクロマティック数（McCabe）",en:"Cyclomatic number (McCabe)"},{jp:"コメントの個数",en:"Number of comments"},{jp:"ファイルのサイズ",en:"File size"}],correct:1,topic:"Cyclomatic number",explain:"<b>Cyclomatic (McCabe)</b>: đo độ phức tạp control flow. LOC chỉ đo <i>quy mô</i>. 2 metric chính: LOC (kích thước) + Cyclomatic (phức tạp)."},
+      {jp:"「ありがちなミスを列挙する」のはチェックシート作成時の重要なポイント。これは品質管理のどの活動か？",en:"'Listing common mistakes' in checklist. Which QM activity?",options:[{jp:"コードレビュー",en:"Code review"},{jp:"標準化と再発防止",en:"Standardization and prevention of recurrence"},{jp:"ストレステスト",en:"Stress test"},{jp:"性能テスト",en:"Performance test"}],correct:1,topic:"TQC, PDCA, Pareto",explain:"Checklist = <b>chuẩn hoá (標準化)</b> + <b>ngăn tái phát (再発防止)</b> — 2/6 đặc trưng TQC. Liệt kê lỗi hay gặp → tránh lặp lại."},
+      {jp:"XPの「⑩週４０時間労働」の意図は？",en:"Intent of XP's '40-hour week' practice?",options:[{jp:"残業や疲労では生産性が上がらないため",en:"OT and fatigue don't increase productivity"},{jp:"法律で決まっているから",en:"Because it's the law"},{jp:"給料を計算しやすくするため",en:"To ease salary calculation"},{jp:"コードの品質を上げるため直接的な技術",en:"Direct technique to increase code quality"}],correct:0,topic:"XP practices",explain:"40-hour = mục tiêu giữ năng suất bền vững. Mệt mỏi → giảm chất lượng code, đặc biệt khi pair programming (1 người mệt → cả pair sập)."}
+    ]
+  },
+  set4: {
+    title: "Bộ 4 — Bug Prediction & Mixed Review",
+    subtitle: "Lecture 13 + Tổng hợp ôn tập",
+    topics: {
+      "Fault-Prone & Test Priority": [1,9,10],
+      "Recall/Precision/F-value (lý thuyết)": [2,3,4],
+      "Recall/Precision/F-value (tính toán)": [5,6,7],
+      "Vì sao harmonic mean?": [8],
+      "Logit/Sigmoid/Logistic Regression": [11,12,13],
+      "Imbalanced Data, SMOTE": [14,15,16,29],
+      "Multiple metrics, Random seed": [17,18],
+      "Comprehensive Review": [19,20,21,22,23,24,25,26,27,28,30]
+    },
+    questions: [
+      {jp:"Fault-Prone モジュール分析の主な目的は何か？",en:"Main purpose of Fault-Prone module analysis?",options:[{jp:"すべてのモジュールを均等にテストする",en:"Test all modules equally"},{jp:"フォールトがありそうな部分を特定してテスト・レビューを効率化する",en:"Identify likely-faulty parts to optimize testing/reviewing"},{jp:"コードを自動生成",en:"Auto-generate code"},{jp:"コンパイラを最適化",en:"Optimize the compiler"}],correct:1,topic:"Fault-Prone & Test Priority",explain:"Dựa trên Pareto (80/20): tìm 20% module có nguy cơ bug cao → ưu tiên test/review. So sánh: 'Đâu là ngã tư hay xảy ra tai nạn?'"},
+      {jp:"再現率（recall）の公式は？",en:"Formula for recall?",options:[{jp:"TP / (TP + FP)",en:"TP / (TP + FP)"},{jp:"TP / (TP + FN)",en:"TP / (TP + FN)"},{jp:"(TP + TN) / (TP + TN + FP + FN)",en:"(TP + TN) / (TP + TN + FP + FN)"},{jp:"2 × R × P / (R + P)",en:"2 × R × P / (R + P)"}],correct:1,topic:"Recall/Precision/F-value (lý thuyết)",explain:"<b>Recall = TP / (TP + FN)</b> = (đoán đúng buggy) / (tổng buggy thật). Đo 'ta tìm được bao nhiêu % bug thực'. A là precision, D là F."},
+      {jp:"適合率（precision）の公式は？",en:"Formula for precision?",options:[{jp:"TP / (TP + FN)",en:"TP / (TP + FN)"},{jp:"TP / (TP + FP)",en:"TP / (TP + FP)"},{jp:"FN / (FN + TN)",en:"FN / (FN + TN)"},{jp:"FP / (FP + TP)",en:"FP / (FP + TP)"}],correct:1,topic:"Recall/Precision/F-value (lý thuyết)",explain:"<b>Precision = TP / (TP + FP)</b> = (đoán đúng buggy) / (tổng module đoán là buggy). Đo 'trong những lần ta cảnh báo, bao nhiêu % thực sự đúng'."},
+      {jp:"F値の定義は？",en:"Definition of F-value?",options:[{jp:"再現率と適合率の算術平均",en:"Arithmetic mean"},{jp:"再現率と適合率の調和平均",en:"Harmonic mean of recall and precision"},{jp:"再現率と適合率の幾何平均",en:"Geometric mean"},{jp:"再現率 + 適合率",en:"Recall + precision"}],correct:1,topic:"Recall/Precision/F-value (lý thuyết)",explain:"<b>F-value = harmonic mean</b> của R và P: <code>F = 2·R·P / (R + P)</code>. Trừng phạt khi 1 trong 2 thấp."},
+      {jp:"演習: TP=10, FP=31, FN=20, TN=239 のとき再現率は？",en:"TP=10, FP=31, FN=20, TN=239. Recall?",options:[{jp:"0.244",en:"0.244"},{jp:"0.333",en:"0.333"},{jp:"0.282",en:"0.282"},{jp:"0.500",en:"0.500"}],correct:1,topic:"Recall/Precision/F-value (tính toán)",explain:"Recall = TP/(TP+FN) = 10/30 ≈ <b>0.333</b>. (Số trong bài giảng lec 13: CC>10, 41 dự đoán buggy, 10 đúng, tổng buggy thực = 30.)"},
+      {jp:"上の状況で適合率は？",en:"In the same case, precision?",options:[{jp:"0.244",en:"0.244"},{jp:"0.333",en:"0.333"},{jp:"0.282",en:"0.282"},{jp:"0.500",en:"0.500"}],correct:0,topic:"Recall/Precision/F-value (tính toán)",explain:"Precision = TP/(TP+FP) = 10/41 ≈ <b>0.244</b>."},
+      {jp:"上の状況で F 値は？",en:"F-value in same case?",options:[{jp:"0.244",en:"0.244"},{jp:"0.333",en:"0.333"},{jp:"0.282",en:"0.282"},{jp:"0.500",en:"0.500"}],correct:2,topic:"Recall/Precision/F-value (tính toán)",explain:"F = 2·R·P/(R+P) = 2·0.333·0.244 / (0.333+0.244) ≈ <b>0.282</b>."},
+      {jp:"なぜ F 値は調和平均を使うのか？",en:"Why does F-value use harmonic mean?",options:[{jp:"計算が簡単だから",en:"Easy to calculate"},{jp:"どちらか一方が低い場合に厳しく評価できるから",en:"Penalizes when either is low"},{jp:"統計学的に決まっているから",en:"Statistical convention"},{jp:"平均値より大きくなるから",en:"It's larger than arithmetic mean"}],correct:1,topic:"Vì sao harmonic mean?",explain:"Harmonic ≤ arithmetic mean. Khi 1 trong 2 quá thấp → harmonic giảm mạnh → F thấp. Đảm bảo <b>cả 2 cùng cao</b> mới đạt F cao."},
+      {jp:"メトリクス値の大きい順にテストする方法の意味は？",en:"Meaning of testing in order of decreasing metric?",options:[{jp:"コーディング標準を確認する",en:"Confirm coding standards"},{jp:"バグがありそうなモジュールを優先してテスト",en:"Prioritize likely-buggy modules"},{jp:"機能の重要度を測定",en:"Measure feature importance"},{jp:"パフォーマンスを最適化",en:"Optimize performance"}],correct:1,topic:"Fault-Prone & Test Priority",explain:"Test prioritization: nếu metric tương quan với bug → test module có metric lớn TRƯỚC → tìm bug nhanh hơn. Đo bằng '% test cần để tìm 80% bug'."},
+      {jp:"「80% のバグをどれだけ少ないテストで見つけたか」が 0.42 であった。何を意味するか？",en:"'Ratio to find 80% bugs' is 0.42. What does it mean?",options:[{jp:"テストの 42% でバグの 80% を発見",en:"42% of tests found 80% of bugs"},{jp:"バグの 42% は無視",en:"42% of bugs ignored"},{jp:"テストの 80% が無駄",en:"80% of tests are wasted"},{jp:"効率はランダム",en:"Efficiency is random"}],correct:0,topic:"Fault-Prone & Test Priority",explain:"Chỉ cần test <b>42%</b> module (sắp giảm theo metric) đã tìm 80% bug. <b>Càng nhỏ càng tốt</b>. Lec 13: CC = 0.42, LOC+CALL+CC logistic = 0.46, sau SMOTE = 0.40."},
+      {jp:"ロジット変換（logit transformation）の式は？",en:"Logit transformation formula?",options:[{jp:"y = p × (1 − p)",en:"y = p × (1 − p)"},{jp:"y = log(p / (1 − p))",en:"y = log(p / (1 − p))"},{jp:"y = exp(p)",en:"y = exp(p)"},{jp:"y = 1 / (1 + p)",en:"y = 1 / (1 + p)"}],correct:1,topic:"Logit/Sigmoid/Logistic Regression",explain:"<b>Logit: y = log(p / (1−p))</b>. Biến p ∈ [0,1] sang y ∈ (−∞, +∞) để fit bằng linear regression. p=0.5 → y=0."},
+      {jp:"ロジット変換の逆関数（シグモイド）は？",en:"Inverse of logit (sigmoid)?",options:[{jp:"p = 1 / (1 + e^(−y))",en:"p = 1 / (1 + e^(−y))"},{jp:"p = e^y / (1 + y)",en:"p = e^y / (1 + y)"},{jp:"p = log(y)",en:"p = log(y)"},{jp:"p = y^2",en:"p = y^2"}],correct:0,topic:"Logit/Sigmoid/Logistic Regression",explain:"<b>Sigmoid: p = 1 / (1 + e^(−y))</b>. Activation function nổi tiếng trong neural network. y=0 → p=0.5."},
+      {jp:"ロジスティック回帰モデルとは何か？",en:"What is the logistic regression model?",options:[{jp:"目的変数 y をロジット変換して線形重回帰モデルで表現したもの",en:"Apply logit to y, model with linear multiple regression"},{jp:"ニューラルネットワーク",en:"Neural network"},{jp:"k-meansクラスタリング",en:"k-means clustering"},{jp:"決定木",en:"Decision tree"}],correct:0,topic:"Logit/Sigmoid/Logistic Regression",explain:"Logistic regression: <code>y = logit(p) = a₁x₁ + a₂x₂ + ... + b</code>. Biến đổi qua logit để dùng phương pháp linear cho bài phân loại 0/1. R: <code>glm(BUG ~ CC+LOC, family='binomial')</code>."},
+      {jp:"バグ予測でバグ無しサンプルがバグ有りサンプルより圧倒的に多い場合、なぜ性能が悪くなるか？",en:"Why does performance suffer with imbalanced data?",options:[{jp:"全体の誤差最小化のため、モデルが「バグ無し」と予測しやすくなる",en:"Model tends to predict 'non-buggy' to minimize overall error"},{jp:"コンパイラが遅くなる",en:"Compiler becomes slow"},{jp:"データが破損する",en:"Data gets corrupted"},{jp:"サンプル数が多すぎる",en:"Too many samples"}],correct:0,topic:"Imbalanced Data, SMOTE",explain:"Imbalanced data: 30 buggy vs 270 non-buggy → model đoán 'non-buggy' cho hầu hết → high accuracy nhưng <b>recall thấp</b>. Lý do cần SMOTE."},
+      {jp:"SMOTE アルゴリズムの目的は何か？",en:"Purpose of SMOTE?",options:[{jp:"少数派のサンプルを近傍データを使って人工的に作成",en:"Artificially create minority samples using neighborhood data"},{jp:"多数派のサンプルを削除",en:"Delete majority samples"},{jp:"すべてのサンプルを正規化",en:"Normalize all samples"},{jp:"サンプルをランダムに混ぜる",en:"Randomly shuffle samples"}],correct:0,topic:"Imbalanced Data, SMOTE",explain:"SMOTE = Synthetic Minority Over-sampling Technique: sinh dữ liệu nhân tạo cho lớp thiểu số (buggy) bằng cách interpolate giữa các điểm gần nhau (k-NN). Khác oversampling đơn giản (chỉ duplicate)."},
+      {jp:"アンダーサンプリング（undersampling）とは何か？",en:"What is undersampling?",options:[{jp:"多数派から無作為抽出して一部のみ使用",en:"Random sampling from majority, using only subset"},{jp:"少数派を増やす",en:"Increase minority"},{jp:"サンプルを増やす",en:"Increase samples"},{jp:"ノイズを除く",en:"Remove noise"}],correct:0,topic:"Imbalanced Data, SMOTE",explain:"Undersampling: bỏ bớt mẫu lớp đa số (non-buggy). Đối lập oversampling. Cả hai giải quyết imbalanced data. Nhược: training data có thể quá ít."},
+      {jp:"単一メトリクスより複数メトリクスでバグ予測する利点は？",en:"Why use multiple metrics instead of single?",options:[{jp:"計算が簡単になる",en:"Easier to calculate"},{jp:"精度の高い予測ができる可能性がある",en:"Potentially higher accuracy"},{jp:"コードが短くなる",en:"Code becomes shorter"},{jp:"コンパイル時間が早くなる",en:"Faster compilation"}],correct:1,topic:"Multiple metrics, Random seed",explain:"Một metric (vd CC) không phản ánh hết. Kết hợp nhiều (CC + LOC + CALL...) qua logistic regression giúp predictor mạnh hơn. Tuy vẫn phụ thuộc data balance → cần SMOTE."},
+      {jp:"「乱数の種」（random seed）を設定する理由は？",en:"Why set a random seed?",options:[{jp:"計算を遅くするため",en:"To slow down computation"},{jp:"再現可能な結果を得るため",en:"To get reproducible results"},{jp:"ランダム性を増すため",en:"To increase randomness"},{jp:"メモリを節約",en:"To save memory"}],correct:1,topic:"Multiple metrics, Random seed",explain:"<code>set.seed(1234)</code> → đảm bảo cùng kết quả khi chạy lại. Quan trọng trong research, debugging, education."},
+      {jp:"（復習）「フォールト（fault）」と「故障（failure）」の関係は？",en:"(Review) Relationship between fault and failure?",options:[{jp:"フォールトは故障の原因となるコードの欠陥",en:"Fault is the code defect that causes failure"},{jp:"フォールトと故障は同じ意味",en:"Fault and failure mean the same"},{jp:"故障があるとフォールトが消える",en:"Failure makes fault disappear"},{jp:"関係はない",en:"Unrelated"}],correct:0,topic:"Comprehensive Review",explain:"Error → tạo ra → Fault (defect trong code) → khi chạy gây → Failure. Bug là từ tổng quát."},
+      {jp:"（復習）ブラックボックステストとホワイトボックステストの併用について現実的なのは？",en:"(Review) Realistic combination of black-box and white-box?",options:[{jp:"ブラックボックスをやってから網羅率を気にして補完",en:"Black-box first, complement based on coverage"},{jp:"ホワイトボックスだけで十分",en:"White-box alone is enough"},{jp:"同時に始める必要がある",en:"Must start simultaneously"},{jp:"互いに矛盾するので両方は使えない",en:"Cannot use both as they conflict"}],correct:0,topic:"Comprehensive Review",explain:"Thực tế: black-box trước (theo spec) → đo C0/C1 → nếu thấp bổ sung white-box. Spec là chuẩn quan trọng nhất; white-box bổ trợ."},
+      {jp:"（復習）次のコードのサイクロマティック数は？\n\nint f(int x){\n  if (x > 0) return 1;\n  else return -1;\n}",en:"(Review) Cyclomatic number of:\n\nint f(int x){\n  if (x > 0) return 1;\n  else return -1;\n}",options:[{jp:"1",en:"1"},{jp:"2",en:"2"},{jp:"3",en:"3"},{jp:"4",en:"4"}],correct:1,topic:"Comprehensive Review",explain:"1 condition (<code>x>0</code>) → cyclomatic = 1 + 1 = <b>2</b>. Bẫy: cyclomatic là tính chất của code, không phụ thuộc test case."},
+      {jp:"（復習）２段階エディット法で a=20, b=30, c=10 のとき、未検出バグ数は？",en:"(Review) Two-stage edit a=20, b=30, c=10. Undetected?",options:[{jp:"20",en:"20"},{jp:"40",en:"40"},{jp:"60",en:"60"},{jp:"30",en:"30"}],correct:0,topic:"Comprehensive Review",explain:"T = 20×30/10 = 60. Đã tìm = a+b−c = 40. Chưa tìm = 60−40 = <b>20</b>."},
+      {jp:"（復習）指数形 SRGM の H(t) で、t → ∞ のとき H(t) は何に近づくか？",en:"(Review) In Exp SRGM H(t)=a·(1−e^(−bt)), what does H(t) approach as t→∞?",options:[{jp:"0",en:"0"},{jp:"a",en:"a"},{jp:"b",en:"b"},{jp:"ab",en:"ab"}],correct:1,topic:"Comprehensive Review",explain:"t→∞: e^(−bt)→0, vậy H(t)→a×(1−0) = <b>a</b>. Đó là lý do a = 'tổng số bug khi t→∞'. b là tốc độ."},
+      {jp:"（復習）「品質」の概念として最も適切なのは？",en:"(Review) Most appropriate concept of 'quality'?",options:[{jp:"その製品やサービスが要求を満たしている程度",en:"Extent to which it satisfies requirements"},{jp:"コストが低いこと",en:"Low cost"},{jp:"開発が早いこと",en:"Fast development"},{jp:"コードが短いこと",en:"Short code"}],correct:0,topic:"Comprehensive Review",explain:"Định nghĩa kinh điển: chất lượng = 'mức độ đáp ứng requirements'. Bao gồm cả 'must-be' (đương nhiên phải có)."},
+      {jp:"（復習）V モデルでの対応について正しいのは？",en:"(Review) Correct mapping in V-model?",options:[{jp:"外部設計 ↔ システムテスト",en:"External design ↔ System test"},{jp:"要求分析 ↔ 単体テスト",en:"Requirements ↔ Unit test"},{jp:"内部設計 ↔ 受入れテスト",en:"Internal design ↔ Acceptance test"},{jp:"実装 ↔ 運用テスト",en:"Implementation ↔ Operation test"}],correct:0,topic:"Comprehensive Review",explain:"V-model: Requirements↔Acceptance, <b>External↔System ✓</b>, Internal↔Integration, Implementation↔Unit. B/C/D đều sai."},
+      {jp:"（復習）同値分割法と境界値分析法の組合せ方として推奨されるのは？",en:"(Review) How to combine equivalence partitioning and boundary value analysis?",options:[{jp:"同値分割で同値クラスを作り、境界値分析でクラスの端をテスト",en:"Equivalence to make classes, boundary value to test edges"},{jp:"どちらか一方のみ使う",en:"Use only one"},{jp:"互換性がないので組み合わせない",en:"Incompatible"},{jp:"順番は関係ない",en:"Order doesn't matter"}],correct:0,topic:"Comprehensive Review",explain:"Bổ trợ nhau: equivalence chia không gian (giảm số test). Boundary tập trung biên (bug hay ở đó). Kết hợp: test đại diện class + biên class."},
+      {jp:"（復習）過去のバグ密度を使った推定について正しいのは？",en:"(Review) About past bug density estimation?",options:[{jp:"単純だが予測精度は悪くない",en:"Simple but reasonably accurate"},{jp:"必ず正確",en:"Always exact"},{jp:"役に立たない",en:"Useless"},{jp:"統計学的に意味がない",en:"Statistically meaningless"}],correct:0,topic:"Comprehensive Review",explain:"Giáo trình: 'phương pháp đơn giản nhưng độ chính xác dự đoán không tệ'. Điều kiện: dự án mới tương tự dự án quá khứ. Đủ tốt làm baseline."},
+      {jp:"（復習）「コードの不吉なにおい（code smell）」の例は？",en:"(Review) Example of code smell?",options:[{jp:"重複したコード",en:"Duplicated code"},{jp:"関数名が長すぎる",en:"Function names too long"},{jp:"変数名が短すぎる",en:"Variable names too short"},{jp:"コメントが多すぎる",en:"Too many comments"}],correct:0,topic:"Comprehensive Review",explain:"<b>Duplicated code</b> — dấu hiệu cần refactor. Lặp 2+ lần → gom thành function. Smell phổ biến nhất."},
+      {jp:"logistic 回帰でバグ予測がうまくいかない場合、SMOTE 以外の解決策は？",en:"If logistic regression fails, alternative to SMOTE?",options:[{jp:"学習での重みを変える: 少数派サンプルの誤差を重くする",en:"Change learning weights: penalize minority errors more"},{jp:"すべてのデータを削除",en:"Delete all data"},{jp:"ランダムに予測",en:"Predict randomly"},{jp:"コンパイラを変える",en:"Change the compiler"}],correct:0,topic:"Imbalanced Data, SMOTE",explain:"2 cách xử lý imbalanced data: (1) Đổi trọng số học (tăng cost cho thiểu số). (2) Cân bằng training data (SMOTE/undersampling/oversampling)."},
+      {jp:"（総合）以下のテスト評価方法のうち、「実運用環境に近い形でのテスト」を必要とするのはどれか？",en:"(Comprehensive) Which requires 'testing close to real operational environment'?",options:[{jp:"命令網羅率 (C0)",en:"Statement coverage (C0)"},{jp:"MTBF",en:"MTBF"},{jp:"２段階エディット法",en:"Two-stage edit"},{jp:"バグ密度",en:"Bug density"}],correct:1,topic:"Comprehensive Review",explain:"<b>MTBF chỉ có ý nghĩa khi môi trường test ≈ vận hành thực</b>. Nếu test theo input artificial → MTBF không phản ánh đúng. Cần random testing với phân phối phù hợp (Poisson cho server)."}
+    ]
+  }
+};
+</script>
+<script id="study-data-script">
+const STUDY_HTML = `
+<h1>📚 Ôn tập Kiểm chứng phần mềm (SE113)</h1>
+<p class="text-soft" style="font-size: 1.1rem;">Tổng hợp 9 lecture, 11 phần lý thuyết — biên soạn cho người mới bắt đầu.</p>
+
+<section id="phan-0" data-toc="Phần 0 — Tổng quan">
+<h2>PHẦN 0 — TỔNG QUAN MÔN HỌC</h2>
+<p>Môn học tên là <strong>Software Testing</strong> (Kiểm thử phần mềm — テスト). Tuy gọi là "Testing" nhưng thực ra bao quát rất rộng: từ Software Engineering cơ bản → quy trình phát triển → các phương pháp kiểm thử → đánh giá độ tin cậy → quản lý chất lượng → dự đoán lỗi bằng học máy.</p>
+<h3 id="lo-trinh-15-buoi">Lộ trình 15 buổi</h3>
+<table>
+<thead><tr><th>Buổi</th><th>Chủ đề</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Giới thiệu khoá học</td></tr>
+<tr><td>2</td><td>Tổng quan Software Engineering</td></tr>
+<tr><td>3</td><td>Quy trình phát triển phần mềm</td></tr>
+<tr><td>4</td><td><strong>Black-box testing — thiết kế test case</strong></td></tr>
+<tr><td>6</td><td><strong>White-box testing</strong></td></tr>
+<tr><td>8</td><td><strong>Đánh giá test &amp; độ tin cậy</strong></td></tr>
+<tr><td>9</td><td>Kỹ thuật lập trình phục vụ test</td></tr>
+<tr><td>12</td><td><strong>Quản lý chất lượng &amp; Software Metrics</strong></td></tr>
+<tr><td>13</td><td><strong>Dự đoán lỗi &amp; lập kế hoạch test</strong></td></tr>
+</tbody></table>
+<p>➡️ <strong>Các phần in đậm là trọng tâm chắc chắn ra thi.</strong></p>
+</section>
+
+<section id="phan-1" data-toc="Phần 1 — Software Engineering">
+<h2>PHẦN 1 — CÔNG NGHỆ PHẦN MỀM (Software Engineering) — Lec 02</h2>
+
+<h3 id="se-la-gi">1.1. Software Engineering là gì?</h3>
+<blockquote>"Bộ môn khoa học nhằm <strong>phát triển phần mềm chất lượng cao một cách hiệu quả</strong>".</blockquote>
+<p>Bao gồm:</p>
+<ul>
+<li><strong>Lý thuyết &amp; kỹ thuật</strong>: requirements analysis, design, programming, testing…</li>
+<li><strong>Quản lý dự án phát triển</strong> (development management).</li>
+</ul>
+
+<h3 id="nguoi-thang">1.2. Khái niệm "Người-tháng" (Man-month)</h3>
+<ul>
+<li>1 Người-tháng = công sức 1 người làm trong 1 tháng.</li>
+<li>Ví dụ: 6 người-tháng = 3 kỹ sư × 2 tháng.</li>
+<li><strong>Sai lầm cổ điển</strong>: thêm người vào dự án trễ deadline → còn hỗn loạn hơn. ➡ Phải có <strong>quy trình phát triển tổ chức bài bản</strong>.</li>
+</ul>
+
+<h3 id="dac-trung-pm">1.3. Đặc trưng của phần mềm (4 đặc điểm)</h3>
+<ol>
+<li><strong>Khó nắm bắt hiện trạng (logical, not physical)</strong> — phần mềm là thực thể <em>logic</em>.</li>
+<li><strong>Công việc tập trung ở giai đoạn phát triển</strong> — "sản xuất" chỉ là copy.</li>
+<li><strong>Vận hành – bảo trì kéo dài rất lâu</strong> — 10-30 năm là bình thường. ➡ <strong>Maintainability</strong> cực kỳ quan trọng.</li>
+<li><strong>Khó tái sử dụng</strong> — phần cứng dùng linh kiện sẵn có; phần mềm cần customize nhiều.</li>
+</ol>
+
+<h3 id="code-clone">1.4. Code Clone là gì?</h3>
+<ul>
+<li><strong>Code clone</strong> = đoạn code được copy-paste, hoặc copy rồi sửa nhẹ.</li>
+<li><strong>Vấn đề</strong>: khi cần fix bug → phải sửa tất cả nơi copy. Quên 1 chỗ là dính bug.</li>
+<li><strong>Giải pháp</strong>: gom đoạn code lặp thành 1 function.</li>
+</ul>
+
+<h3 id="pm-tot">1.5. Phần mềm "tốt" được nhìn từ 2 góc</h3>
+<table>
+<thead><tr><th>Góc người dùng</th><th>Góc developer</th></tr></thead>
+<tbody>
+<tr><td>Đáp ứng đúng yêu cầu (requirements)</td><td>Code &amp; maintain dễ</td></tr>
+<tr><td>Dễ sử dụng (usability)</td><td>Chi phí &amp; thời gian phát triển hợp lý</td></tr>
+</tbody></table>
+<p><strong>Requirements</strong> chia 2 loại:</p>
+<ul>
+<li><strong>Functional</strong>: chức năng phải có (vd: cho phép đăng nhập).</li>
+<li><strong>Non-functional</strong>: cách thực hiện (vd: đăng nhập 500 user trong ≤3s).</li>
+</ul>
+
+<h3 id="phan-loai-pm">1.6. Phân loại phần mềm</h3>
+<ul>
+<li><strong>Basic software</strong>: OS, compiler, utility.</li>
+<li><strong>Application software</strong>: Excel, PowerPoint, ứng dụng nghiệp vụ.</li>
+<li><strong>Middleware</strong>: DBMS, web server, application server.</li>
+<li><strong>Embedded software</strong>: trong thiết bị (máy giặt, ô tô, thang máy) → đòi hỏi độ tin cậy cao.</li>
+</ul>
+
+<h3 id="lifecycle">1.7. Vòng đời phần mềm (Lifecycle)</h3>
+<pre>Kế hoạch phát triển → Yêu cầu → Thiết kế ngoài → Thiết kế trong
+                  → Code → Test → Vận hành/Bảo trì → Loại bỏ</pre>
+<p>(Phần dài nhất thường là <strong>Vận hành/Bảo trì</strong>.)</p>
+
+<h3 id="software-crisis">1.8. "Khủng hoảng phần mềm" (Software Crisis — 1968)</h3>
+<p>3 vấn đề:</p>
+<ol>
+<li>Phần mềm phát triển không kịp → cản tiến bộ máy tính.</li>
+<li>Phần mềm phức tạp + bug nhiều → ảnh hưởng xã hội.</li>
+<li>Chi phí phát triển tăng vọt.</li>
+</ol>
+<p>➡ Sinh ra <strong>Software Engineering</strong> để hệ thống hoá việc phát triển phần mềm.</p>
+
+<h3 id="qcd-kkd">1.9. QCD &amp; KKD</h3>
+<ul>
+<li><strong>QCD</strong> = Quality, Cost, Delivery — 3 cột trụ của sản xuất.</li>
+<li><strong>KKD</strong> = Kan (cảm tính), Keiken (kinh nghiệm), Dokyo (gan dạ) → quản lý kiểu cảm tính, <strong>xấu</strong>.</li>
+</ul>
+</section>
+
+<section id="phan-2" data-toc="Phần 2 — Quy trình phát triển">
+<h2>PHẦN 2 — QUY TRÌNH PHÁT TRIỂN PHẦN MỀM — Lec 03</h2>
+
+<h3 id="6-giai-doan">2.1. Sáu giai đoạn (Development Process)</h3>
+<table>
+<thead><tr><th>#</th><th>Giai đoạn</th><th>Sản phẩm chính</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Kế hoạch phát triển</td><td>Bản kế hoạch, ước lượng</td></tr>
+<tr><td>1</td><td><strong>Phân tích yêu cầu</strong></td><td>Requirements specification</td></tr>
+<tr><td>2-1</td><td><strong>Thiết kế ngoài</strong></td><td>External spec — subsystem, interface</td></tr>
+<tr><td>2-2</td><td><strong>Thiết kế trong</strong></td><td>Internal spec — function, data</td></tr>
+<tr><td>3</td><td><strong>Lập trình</strong></td><td>Source code, program spec</td></tr>
+<tr><td>4</td><td><strong>Kiểm thử</strong></td><td>Test spec, test report</td></tr>
+<tr><td>5</td><td><strong>Vận hành – Bảo trì</strong></td><td>Manual, troubleshooting report</td></tr>
+</tbody></table>
+
+<h3 id="error-fault-failure">2.2. Thuật ngữ về lỗi (RẤT QUAN TRỌNG)</h3>
+<ul>
+<li><strong>Error (誤り)</strong>: lỗi của con người (lập trình viên sai logic).</li>
+<li><strong>Fault / Defect (フォールト)</strong>: đoạn mã bị lỗi (nguyên nhân trực tiếp).</li>
+<li><strong>Failure / Bug (障害, 不具合)</strong>: hiện tượng phần mềm chạy sai khi thực thi.</li>
+</ul>
+<div class="memo">Quan hệ nhân quả: <strong>Error → tạo ra → Fault → khi chạy gây → Failure</strong>.</div>
+
+<h3 id="4-muc-test">2.3. Các loại test theo mức (4 mức tương ứng V-Model)</h3>
+<ul>
+<li><strong>Unit test</strong>: test 1 module/function riêng.</li>
+<li><strong>Integration test</strong>: test các module gắn với nhau.</li>
+<li><strong>System test</strong>: test toàn hệ thống có đúng spec.</li>
+<li><strong>Acceptance test</strong>: khách hàng test trên môi trường thật.</li>
+</ul>
+
+<h3 id="process-models">2.4. Process Models</h3>
+<h4>a) Waterfall (thác nước)</h4>
+<p>Đi tuần tự từ trên xuống. <strong>Ưu điểm</strong>: dễ quản lý tiến độ, dễ phân công.</p>
+<p><strong>Nhược điểm</strong>: (1) Requirements khó hoàn chỉnh ngay từ đầu. (2) Trễ ở giai đoạn trên kéo theo dưới. (3) Khó quay ngược sửa. (4) Test ở cuối → phát hiện bug muộn.</p>
+
+<h4>b) V-Model</h4>
+<p>Đối xứng giữa thiết kế và test:</p>
+<pre>Requirements ←──────→ Acceptance/Operation test
+   External design ←──────→ System test
+       Internal design ←──→ Integration test
+              Implementation ←→ Unit test</pre>
+
+<h4>c) Prototyping</h4>
+<p>Tạo prototype để khách xác nhận requirements/design rồi mới làm thật.</p>
+
+<h4>d) Spiral model</h4>
+<p>Lặp lại các vòng Waterfall mini + Prototyping. <strong>Risk-driven</strong>, phù hợp dự án lớn.</p>
+</section>
+
+<section id="phan-3" data-toc="Phần 3 — Black-box Testing">
+<h2>PHẦN 3 — BLACK-BOX TESTING — Lec 04</h2>
+
+<h3 id="khai-niem-test">3.1. Khái niệm cơ bản</h3>
+<ul>
+<li><strong>Test case</strong> = 1 cặp (đầu vào cụ thể, đầu ra mong muốn).</li>
+<li><strong>Test suite</strong> = tập hợp nhiều test case.</li>
+<li><strong>Testing domain</strong> = tập tất cả test case đủ để chứng minh chương trình không có lỗi (lý tưởng, không thể đạt thực tế).</li>
+</ul>
+
+<h3 id="bai-hoc-lich-su">3.2. Bài học lịch sử</h3>
+<ul>
+<li><strong>AT&amp;T 1990</strong>: thêm 1 dòng code → toàn mạng sập, 7,5 triệu cuộc điện thoại không thực hiện.</li>
+<li><strong>Ariane 5 (1996)</strong>: số 64-bit xử lý bằng 16-bit → tên lửa nổ giữa không trung (~8 tỷ USD).</li>
+<li><strong>Mars Climate Orbiter (1999)</strong>: pound vs newton → tàu rơi xuống Sao Hoả.</li>
+</ul>
+
+<h3 id="3-loai-test">3.3. Test classification (3 loại lớn)</h3>
+<ol>
+<li><strong>Black-box testing</strong>: chỉ dựa vào spec, không xem code.</li>
+<li><strong>White-box testing</strong>: dựa vào cấu trúc code (flowchart).</li>
+<li><strong>Random testing</strong>: sinh test case ngẫu nhiên.</li>
+</ol>
+
+<h3 id="equivalence-partitioning">3.4. Kỹ thuật 1 — Equivalence Partitioning (同値分割法)</h3>
+<p>Chia không gian input thành các <strong>lớp tương đương</strong> — các giá trị trong cùng lớp được chương trình xử lý giống nhau.</p>
+<ul>
+<li><strong>Valid equivalence class</strong>: input hợp lệ.</li>
+<li><strong>Invalid equivalence class</strong>: input không hợp lệ.</li>
+</ul>
+<p><strong>Quan hệ tương đương</strong> phải thoả mãn 3 tính chất:</p>
+<ul>
+<li>Reflexivity: xRx</li>
+<li>Symmetry: xRy ⇒ yRx</li>
+<li>Transitivity: xRy ∧ yRz ⇒ xRz</li>
+</ul>
+<p>Ví dụ thoả: =, // (song song), "chia 10 dư bằng nhau". Ví dụ KHÔNG thoả: &lt; (không có symmetry).</p>
+
+<h4>Quy trình 3 bước</h4>
+<ol>
+<li>Liệt kê valid + invalid class cho <strong>từng input condition</strong>.</li>
+<li>Tạo tất cả tổ hợp valid (cross product).</li>
+<li>Tạo tổ hợp <strong>chỉ chứa đúng 1 invalid</strong> ở 1 condition.</li>
+</ol>
+
+<h3 id="boundary-value">3.5. Kỹ thuật 2 — Boundary Value Analysis (境界値分析)</h3>
+<p>Bug thường nằm ở <strong>chỗ điều kiện đổi giá trị</strong>. Test ở:</p>
+<ul>
+<li>Cận hợp lệ nhỏ nhất / lớn nhất.</li>
+<li>Ngay bên ngoài cận (invalid).</li>
+</ul>
+<p><strong>Ví dụ kinh điển</strong>: Spec <code>if (score > 90) → "S"</code>:</p>
+<ul>
+<li>Test 90 → phát hiện sai (đáng lẽ S, lại không).</li>
+<li>Test 101 → phát hiện sai (đáng lẽ ERROR, lại S).</li>
+</ul>
+<p>Đúng phải là <code>if (score &gt;= 90 &amp;&amp; score &lt;= 100)</code>.</p>
+
+<h3 id="orthogonal-array">3.6. (Tham khảo) Orthogonal Array (直交表)</h3>
+<p>Cho n chức năng cần tổ hợp: thay vì test C(n,2) tổ hợp, dùng bảng trực giao để giảm số test mà vẫn cover tổ hợp 2 chức năng.</p>
+<p><strong>Ý nghĩa thực nghiệm</strong> (Kuhn 2004): 70-95% bug được phát hiện chỉ với tổ hợp 1-2 chức năng.</p>
+</section>
+
+<section id="phan-4" data-toc="Phần 4 — White-box Testing">
+<h2>PHẦN 4 — WHITE-BOX TESTING &amp; RANDOM TESTING — Lec 06</h2>
+
+<h3 id="triet-ly-wb">4.1. Triết lý White-box</h3>
+<ul>
+<li><strong>Định nghĩa</strong>: phương pháp test dựa vào <strong>cấu trúc bên trong</strong> của source code.</li>
+<li><strong>Black-box</strong>: nhìn spec, không quan tâm code → "đúng spec không?"</li>
+<li><strong>White-box</strong>: nhìn code, không quan tâm spec → "mọi đường đi đã chạy chưa?"</li>
+</ul>
+<div class="danger-note">White-box KHÔNG kiểm tra "đúng spec hay không" — chỉ kiểm tra "có chạy hết các đường code". Vì vậy white-box <strong>chỉ là bổ trợ</strong> cho black-box.</div>
+
+<h3 id="3-ky-thuat-wb">4.2. Ba kỹ thuật White-box</h3>
+<table>
+<thead><tr><th>Ký hiệu</th><th>Tên (JP)</th><th>Tên (EN)</th><th>Yêu cầu</th></tr></thead>
+<tbody>
+<tr><td><strong>C0</strong></td><td>命令網羅</td><td>Statement coverage</td><td>Mọi câu lệnh được thực thi ít nhất 1 lần</td></tr>
+<tr><td><strong>C1</strong></td><td>分岐網羅</td><td>Branch / Decision coverage</td><td>Mọi nhánh điều kiện được đi cả T và F ít nhất 1 lần</td></tr>
+<tr><td><strong>C2</strong></td><td>条件網羅</td><td>Condition coverage</td><td>Mọi tổ hợp T/F của các điều kiện con được kiểm tra</td></tr>
+</tbody></table>
+<pre>C0 = (số statement đã chạy) / (tổng số statement executable)
+C1 = (số nhánh T/F đã đi qua) / (tổng số nhánh T/F của mọi condition)
+C2 = (số tổ hợp T/F đã chạy) / (tổng số tổ hợp T/F khả thi)</pre>
+
+<h3 id="dinh-nghia-statement">4.3. ⭐ Định nghĩa "Statement Executable"</h3>
+<p>Đây là phần <strong>rất hay gây nhầm lẫn</strong>. Trước khi tính C0, PHẢI định nghĩa rõ dòng nào là "executable statement".</p>
+<table>
+<thead><tr><th>Loại dòng</th><th>Có tính?</th></tr></thead>
+<tbody>
+<tr><td><code>x = 5;</code></td><td>✅ Có (lệnh gán)</td></tr>
+<tr><td><code>int x;</code></td><td>✅ Có (khai báo)</td></tr>
+<tr><td><code>printf(...)</code></td><td>✅ Có (gọi hàm)</td></tr>
+<tr><td><code>return ...;</code></td><td>✅ Có (thoát hàm ngay khi chạy)</td></tr>
+<tr><td>Header <code>if/for/while</code></td><td>✅ Có (chứa condition)</td></tr>
+<tr><td><code>}</code> đóng block</td><td>❌ KHÔNG (giáo trình ghi rõ)</td></tr>
+<tr><td><code>else</code> (riêng từ khoá)</td><td>❌ KHÔNG</td></tr>
+<tr><td>Dòng trống, comment</td><td>❌ KHÔNG</td></tr>
+</tbody></table>
+
+<h3 id="vi-du-tinh-c0-c1">4.4. ⭐ Ví dụ từng bước — Tính C0 &amp; C1</h3>
+<pre>void foo(int x, int y){       // header hàm
+    int sum, n;               // (1) khai báo
+    sum = 0;                  // (2) gán
+    for (n = 0; n &lt; x; n++){  // (3) header for
+        sum += n;             // (4) body for
+    }
+    if (sum &lt; y){             // (5) condition
+        printf("%d", sum);    // (6) T-branch
+    }
+    else{
+        printf("%d", y);      // (7) F-branch
+    }
+}</pre>
+<p><strong>Tổng kết</strong>: 7 statement, 2 condition, 4 nhánh T/F.</p>
+
+<h4>Test case #1: x=1, y=0</h4>
+<ul>
+<li>(1)(2)(3)(4): chạy</li>
+<li>(5) <code>sum&lt;y</code>: 0&lt;0 = <strong>F</strong></li>
+<li>(6) printf sum: ❌ — (7) printf y: ✅</li>
+</ul>
+<p><strong>C0 = 6/7 ≈ 85.7%</strong>. <code>n&lt;x</code> đủ T+F. <code>sum&lt;y</code> chỉ F → <strong>C1 = 3/4 = 75%</strong></p>
+
+<h4>Bổ sung Test case #2: x=1, y=1</h4>
+<p><code>sum&lt;y</code>: 0&lt;1 = T → printf sum chạy.</p>
+<p><strong>Hợp 2 test case: C0 = 7/7 = 100% · C1 = 4/4 = 100% ✅</strong></p>
+
+<h3 id="c1-vs-c2">4.5. ⭐ Phân biệt C1 vs C2</h3>
+<pre>if (x &gt; 0) { A; } else { B; }
+if (y &gt; 0) { C; } else { D; }</pre>
+<p>Test (x=1, y=1) và (x=0, y=0):</p>
+<ul>
+<li><strong>C1 = 100%</strong> (mỗi if đều thấy cả T và F).</li>
+<li><strong>C2 = 50%</strong> (chỉ test 2/4 tổ hợp: TT và FF, thiếu TF và FT).</li>
+</ul>
+
+<h3 id="quan-he-bao-ham">4.6. ⭐ Quan hệ bao hàm — RẤT DỄ RA THI</h3>
+<pre>C2 = 100%  ⇒  C1 = 100%  ⇒  C0 = 100%</pre>
+<div class="danger-note">"C1 ≤ C0 luôn đúng" — <strong>SAI</strong>! Quan hệ bao hàm CHỈ áp dụng khi coverage = 100%. Với &lt;100%, không có thứ tự cố định.</div>
+
+<h3 id="random-testing">4.7. Random Testing</h3>
+<ul>
+<li>Sinh test case ngẫu nhiên theo phân phối xác suất (Uniform, Normal, <strong>Poisson</strong>).</li>
+<li><strong>Poisson</strong>: phù hợp tải thực (request đến server).</li>
+<li><strong>Ưu</strong>: tự động, tìm case người không nghĩ ra. <strong>Nhược</strong>: không kiểm spec, coverage thấp/test case.</li>
+</ul>
+</section>
+
+<section id="phan-5" data-toc="Phần 5 — Đánh giá Test &amp; Độ tin cậy">
+<h2>PHẦN 5 — ĐÁNH GIÁ TEST &amp; ĐỘ TIN CẬY — Lec 08</h2>
+
+<h3 id="vi-sao-danh-gia">5.1. Vì sao phải đánh giá hoạt động test?</h3>
+<table>
+<thead><tr><th>Góc nhìn</th><th>Đo bằng</th><th>Câu hỏi</th></tr></thead>
+<tbody>
+<tr><td>Bao phủ (coverage)</td><td>C0/C1/C2</td><td>"Đã chạy hết code chưa?"</td></tr>
+<tr><td>Tỷ lệ giải quyết bug</td><td>bug fix / tổng bug</td><td>"Đã sửa bao nhiêu % bug?"</td></tr>
+<tr><td>Vận hành</td><td>MTBF</td><td>"Hệ thống chạy bao lâu mà không lỗi?"</td></tr>
+</tbody></table>
+<div class="memo">KHÔNG ai biết "tổng số bug" thực sự. Phải <strong>ước lượng bằng thống kê</strong>.</div>
+
+<h3 id="capture-recapture">5.2. ⭐ Phương pháp ① — Capture-Recapture</h3>
+<p><strong>Ý tưởng kinh điển</strong> (sinh thái học): muốn đếm cá hồ Biwa mà không bắt hết.</p>
+<ol>
+<li>Bắt 10 con cá → đánh dấu → thả lại.</li>
+<li>Bắt lần 2: 2/10 con có dấu.</li>
+<li>Suy ra: Tổng = 10 × 10 / 2 = 50.</li>
+</ol>
+<p><strong>Áp dụng cho phần mềm</strong>:</p>
+<pre>Tổng bug thật = n × y / x
+
+n = bug nhân tạo cài vào
+x = NT đã phát hiện
+y = bug thật đã phát hiện</pre>
+<div class="danger-note">Phương pháp <strong>ước lượng THẤP HƠN</strong> thực tế. Bug nhân tạo quá rõ ràng → x lớn hơn, y nhỏ hơn → ước lượng thiên lệch.</div>
+
+<h3 id="two-stage-edit">5.3. ⭐ Phương pháp ② — Two-Stage Edit</h3>
+<p>Cải tiến: không cần bug nhân tạo. Dùng <strong>chính bug team A đã tìm</strong> làm "đánh dấu" cho team B.</p>
+<ol>
+<li>Team A test trước → tìm <strong>a</strong> bug, giấu khỏi B.</li>
+<li>Team B test sau → tìm <strong>b</strong> bug.</li>
+<li>Trùng nhau <strong>c</strong> bug.</li>
+</ol>
+<div class="memo">Công thức cốt lõi:
+<pre>Tổng bug ước lượng     T = (a × b) / c
+Bug còn chưa phát hiện = T − a − b + c</pre>
+(Trừ +c để tránh đếm 2 lần các bug trùng — inclusion-exclusion.)</div>
+
+<h4>Ví dụ tính</h4>
+<ul>
+<li>a=10, b=50, c=5 → T = 500/5 = <strong>100 bug</strong>. Đã tìm = 55. Còn = 45.</li>
+<li>a=100, b=80, c=20 → T = <strong>400</strong>. Đã tìm = 160. Còn = <strong>240</strong>.</li>
+</ul>
+
+<h3 id="srgm">5.4. ⭐⭐ Phương pháp ③ — Software Reliability Growth Model (SRGM)</h3>
+<p>Vẽ đồ thị bug tích luỹ theo thời gian test → 3 pha: chuẩn bị → tăng nhanh → hội tụ.</p>
+
+<h4>Vì sao chọn Poisson?</h4>
+<p>Quá trình Poisson mô hình hoá "sự kiện hiếm trong thời gian" — đúng cá tính của bug phát hiện.</p>
+<p>NHPP (Non-Homogeneous Poisson): biến λ thành hàm theo thời gian h(t).</p>
+
+<h4>Giả định cốt lõi</h4>
+<blockquote><strong>Tốc độ phát hiện bug tỷ lệ thuận với số bug còn lại.</strong></blockquote>
+<pre>h(t) = b(t) · (a − H(t))</pre>
+<p>Trực giác: còn nhiều bug → dễ tìm; test lâu → bug còn ít → khó tìm.</p>
+
+<h4>2 mô hình NHPP quan trọng nhất</h4>
+<table>
+<thead><tr><th>Tên</th><th>Công thức</th><th>Phù hợp</th></tr></thead>
+<tbody>
+<tr><td><strong>Exponential</strong></td><td><code>H(t) = a·(1 − e^(−bt))</code></td><td>Phần mềm đơn giản</td></tr>
+<tr><td><strong>Delayed S-shaped</strong></td><td><code>H(t) = a·(1 − (1+bt)·e^(−bt))</code></td><td>Phần mềm phức tạp</td></tr>
+</tbody></table>
+<ul>
+<li><strong>a</strong> = tổng bug khi t → ∞.</li>
+<li><strong>b</strong> = tốc độ phát hiện bug.</li>
+</ul>
+
+<h3 id="bug-density">5.5. ⭐ Phương pháp ④ — Bug Density</h3>
+<pre>Tổng bug ước lượng = (bug density quá khứ) × (quy mô hiện tại KLOC)</pre>
+<p><strong>Ví dụ</strong>: 20 KLOC, mật độ 2.5 bug/KLOC → 50 bug. Đã tìm 38 → còn <strong>12</strong>.</p>
+
+<h3 id="mtbf">5.6. ⭐ MTBF</h3>
+<p><strong>Mean Time Between Failure</strong>: thời gian TB giữa 2 lần failure liên tiếp.</p>
+<div class="danger-note">MTBF chỉ có ý nghĩa nếu môi trường test ≈ vận hành thực. Cần <strong>Random testing với phân phối phù hợp</strong> (Poisson cho server).</div>
+</section>
+
+<section id="phan-6" data-toc="Phần 6 — Programming Tips, XP, TDD">
+<h2>PHẦN 6 — KỸ THUẬT LẬP TRÌNH (XP, TDD) — Lec 09</h2>
+
+<h3 id="6-nguyen-tac">6.1. 6 nguyên tắc viết code</h3>
+<ol>
+<li><strong>Dễ đọc, dễ hiểu</strong>: indent, blank line tách block.</li>
+<li><strong>Phòng tránh lỗi</strong>: dùng <code>{}</code> cả khi 1 lệnh; tránh tái sử dụng biến.</li>
+<li><strong>Cấu trúc đơn giản</strong>: không <code>goto</code>; ít rẽ nhánh.</li>
+<li><strong>Không phụ thuộc môi trường</strong>: <code>sizeof(int)</code>, <code>#ifdef</code>.</li>
+<li><strong>Comment hợp lý</strong>: meaningful chunk.</li>
+<li><strong>Dễ thay đổi</strong>: không hard-coding → dùng macro.</li>
+</ol>
+
+<h3 id="snake-camel">6.2. Snake case vs Camel case</h3>
+<ul>
+<li><strong>snake_case</strong>: dùng <code>_</code>. Phổ biến trong C (<code>file_name</code>, <code>get_file_size</code>).</li>
+<li><strong>camelCase</strong>: chữ in hoa ở từ kế. Phổ biến trong Java (<code>fileName</code>, <code>getFileSize</code>).</li>
+</ul>
+
+<h3 id="ten-ham">6.3. Tên hàm — chú ý chức năng &amp; return value</h3>
+<ul>
+<li>Yes/No → <code>is_xxx</code>, <code>has_xxx</code>.</li>
+<li>Verb-noun: <code>get_length()</code>, <code>move_to()</code>, <code>sort()</code>, <code>copy_array()</code>, <code>is_leap_year()</code>.</li>
+</ul>
+
+<h3 id="cyclomatic-number">6.4. ⭐ Cyclomatic Number — RẤT DỄ HỎI</h3>
+<p><strong>Định nghĩa</strong>: số vòng lặp độc lập trong flowchart = <strong>số condition + 1</strong>.</p>
+<ul>
+<li>= 1: code không có nhánh (đơn giản nhất).</li>
+<li>&gt; 10: bảo trì xấu (nghiên cứu thực nghiệm).</li>
+<li>Là chỉ số đo độ phức tạp của McCabe.</li>
+</ul>
+
+<h3 id="hard-coding">6.5. Hard-coding &amp; Macro</h3>
+<p><strong>Hard-coding</strong> = viết trực tiếp số/chuỗi vào source. <strong>Ưu điểm của macro/constant</strong>:</p>
+<ol>
+<li><strong>Dễ thay đổi</strong>: sửa 1 chỗ.</li>
+<li><strong>Dễ nắm bắt ý nghĩa</strong>: số <code>256</code> có thể mang nhiều ý nghĩa khác nhau.</li>
+<li><strong>Dễ quản lý cấu hình</strong>: gom mọi setting lên đầu file.</li>
+</ol>
+<p>Quy ước: macro <strong>VIẾT HOA</strong>, biến viết thường (phân biệt rõ).</p>
+
+<h3 id="refactoring">6.6. Refactoring</h3>
+<ul>
+<li>"Cải thiện code mà không thay đổi chức năng".</li>
+<li>Phát hiện qua "code smell": vd. <em>duplicated code</em>.</li>
+</ul>
+
+<h3 id="xp-practices">6.7. XP (eXtreme Programming) — 12 practices</h3>
+<table>
+<thead><tr><th>#</th><th>Tên</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Planning game</td></tr>
+<tr><td>2</td><td>Small releases</td></tr>
+<tr><td>3</td><td><strong>Metaphor</strong></td></tr>
+<tr><td>4</td><td>Simple design</td></tr>
+<tr><td>5</td><td><strong>Testing (test first)</strong></td></tr>
+<tr><td>6</td><td><strong>Refactoring</strong></td></tr>
+<tr><td>7</td><td><strong>Pair programming</strong></td></tr>
+<tr><td>8</td><td>Collective ownership</td></tr>
+<tr><td>9</td><td>Continuous integration</td></tr>
+<tr><td>10</td><td>40-hour week</td></tr>
+<tr><td>11</td><td>On-site customer</td></tr>
+<tr><td>12</td><td>Coding standards</td></tr>
+</tbody></table>
+
+<h3 id="tdd">6.8. ⭐ Test-Driven Development (TDD)</h3>
+<pre>① Viết test case (ban đầu sẽ thất bại)
+② Chạy test → fail
+③ Code đủ để test pass
+④ Test lại → pass
+⑤ Refactor (giữ chức năng)
+↩ Quay lại ①</pre>
+<p><strong>Đặc điểm</strong>: Mục tiêu rõ ràng (test = spec cụ thể) · Khó bỏ sót bug do test chạy thường xuyên.</p>
+</section>
+
+<section id="phan-7" data-toc="Phần 7 — Quality Management &amp; Metrics">
+<h2>PHẦN 7 — QUẢN LÝ CHẤT LƯỢNG &amp; METRICS — Lec 12</h2>
+
+<h3 id="khai-niem-chat-luong">7.1. Khái niệm chất lượng</h3>
+<blockquote>"Mức độ đáp ứng requirements" — bao gồm cả "must-be" (đương nhiên phải có).</blockquote>
+
+<h3 id="6-maintenance">7.2. ⭐ 6 loại Maintenance (ISO 14764-2006)</h3>
+<table>
+<thead><tr><th>Loại</th><th>Khi nào?</th></tr></thead>
+<tbody>
+<tr><td><strong>Adaptive</strong> (適応)</td><td>Khi môi trường (OS, lib, hardware) thay đổi</td></tr>
+<tr><td><strong>Corrective</strong> (是正)</td><td>Sửa bug đã xảy ra sau khi vận hành</td></tr>
+<tr><td><strong>Emergency</strong> (緊急)</td><td>Corrective khẩn cấp, không kế hoạch</td></tr>
+<tr><td><strong>Enhancement</strong> (改良)</td><td>Thêm chức năng / cải tiến chức năng cũ</td></tr>
+<tr><td><strong>Perfective</strong> (完全化)</td><td>Cải tiến tương lai (chưa có vấn đề)</td></tr>
+<tr><td><strong>Preventive</strong> (予防)</td><td>Phát hiện vấn đề TRƯỚC KHI thành failure</td></tr>
+</tbody></table>
+<div class="memo"><strong>Câu hỏi điển hình</strong>: Phân biệt <strong>Corrective</strong> vs <strong>Preventive</strong>?
+<br>Corrective: vấn đề ĐÃ xuất hiện rồi xử lý.
+<br>Preventive: xử lý TRƯỚC khi vấn đề biểu hiện.</div>
+
+<h3 id="regression-test">7.3. Regression Test (回帰テスト)</h3>
+<p>Khi sửa code, có thể gây bug ở module khác → phải test lại cả các module liên quan, không chỉ module vừa sửa.</p>
+
+<h3 id="tqc">7.4. TQC (Total Quality Control) — 6 đặc trưng</h3>
+<ol>
+<li><strong>Trọng điểm quản lý</strong> (重点管理) - ưu tiên theo QCD.</li>
+<li><strong>Quản lý nguồn</strong> (源流管理) - xử lý từ thượng nguồn.</li>
+<li><strong>Phòng tái phát</strong> (再発防止) - rút kinh nghiệm.</li>
+<li><strong>Dùng data nắm sự thật</strong> (見える化) - đối lập với KKD.</li>
+<li><strong>Chuẩn hoá</strong> (標準化) - manual, rule.</li>
+<li><strong>PDCA cycle</strong>: Plan → Do → Check → Action.</li>
+</ol>
+
+<h3 id="pareto">7.5. ⭐ Pareto Principle (80:20 rule)</h3>
+<blockquote>"80% bug nằm ở 20% module."</blockquote>
+<p>Vẽ <strong>Pareto chart</strong>: bar (số lượng từng item, sắp giảm dần) + đường tích luỹ. Dùng để chọn ưu tiên cải thiện.</p>
+
+<h3 id="metrics">7.6. Software Metrics — 2 metric quan trọng nhất</h3>
+<h4>a) LOC (Lines Of Code)</h4>
+<ul>
+<li>Đo <em>quy mô</em> code (không tính comment, blank line).</li>
+<li>Dùng để đo bug density (bug/KLOC).</li>
+</ul>
+<h4>b) Cyclomatic Number (McCabe)</h4>
+<ul>
+<li>Đo <em>độ phức tạp</em>.</li>
+<li>= số nhánh độc lập trong flowchart = số condition + 1.</li>
+<li>Lớn → khó test, khó bảo trì.</li>
+</ul>
+
+<h3 id="phan-tich-data">7.7. Phân tích data với R</h3>
+<ul>
+<li><strong>Histogram</strong> &amp; <strong>kernel density estimation</strong>: xem phân phối.</li>
+<li>Phân phối LOC/CC thường "<strong>right-skewed</strong>" → mean &gt; median.</li>
+<li><strong>Log transformation</strong> để dễ phân tích phân phối lệch.</li>
+</ul>
+
+<h4>Ví dụ thực tế (dataset CM1):</h4>
+<ul>
+<li>LOC TB toàn bộ = 29.6; trung vị = 16.</li>
+<li>LOC modules có bug: mean = 62.8, median = 42.5 → <strong>module có bug lớn hơn nhiều</strong>.</li>
+</ul>
+</section>
+
+<section id="phan-8" data-toc="Phần 8 — Bug Prediction">
+<h2>PHẦN 8 — DỰ ĐOÁN LỖI &amp; LẬP KẾ HOẠCH TEST — Lec 13</h2>
+
+<h3 id="fault-prone">8.1. Fault-Prone Module Analysis</h3>
+<ul>
+<li>Mục đích: dự đoán module nào có khả năng chứa bug → test ưu tiên.</li>
+<li>Dựa trên Pareto: 80% bug ở 20% module → tìm 20% đó.</li>
+</ul>
+
+<h3 id="du-doan-don-gian">8.2. Quy trình dự đoán đơn giản (1 metric)</h3>
+<pre>IF CC > τ (threshold)  THEN  predict "có bug"
+                       ELSE  predict "không có bug"</pre>
+
+<h3 id="recall-precision-fvalue">8.3. ⭐⭐⭐ Confusion matrix &amp; Recall/Precision/F-value</h3>
+<table>
+<thead><tr><th></th><th>Thực: Buggy</th><th>Thực: Non-Buggy</th></tr></thead>
+<tbody>
+<tr><td><strong>Predict Buggy</strong></td><td>TP (đúng)</td><td>FP (sai)</td></tr>
+<tr><td><strong>Predict Non-Buggy</strong></td><td>FN (sai)</td><td>TN (đúng)</td></tr>
+</tbody></table>
+<div class="memo">3 công thức cốt lõi:
+<pre>Recall    = TP / (TP + FN)
+Precision = TP / (TP + FP)
+F-value   = 2·R·P / (R + P)  ← Harmonic mean</pre></div>
+
+<h4>Ví dụ (lecture 13)</h4>
+<ul>
+<li>Dự đoán <code>CC &gt; 10 ⇒ buggy</code>, train có TP=10, FP=31, FN=20.</li>
+<li>Recall = 10/30 ≈ 0.333</li>
+<li>Precision = 10/41 ≈ 0.244</li>
+<li>F = 2·(10/30)·(10/41) / (10/30 + 10/41) ≈ <strong>0.282</strong></li>
+</ul>
+
+<h3 id="vi-sao-harmonic">8.4. Vì sao là trung bình điều hoà?</h3>
+<p>Trung bình điều hoà <em>trừng phạt</em> trường hợp 1 trong 2 chỉ số quá thấp.</p>
+<p>Ví dụ kinh điển: đi 30 km/h, về 50 km/h → tốc độ TB <strong>không phải</strong> 40 mà là <code>2/(1/30 + 1/50) = 37.5 km/h</code>.</p>
+
+<h3 id="test-prioritization">8.5. Test Prioritization</h3>
+<p>Sắp xếp module theo CC giảm dần → test theo thứ tự đó → đo: "Cần test bao nhiêu % module để tìm 80% bug?"</p>
+<p><strong>Càng nhỏ càng tốt</strong> (vd 0.42 nghĩa là chỉ cần test 42% module đã tìm được 80% bug).</p>
+
+<h3 id="logistic-regression">8.6. Logistic Regression — dùng nhiều metric</h3>
+<p>Đầu ra ban đầu của hồi quy tuyến tính nằm trong (−∞, +∞), nhưng xác suất p ∈ [0,1] → cần <strong>logit transformation</strong>:</p>
+<pre>y = log( p / (1−p) ) = a₁·x₁ + a₂·x₂ + a₃·x₃ + b</pre>
+<p>Biến đổi ngược (sigmoid):</p>
+<pre>p = 1 / (1 + e^(−y))</pre>
+<p>Trong R:</p>
+<pre>model = glm(BUG ~ CC + CALL + LOC, d.train, family="binomial")</pre>
+
+<h3 id="imbalanced">8.7. Vấn đề imbalanced data</h3>
+<ul>
+<li>Bug-free modules thường nhiều hơn rất nhiều bug-prone modules (vd: 270 vs 30).</li>
+<li>Mô hình sẽ thiên về dự đoán "non-buggy" → recall thấp.</li>
+</ul>
+<h4>2 cách xử lý</h4>
+<ol>
+<li>Thay đổi trọng số học (weight): tăng cost cho lớp thiểu số.</li>
+<li>Cân bằng training data (50:50): <strong>Undersampling, Oversampling, SMOTE</strong>.</li>
+</ol>
+<p><strong>SMOTE</strong> (Synthetic Minority Over-sampling Technique): sinh <strong>dữ liệu nhân tạo</strong> cho lớp thiểu số bằng các điểm lân cận (k-NN). Khác với oversampling đơn giản (chỉ duplicate).</p>
+</section>
+
+<section id="phan-9" data-toc="Phần 9 — Cheat Sheet">
+<h2>PHẦN 9 — CHEAT SHEET CÔNG THỨC</h2>
+<pre>─── COVERAGE (Lec 06) ────────────────────────────
+C0 (statement) = số lệnh đã chạy / tổng số lệnh
+C1 (branch)    = số (T,F) đã chạy / tổng số (T,F) cần
+C2 (condition) = số tổ hợp T/F đã chạy / tổng số tổ hợp
+Quan hệ: C2=100% ⇒ C1=100% ⇒ C0=100%  (chỉ khi 100%)
+
+─── ƯỚC LƯỢNG BUG (Lec 08) ────────────────────────
+[1] Capture-Recapture:    Tổng = n · y / x
+                          (n=bug NT, x=NT phát hiện, y=thật phát hiện)
+[2] Two-Stage Edit:       Tổng = a · b / c
+                          Còn lại = a·b/c − a − b + c
+[3] Exponential SRGM:     H(t) = a · (1 − e^(−bt))
+    Delayed S-shaped:     H(t) = a · (1 − (1 + bt) · e^(−bt))
+[4] Bug density:          Tổng = (bug/KLOC) × KLOC
+
+─── METRICS (Lec 12) ──────────────────────────────
+LOC = số dòng code (không tính comment, blank)
+Cyclomatic = số condition + 1
+
+─── PREDICTION METRICS (Lec 13) ────────────────────
+Recall    = TP / (TP + FN)
+Precision = TP / (TP + FP)
+F-value   = 2·R·P / (R + P)
+Logit     = log(p / (1−p))
+Sigmoid   = 1 / (1 + e^(−y))</pre>
+</section>
+
+<section id="phan-10" data-toc="Phần 10 — Bài tập mẫu">
+<h2>PHẦN 10 — CÁC DẠNG BÀI TẬP MẪU</h2>
+
+<h3 id="dang-1">Dạng 1 — Phân loại giai đoạn phát triển</h3>
+<p>Cho công việc X, nó thuộc giai đoạn nào (requirements/external design/internal design/implementation/test/operation)?</p>
+
+<h3 id="dang-2">Dạng 2 — Equivalence Partitioning + Boundary</h3>
+<p>Đề mẫu (Lec 04, ex 2): Hai số nguyên (0..10), in tổng dạng hex. ERROR nếu invalid. Boundary 1 chữ số: 0+0 (min), 9+9 (max)…</p>
+
+<h3 id="dang-3">Dạng 3 — Tính C0, C1, C2</h3>
+<p>Cho 1 đoạn code + 1 vài test case → tính 3 coverage. <strong>Lưu ý</strong>: <code>}</code> không phải lệnh; <code>return</code> thoát hàm ngay; đếm executable statements trước.</p>
+
+<h3 id="dang-4">Dạng 4 — Two-Stage Edit</h3>
+<p>a=10, b=50, c=5 → Tổng = 100. a=100, b=80, c=20 → Tổng = 400, còn lại = 240.</p>
+
+<h3 id="dang-5">Dạng 5 — Bug density</h3>
+<p>38 bug đã tìm, 20 KLOC, mật độ 2.5 bug/KLOC → Tổng 50 → Còn lại 12.</p>
+
+<h3 id="dang-6">Dạng 6 — Cyclomatic Number</h3>
+<p>Đếm số if/while/for/case + 1.</p>
+
+<h3 id="dang-7">Dạng 7 — Tính Recall / Precision / F-value</h3>
+<p>TP=10, FP=31, FN=20 → Recall=10/30=0.333; Precision=10/41=0.244; F≈0.282.</p>
+
+<h3 id="dang-8">Dạng 8 — Phân biệt khái niệm</h3>
+<ul>
+<li>Error vs Fault vs Failure</li>
+<li>Black-box vs White-box vs Random</li>
+<li>Corrective vs Preventive maintenance</li>
+<li>Statement / Branch / Condition coverage</li>
+<li>Equivalence partitioning vs Boundary value</li>
+<li>Waterfall vs V-model vs Spiral</li>
+</ul>
+</section>
+
+<section id="phan-11" data-toc="Phần 11 — Thuật ngữ Anh-Nhật-Việt">
+<h2>PHẦN 11 — THUẬT NGỮ ANH-NHẬT-VIỆT</h2>
+<table>
+<thead><tr><th>English</th><th class="jp">日本語</th><th>Tiếng Việt</th></tr></thead>
+<tbody>
+<tr><td>Software Engineering</td><td class="jp">ソフトウェア工学</td><td>Công nghệ phần mềm</td></tr>
+<tr><td>Requirements Analysis</td><td class="jp">要求分析</td><td>Phân tích yêu cầu</td></tr>
+<tr><td>External Design</td><td class="jp">外部設計</td><td>Thiết kế ngoài</td></tr>
+<tr><td>Internal Design</td><td class="jp">内部設計</td><td>Thiết kế trong</td></tr>
+<tr><td>Implementation</td><td class="jp">実装</td><td>Cài đặt/lập trình</td></tr>
+<tr><td>Maintenance</td><td class="jp">保守</td><td>Bảo trì</td></tr>
+<tr><td>Specification</td><td class="jp">仕様</td><td>Đặc tả</td></tr>
+<tr><td>Black-box Testing</td><td class="jp">ブラックボックステスト</td><td>Kiểm thử hộp đen</td></tr>
+<tr><td>White-box Testing</td><td class="jp">ホワイトボックステスト</td><td>Kiểm thử hộp trắng</td></tr>
+<tr><td>Equivalence Partitioning</td><td class="jp">同値分割法</td><td>Phân lớp tương đương</td></tr>
+<tr><td>Boundary Value Analysis</td><td class="jp">境界値分析法</td><td>Phân tích giá trị biên</td></tr>
+<tr><td>Statement Coverage (C0)</td><td class="jp">命令網羅</td><td>Bao phủ câu lệnh</td></tr>
+<tr><td>Branch Coverage (C1)</td><td class="jp">分岐網羅</td><td>Bao phủ nhánh</td></tr>
+<tr><td>Condition Coverage (C2)</td><td class="jp">条件網羅</td><td>Bao phủ điều kiện</td></tr>
+<tr><td>Unit Testing</td><td class="jp">単体テスト</td><td>Kiểm thử đơn vị</td></tr>
+<tr><td>Integration Testing</td><td class="jp">結合テスト</td><td>Kiểm thử tích hợp</td></tr>
+<tr><td>System Testing</td><td class="jp">システムテスト</td><td>Kiểm thử hệ thống</td></tr>
+<tr><td>Acceptance Testing</td><td class="jp">受入れテスト</td><td>Kiểm thử chấp nhận</td></tr>
+<tr><td>Regression Testing</td><td class="jp">回帰テスト</td><td>Kiểm thử hồi quy</td></tr>
+<tr><td>Error</td><td class="jp">誤り / エラー</td><td>Lỗi của con người</td></tr>
+<tr><td>Fault / Defect</td><td class="jp">欠陥 / フォールト</td><td>Lỗi trong code</td></tr>
+<tr><td>Failure / Bug</td><td class="jp">障害 / 不具合 / 故障</td><td>Sự cố khi chạy</td></tr>
+<tr><td>Reliability</td><td class="jp">信頼性</td><td>Độ tin cậy</td></tr>
+<tr><td>Maintainability</td><td class="jp">保守性</td><td>Khả năng bảo trì</td></tr>
+<tr><td>Usability</td><td class="jp">操作性</td><td>Tính khả dụng</td></tr>
+<tr><td>Testability</td><td class="jp">テスト容易性</td><td>Khả năng test</td></tr>
+<tr><td>MTBF</td><td class="jp">MTBF</td><td>Thời gian TB giữa các failure</td></tr>
+<tr><td>Two-Stage Edit</td><td class="jp">２段階エディット</td><td>Hai-pha edit</td></tr>
+<tr><td>SRGM</td><td class="jp">ソフトウェア信頼度成長モデル</td><td>Mô hình tăng trưởng độ tin cậy</td></tr>
+<tr><td>Bug Density</td><td class="jp">バグ密度</td><td>Mật độ bug</td></tr>
+<tr><td>LOC</td><td class="jp">Lines Of Code</td><td>Số dòng code</td></tr>
+<tr><td>Cyclomatic Number</td><td class="jp">サイクロマティック数</td><td>Độ phức tạp McCabe</td></tr>
+<tr><td>Refactoring</td><td class="jp">リファクタリング</td><td>Tái cấu trúc code</td></tr>
+<tr><td>Test-Driven Development</td><td class="jp">テスト駆動開発</td><td>Phát triển hướng test</td></tr>
+<tr><td>XP (eXtreme Programming)</td><td class="jp">XP</td><td>Lập trình cực hạn</td></tr>
+<tr><td>Pair Programming</td><td class="jp">ペア・プログラミング</td><td>Lập trình theo cặp</td></tr>
+<tr><td>Code Clone</td><td class="jp">コードクローン</td><td>Mã trùng lặp</td></tr>
+<tr><td>Quality Management</td><td class="jp">品質管理</td><td>Quản lý chất lượng</td></tr>
+<tr><td>Adaptive Maintenance</td><td class="jp">適応保守</td><td>Bảo trì thích ứng</td></tr>
+<tr><td>Corrective Maintenance</td><td class="jp">是正保守</td><td>Bảo trì sửa lỗi</td></tr>
+<tr><td>Preventive Maintenance</td><td class="jp">予防保守</td><td>Bảo trì phòng ngừa</td></tr>
+<tr><td>Pareto Principle</td><td class="jp">パレートの原理</td><td>Nguyên lý Pareto</td></tr>
+<tr><td>TQC</td><td class="jp">TQC</td><td>Tổng kiểm soát chất lượng</td></tr>
+<tr><td>PDCA Cycle</td><td class="jp">PDCAサイクル</td><td>Chu trình PDCA</td></tr>
+<tr><td>Software Metrics</td><td class="jp">ソフトウェアメトリクス</td><td>Độ đo phần mềm</td></tr>
+<tr><td>Fault-Prone Module</td><td class="jp">フォールトプローン</td><td>Module có nguy cơ lỗi</td></tr>
+<tr><td>Recall</td><td class="jp">再現率</td><td>Độ phủ</td></tr>
+<tr><td>Precision</td><td class="jp">適合率</td><td>Độ chính xác</td></tr>
+<tr><td>F-value</td><td class="jp">F値</td><td>Giá trị F</td></tr>
+<tr><td>Logistic Regression</td><td class="jp">ロジスティック回帰</td><td>Hồi quy logistic</td></tr>
+<tr><td>SMOTE</td><td class="jp">SMOTE</td><td>Sinh dữ liệu thiểu số</td></tr>
+</tbody></table>
+</section>
+
+<section id="khuyen-nghi" data-toc="🎯 Chiến lược ôn thi">
+<h2>KHUYẾN NGHỊ CHIẾN LƯỢC ÔN THI</h2>
+
+<h3>Mức độ ưu tiên (cao → thấp)</h3>
+<h4>1. MỨC SỐNG CÒN (bắt buộc biết):</h4>
+<ul>
+<li>3 loại coverage C0/C1/C2 + tính toán.</li>
+<li>Two-stage edit (công thức <code>a·b/c</code>).</li>
+<li>Cyclomatic number.</li>
+<li>Recall / Precision / F-value.</li>
+<li>Phân biệt Error vs Fault vs Failure.</li>
+<li>6 loại maintenance.</li>
+</ul>
+
+<h4>2. MỨC QUAN TRỌNG:</h4>
+<ul>
+<li>Equivalence partitioning + Boundary value.</li>
+<li>2 mô hình NHPP (exponential &amp; delayed S-shaped).</li>
+<li>V-model, Waterfall vs Spiral.</li>
+<li>LOC, bug density.</li>
+<li>Pareto principle.</li>
+</ul>
+
+<h4>3. MỨC TỐT HƠN NẾU BIẾT:</h4>
+<ul>
+<li>Orthogonal array, Capture-recapture method.</li>
+<li>Logistic regression, SMOTE / imbalanced data.</li>
+<li>XP practices, TDD cycle.</li>
+</ul>
+
+<div class="success-note" style="margin-top: 2rem; text-align: center; font-size: 1.1rem;">
+🎯 <strong>Chúc bạn thi tốt!</strong>
+</div>
+</section>
+`;
+</script>
+<script id="app-logic-script">
+/* ============================================================
+   RANDOM MIX — Generate balanced exam from all 4 sets
+   ============================================================ */
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function createRandomMix() {
+  // Balanced distribution: 8 + 8 + 7 + 7 = 30
+  const distribution = { set1: 8, set2: 8, set3: 7, set4: 7 };
+  const pickedQuestions = [];
+
+  Object.entries(distribution).forEach(([setKey, count]) => {
+    const set = QUIZZES[setKey];
+    if (!set) return;
+    const indices = shuffleArray(set.questions.map((_, i) => i)).slice(0, count);
+    indices.forEach(i => {
+      pickedQuestions.push({ ...set.questions[i], _from: setKey });
+    });
+  });
+
+  const shuffled = shuffleArray(pickedQuestions);
+
+  // Rebuild topics map for result breakdown
+  const topics = {};
+  shuffled.forEach((q, i) => {
+    if (!topics[q.topic]) topics[q.topic] = [];
+    topics[q.topic].push(i + 1);
+  });
+
+  return {
+    title: 'Đề mô phỏng tổng hợp',
+    subtitle: '30 câu rải đều từ kho 120 câu',
+    questions: shuffled,
+    topics: topics,
+    isRandom: true
+  };
+}
+
+function startRandomMix() {
+  // Check saved random exam first
+  const saved = loadExamState();
+  if (saved && saved.setKey === 'random' && saved.timeLeft > 0 && saved.randomSet) {
+    document.getElementById('resumeInfo').innerHTML = `
+      Bạn có một <strong>đề mô phỏng tổng hợp</strong> đang dở.<br>
+      Thời gian còn lại: <strong>${formatTime(saved.timeLeft)}</strong>.<br>
+      Đã trả lời: <strong>${Object.keys(saved.answers).length}/30</strong> câu.<br>
+      <span class="text-muted" style="font-size:0.85rem;">⚠ Nếu chọn "Bắt đầu mới" sẽ random đề khác.</span>
+    `;
+    STATE.pendingResumeSet = 'random';
+    document.getElementById('resumeModal').classList.add('active');
+    return;
+  }
+  // Generate new random mix and store
+  QUIZZES.random = createRandomMix();
+  STATE.examSet = 'random';
+  document.getElementById('rulesSetTitle').textContent = '🎲 ' + QUIZZES.random.title;
+  document.getElementById('rulesModal').classList.add('active');
+}
+
+/* ============================================================
+   QUIZ SELECT — Render cards
+   ============================================================ */
+function renderQuizCards() {
+  const wrap = document.getElementById('quizCards');
+  const colors = ['#0f4c75', '#1b6b78', '#b08820', '#b53a3a'];
+  const baseSets = ['set1', 'set2', 'set3', 'set4'];
+  const cardsHtml = baseSets.map((key, i) => {
+    const q = QUIZZES[key];
+    return `
+    <div class="quiz-card">
+      <span class="badge" style="background: ${colors[i]}20; color: ${colors[i]};">Bộ ${i+1} · Chuyên đề</span>
+      <h3>${q.title.replace(/^B[ộo] \d+ — /, '')}</h3>
+      <p class="text-soft" style="font-size: 0.92rem; margin: 0.3rem 0;">${q.subtitle}</p>
+      <div class="topics">${Object.keys(q.topics).slice(0, 4).join(' · ')}${Object.keys(q.topics).length > 4 ? ' · …' : ''}</div>
+      <div class="meta">
+        <span>📝 ${q.questions.length} câu</span>
+        <span>⏱ 60 phút</span>
+        <span>📚 ${Object.keys(q.topics).length} chủ đề</span>
+      </div>
+      <button class="btn primary" style="width:100%;" onclick="openRulesModal('${key}')">Bắt đầu thi →</button>
+    </div>`;
+  }).join('');
+
+  const featuredHtml = `
+    <div class="quiz-card featured">
+      <div class="featured-info">
+        <span class="badge">🎲 Random Mix · Đề tổng hợp</span>
+        <h3>Đề mô phỏng kỳ thi thật</h3>
+        <p class="text-soft" style="font-size: 0.95rem; margin: 0.3rem 0;">
+          30 câu rải đều từ kho <strong>120 câu</strong>, mỗi lần thi đề khác nhau.<br>
+          Phân bổ: 8 câu Bộ 1 · 8 câu Bộ 2 · 7 câu Bộ 3 · 7 câu Bộ 4.
+        </p>
+        <div class="meta" style="margin: 0.9rem 0;">
+          <span>📝 30 câu random</span>
+          <span>⏱ 60 phút</span>
+          <span>📚 Mọi chủ đề</span>
+        </div>
+        <button class="btn primary" style="max-width: 280px;" onclick="startRandomMix()">🎲 Tạo đề &amp; bắt đầu →</button>
+      </div>
+      <div class="featured-extras">
+        <h4>📌 Khi nào nên chọn?</h4>
+        <ul>
+          <li>Đã ôn xong cả 4 chuyên đề</li>
+          <li>Muốn tự đo trình độ tổng thể</li>
+          <li>Mô phỏng đề thi thật rải đều</li>
+          <li>Mỗi lần Retake = đề mới</li>
+        </ul>
+      </div>
+    </div>`;
+
+  wrap.innerHTML = featuredHtml + cardsHtml;
+}
+
+/* ============================================================
+   EXAM RULES & RESUME
+   ============================================================ */
+function openRulesModal(setKey) {
+  // check saved state
+  const saved = loadExamState();
+  if (saved && saved.setKey === setKey && saved.timeLeft > 0) {
+    document.getElementById('resumeInfo').innerHTML = `
+      Bạn có bài thi <strong>${QUIZZES[setKey].title}</strong> đang dở.<br>
+      Thời gian còn lại: <strong>${formatTime(saved.timeLeft)}</strong>.<br>
+      Đã trả lời: <strong>${Object.keys(saved.answers).length}/${QUIZZES[setKey].questions.length}</strong> câu.
+    `;
+    STATE.pendingResumeSet = setKey;
+    document.getElementById('resumeModal').classList.add('active');
+    return;
+  }
+  STATE.examSet = setKey;
+  document.getElementById('rulesSetTitle').textContent = QUIZZES[setKey].title;
+  document.getElementById('rulesModal').classList.add('active');
+}
+
+function closeRulesModal() {
+  document.getElementById('rulesModal').classList.remove('active');
+}
+
+function resumeSavedExam() {
+  document.getElementById('resumeModal').classList.remove('active');
+  const saved = loadExamState();
+  STATE.examSet = saved.setKey;
+  STATE.examAnswers = saved.answers || {};
+  STATE.examCurrent = saved.current || 0;
+  STATE.examTimeLeft = saved.timeLeft;
+  STATE.examStartTime = Date.now();
+  // Restore random-mix questions if needed
+  if (saved.setKey === 'random' && saved.randomSet) {
+    QUIZZES.random = saved.randomSet;
+  }
+  enterExamView();
+}
+
+function discardSavedExam() {
+  if (!confirm('Xoá bài thi đã lưu và bắt đầu mới?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('resumeModal').classList.remove('active');
+  if (STATE.pendingResumeSet === 'random') {
+    startRandomMix();
+  } else {
+    openRulesModal(STATE.pendingResumeSet);
+  }
+}
+
+function startExamConfirmed() {
+  closeRulesModal();
+  STATE.examAnswers = {};
+  STATE.examCurrent = 0;
+  STATE.examTimeLeft = 3600;
+  STATE.examStartTime = Date.now();
+  enterExamView();
+}
+
+/* ============================================================
+   EXAM CORE
+   ============================================================ */
+function enterExamView() {
+  const set = QUIZZES[STATE.examSet];
+  document.getElementById('examTitle').textContent = set.title;
+  showView('exam');
+  renderPalette();
+  renderQuestion();
+  startTimer();
+  startAutoSave();
+}
+
+function startTimer() {
+  if (STATE.timerHandle) clearInterval(STATE.timerHandle);
+  updateTimerDisplay();
+  STATE.timerHandle = setInterval(() => {
+    STATE.examTimeLeft--;
+    updateTimerDisplay();
+    if (STATE.examTimeLeft <= 0) {
+      clearInterval(STATE.timerHandle);
+      alert('⏰ Hết giờ! Tự động nộp bài.');
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('examTimer');
+  el.textContent = formatTime(STATE.examTimeLeft);
+  el.classList.remove('warning', 'danger');
+  if (STATE.examTimeLeft <= 60) el.classList.add('danger');
+  else if (STATE.examTimeLeft <= 300) el.classList.add('warning');
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+function startAutoSave() {
+  if (STATE.saveHandle) clearInterval(STATE.saveHandle);
+  STATE.saveHandle = setInterval(saveExamState, 5000);
+}
+
+function saveExamState() {
+  if (STATE.view !== 'exam') return;
+  const data = {
+    setKey: STATE.examSet,
+    answers: STATE.examAnswers,
+    current: STATE.examCurrent,
+    timeLeft: STATE.examTimeLeft,
+    savedAt: Date.now()
+  };
+  // For random mode, persist the generated set so refresh restores same questions
+  if (STATE.examSet === 'random' && QUIZZES.random) {
+    data.randomSet = QUIZZES.random;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) { /* ignore quota */ }
+}
+
+function loadExamState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function clearExamState() {
+  localStorage.removeItem(STORAGE_KEY);
+}
+
+function renderQuestion() {
+  const set = QUIZZES[STATE.examSet];
+  const idx = STATE.examCurrent;
+  const q = set.questions[idx];
+  const selected = STATE.examAnswers[idx];
+
+  // Split question into text + code block if it has \n with code-like content
+  let jpText = q.jp, jpCode = '';
+  let enText = q.en, enCode = '';
+  if (q.jp.includes('\n')) {
+    const parts = q.jp.split(/\n\n/);
+    jpText = parts[0];
+    jpCode = parts.slice(1).join('\n\n');
+  }
+  if (q.en.includes('\n')) {
+    const parts = q.en.split(/\n\n/);
+    enText = parts[0];
+    enCode = parts.slice(1).join('\n\n');
+  }
+
+  document.getElementById('examMain').innerHTML = `
+    <div class="question-num">Câu ${idx + 1} / ${set.questions.length} · <span class="text-muted">${escapeHtml(q.topic)}</span></div>
+    <div class="question-jp jp">${escapeHtml(jpText)}</div>
+    <div class="question-en">${escapeHtml(enText)}</div>
+    ${jpCode ? `<div class="q-code">${escapeHtml(jpCode || enCode)}</div>` : ''}
+    <div class="options">
+      ${q.options.map((opt, i) => `
+        <div class="option ${selected === i ? 'selected' : ''}" onclick="selectOption(${i})">
+          <div class="letter">${String.fromCharCode(65 + i)}</div>
+          <div class="opt-text">
+            <div class="opt-jp jp">${escapeHtml(opt.jp)}</div>
+            <div class="opt-en">${escapeHtml(opt.en)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="exam-footer">
+      <button class="btn" onclick="prevQuestion()" ${idx === 0 ? 'disabled' : ''}>← Câu trước</button>
+      <span class="text-muted">${Object.keys(STATE.examAnswers).length}/${set.questions.length} câu đã trả lời</span>
+      ${idx === set.questions.length - 1
+        ? `<button class="btn success" onclick="submitExam()">Nộp bài 📤</button>`
+        : `<button class="btn primary" onclick="nextQuestion()">Câu tiếp →</button>`}
+    </div>
+  `;
+  updateProgress();
+  highlightCurrentPalette();
+}
+
+function selectOption(i) {
+  STATE.examAnswers[STATE.examCurrent] = i;
+  renderQuestion();
+  renderPalette();
+  saveExamState();
+}
+
+function prevQuestion() {
+  if (STATE.examCurrent > 0) {
+    STATE.examCurrent--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  const set = QUIZZES[STATE.examSet];
+  if (STATE.examCurrent < set.questions.length - 1) {
+    STATE.examCurrent++;
+    renderQuestion();
+  }
+}
+
+function jumpTo(idx) {
+  STATE.examCurrent = idx;
+  renderQuestion();
+}
+
+function renderPalette() {
+  const set = QUIZZES[STATE.examSet];
+  const palette = document.getElementById('palette');
+  palette.innerHTML = set.questions.map((_, i) => {
+    const answered = STATE.examAnswers[i] !== undefined;
+    const current = i === STATE.examCurrent;
+    return `<button class="palette-btn ${answered ? 'answered' : ''} ${current ? 'current' : ''}" onclick="jumpTo(${i})">${i+1}</button>`;
+  }).join('');
+
+  const total = set.questions.length;
+  const answered = Object.keys(STATE.examAnswers).length;
+  document.getElementById('paletteSummary').innerHTML = `
+    <div><span>Đã trả lời</span><strong>${answered}/${total}</strong></div>
+    <div><span>Còn lại</span><strong>${total - answered}</strong></div>
+  `;
+}
+
+function highlightCurrentPalette() {
+  document.querySelectorAll('.palette-btn').forEach((b, i) => {
+    b.classList.toggle('current', i === STATE.examCurrent);
+  });
+}
+
+function updateProgress() {
+  const set = QUIZZES[STATE.examSet];
+  const answered = Object.keys(STATE.examAnswers).length;
+  document.getElementById('examProgress').style.width = (answered / set.questions.length * 100) + '%';
+}
+
+/* ============================================================
+   SUBMIT
+   ============================================================ */
+function submitExam(forced) {
+  const set = QUIZZES[STATE.examSet];
+  const answered = Object.keys(STATE.examAnswers).length;
+  const total = set.questions.length;
+  if (!forced) {
+    document.getElementById('submitInfo').innerHTML = `
+      Bạn đã trả lời <strong>${answered}/${total}</strong> câu.
+      ${answered < total ? `<br>Còn <strong>${total - answered}</strong> câu chưa làm — sẽ tính 0 điểm.` : '<br>Tất cả câu đã được trả lời.'}
+      <br>Bạn có chắc muốn nộp bài?
+    `;
+    document.getElementById('submitModal').classList.add('active');
+    return;
+  }
+  confirmSubmit();
+}
+
+function closeSubmitModal() {
+  document.getElementById('submitModal').classList.remove('active');
+}
+
+function confirmSubmit() {
+  closeSubmitModal();
+  clearInterval(STATE.timerHandle);
+  clearInterval(STATE.saveHandle);
+  clearExamState();
+  renderResult();
+  showView('result');
+}
+
+/* ============================================================
+   RESULT
+   ============================================================ */
+function renderResult() {
+  const set = QUIZZES[STATE.examSet];
+  let correctCount = 0;
+  const topicStats = {};
+  Object.keys(set.topics).forEach(t => topicStats[t] = { total: 0, correct: 0 });
+
+  set.questions.forEach((q, i) => {
+    if (topicStats[q.topic]) topicStats[q.topic].total++;
+    const chosen = STATE.examAnswers[i];
+    if (chosen === q.correct) {
+      correctCount++;
+      if (topicStats[q.topic]) topicStats[q.topic].correct++;
+    }
+  });
+
+  const total = set.questions.length;
+  const percent = Math.round(correctCount / total * 100);
+  const grade = percent >= 85 ? 'A' : percent >= 70 ? 'B' : percent >= 55 ? 'C' : percent >= 40 ? 'D' : 'F';
+  const gradeLabel = { A: 'Xuất sắc', B: 'Tốt', C: 'Trung bình', D: 'Yếu', F: 'Trượt' }[grade];
+  const timeUsed = 3600 - STATE.examTimeLeft;
+
+  const wrap = document.getElementById('resultWrap');
+  wrap.innerHTML = `
+    <div class="result-hero">
+      <div class="result-grade grade-${grade}">${grade}</div>
+      <div class="result-score">${correctCount} / ${total} câu đúng</div>
+      <div class="result-percent">${percent}% · ${gradeLabel}</div>
+      <div class="result-meta">
+        ${set.title} · Thời gian làm bài: ${formatTime(timeUsed)}
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h2>📊 Phân tích theo chủ đề</h2>
+      ${Object.entries(topicStats).filter(([_, s]) => s.total > 0).map(([name, s]) => {
+        const p = s.total ? Math.round(s.correct / s.total * 100) : 0;
+        const cls = p >= 75 ? 'good' : p >= 50 ? 'mid' : 'bad';
+        return `
+          <div class="topic-bar">
+            <div class="lbl"><span class="name">${escapeHtml(name)}</span><span class="stat">${s.correct}/${s.total} · ${p}%</span></div>
+            <div class="track"><div class="fill ${cls}" style="width: ${p}%"></div></div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="result-section">
+      <h2>📝 Review chi tiết</h2>
+      <p class="text-soft">Cuộn xuống để xem đáp án và giải thích từng câu.</p>
+      ${set.questions.map((q, i) => {
+        const chosen = STATE.examAnswers[i];
+        const ok = chosen === q.correct;
+        const status = chosen === undefined ? 'Bỏ trống' : (ok ? 'Đúng' : 'Sai');
+        const cls = chosen === undefined ? 'wrong-q' : (ok ? 'correct-q' : 'wrong-q');
+        const statusCls = chosen === undefined ? 'no' : (ok ? 'ok' : 'no');
+        const letterCorrect = String.fromCharCode(65 + q.correct);
+        const letterChosen = chosen === undefined ? '—' : String.fromCharCode(65 + chosen);
+        return `
+          <div class="review-q ${cls}">
+            <div class="head">
+              <span class="num">Câu ${i+1}</span>
+              <span class="status ${statusCls}">${ok ? '✓' : '✗'} ${status}</span>
+            </div>
+            <div class="jp" style="margin-bottom: 0.3rem; font-weight: 500;">${escapeHtml(q.jp.split('\n')[0])}</div>
+            <div class="text-soft" style="font-size: 0.92rem; font-style: italic; margin-bottom: 0.6rem;">${escapeHtml(q.en.split('\n')[0])}</div>
+            <div class="answer-row">Đáp án đúng: <span class="let ok">${letterCorrect}</span> — <span class="jp">${escapeHtml(q.options[q.correct].jp)}</span></div>
+            ${chosen !== undefined && !ok ? `<div class="answer-row">Bạn chọn: <span class="let no">${letterChosen}</span> — <span class="jp">${escapeHtml(q.options[chosen].jp)}</span></div>` : ''}
+            <div class="explain">${q.explain}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="result-actions">
+      <button class="btn" onclick="goQuizSelect()">← Về danh sách bộ thi</button>
+      <button class="btn primary" onclick="retakeExam()">🔄 Thi lại bộ này</button>
+      <button class="btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  `;
+}
+
+function retakeExam() {
+  STATE.examAnswers = {};
+  STATE.examCurrent = 0;
+  STATE.examTimeLeft = 3600;
+  STATE.examStartTime = Date.now();
+  // Random Mix: ask whether to keep same or re-randomize
+  if (STATE.examSet === 'random') {
+    const reroll = confirm('Bạn muốn TẠO ĐỀ MỚI (random 30 câu khác) không?\n\n- OK: random đề mới\n- Cancel: làm lại đề vừa rồi');
+    if (reroll) {
+      QUIZZES.random = createRandomMix();
+    }
+  }
+  enterExamView();
+}
+
+/* ============================================================
+   STUDY CONTENT RENDER
+   ============================================================ */
+function renderStudy() {
+  if (!STUDY_HTML) return;
+  document.getElementById('studyContent').innerHTML = STUDY_HTML;
+  renderTOC();
+  setupTocActiveTracking();
+}
+
+function renderTOC() {
+  const sections = document.querySelectorAll('#studyContent section[data-toc]');
+  const list = document.getElementById('tocList');
+  list.innerHTML = '';
+  sections.forEach(sec => {
+    const id = sec.id;
+    const title = sec.getAttribute('data-toc');
+    const subs = sec.querySelectorAll('h3[id]');
+    list.insertAdjacentHTML('beforeend', `<li class="toc-item"><a class="toc-link" onclick="scrollToId('${id}')">${escapeHtml(title)}</a></li>`);
+    subs.forEach(h => {
+      const subId = h.id;
+      const subTitle = h.textContent;
+      list.insertAdjacentHTML('beforeend', `<li class="toc-item"><a class="toc-link sub" onclick="scrollToId('${subId}')">${escapeHtml(subTitle)}</a></li>`);
+    });
+  });
+}
+
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setupTocActiveTracking() {
+  const headings = document.querySelectorAll('#studyContent section[data-toc], #studyContent h3[id]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.toc-link').forEach(a => a.classList.remove('active'));
+        const id = e.target.id;
+        const link = document.querySelector(`.toc-link[onclick*="${id}'"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  headings.forEach(h => obs.observe(h));
+}
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'tocSearch') {
+    const q = e.target.value.toLowerCase().trim();
+    document.querySelectorAll('.toc-link').forEach(a => {
+      if (!q || a.textContent.toLowerCase().includes(q)) {
+        a.style.display = '';
+      } else {
+        a.style.display = 'none';
+      }
+    });
+  }
+});
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function escapeHtml(str) {
+  if (str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuizCards();
+  renderStudy();
+});
+
+window.addEventListener('beforeunload', (e) => {
+  if (STATE.view === 'exam') {
+    saveExamState();
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
