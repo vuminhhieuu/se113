@@ -948,6 +948,287 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 .mt-0 { margin-top: 0; }
 .mb-0 { margin-bottom: 0; }
 .flex-row { display: flex; gap: 0.6rem; align-items: center; }
+
+/* ============================================================
+   PRINT MODAL
+   ============================================================ */
+.print-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 35, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  padding: 1rem;
+}
+.print-modal-backdrop.active { display: flex; }
+.print-modal {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.print-modal h2 { margin-top: 0; }
+.print-modal .print-section-group { margin: 1rem 0; }
+.print-modal .print-section-group h4 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 0.92rem;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.print-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.print-option:hover { background: var(--accent-light); }
+.print-option input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.print-option label {
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text);
+  flex: 1;
+}
+.print-option .print-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: block;
+}
+.print-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.5rem; }
+.print-select-controls {
+  display: flex; gap: 0.5rem; margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+.print-select-controls a {
+  color: var(--accent); cursor: pointer; text-decoration: underline;
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  /* Force light mode */
+  :root {
+    --bg: #ffffff !important;
+    --bg-elev: #ffffff !important;
+    --bg-soft: #f5f5f2 !important;
+    --text: #1e2433 !important;
+    --text-soft: #444b5c !important;
+    --text-muted: #6b7389 !important;
+    --border: #d4d1c5 !important;
+    --border-strong: #b8b5a5 !important;
+    --accent: #0f4c75 !important;
+    --accent-soft: #d6e4f0 !important;
+    --accent-light: #eef4fa !important;
+    --teal: #1b6b78 !important;
+    --gold: #b08820 !important;
+    --success: #2d7a4a !important;
+    --success-soft: #e1f0e7 !important;
+    --danger: #b53a3a !important;
+    --danger-soft: #f5e1e1 !important;
+    --warning: #c47a1c !important;
+    --warning-soft: #faecd6 !important;
+    --code-bg: #f5f3eb !important;
+    --code-text: #2a3142 !important;
+    --shadow-sm: none !important;
+    --shadow-md: none !important;
+    --shadow-lg: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 18mm 15mm 22mm 15mm;
+  }
+  @page :first {
+    margin-top: 15mm;
+  }
+
+  /* Running header & footer via page margin */
+  body {
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+    background: white !important;
+    color: #1e2433 !important;
+  }
+
+  /* Hide non-printable elements */
+  .topbar,
+  .exam-header,
+  .palette-aside,
+  .study-sidebar,
+  .print-modal-backdrop,
+  .modal-backdrop,
+  .home-hero .btn,
+  .home-cards,
+  .home-stats,
+  .result-actions,
+  .exam-footer,
+  #themeToggle,
+  #homeBtn,
+  .btn.print-hide,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show print content */
+  .view { display: none !important; }
+  .view.print-active { display: block !important; }
+
+  /* Print header (injected) */
+  .print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 8pt;
+    border-bottom: 1.5pt solid #0f4c75;
+    margin-bottom: 12pt;
+    font-family: 'Georgia', serif;
+    font-size: 9pt;
+    color: #0f4c75;
+  }
+  .print-header .print-title { font-weight: 600; }
+  .print-header .print-date { color: #6b7389; }
+
+  /* Page breaks */
+  .print-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  section[data-toc] {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  section[data-toc]:first-child {
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  /* Prevent orphans/widows */
+  h1, h2, h3, h4 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, pre, .memo, .danger-note, .success-note, blockquote {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .review-q {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Study shell — single column */
+  .study-shell {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+  .study-content {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Result print tweaks */
+  .result-wrap {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .result-hero { box-shadow: none !important; }
+  .result-section { box-shadow: none !important; }
+
+  /* Quiz print area */
+  .print-quiz-content {
+    display: block !important;
+  }
+  .print-quiz-content .quiz-print-question {
+    margin: 1rem 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid #d4d1c5;
+    border-radius: 6px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-quiz-content .quiz-print-question .q-num {
+    font-family: monospace;
+    font-weight: 700;
+    color: #0f4c75;
+    margin-bottom: 0.3rem;
+  }
+  .print-quiz-content .quiz-print-question .q-jp {
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+  .print-quiz-content .quiz-print-question .q-en {
+    color: #444b5c;
+    font-style: italic;
+    font-size: 0.95em;
+    margin-bottom: 0.5rem;
+  }
+  .print-quiz-content .quiz-print-question .q-code {
+    background: #f5f3eb;
+    border: 1px solid #d4d1c5;
+    padding: 0.5rem 0.7rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    white-space: pre;
+    margin: 0.4rem 0;
+  }
+  .print-quiz-content .quiz-print-question .q-options {
+    margin: 0.4rem 0 0 1rem;
+  }
+  .print-quiz-content .quiz-print-question .q-option {
+    margin: 0.2rem 0;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .print-quiz-content .quiz-print-question .q-option .letter {
+    font-weight: 700;
+    min-width: 1.5em;
+  }
+  .print-quiz-content .quiz-print-question .q-option.correct-opt {
+    background: #e1f0e7;
+    padding: 0.15rem 0.3rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .print-quiz-content .quiz-print-question .q-answer {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: #eef4fa;
+    border-left: 3px solid #0f4c75;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.92em;
+  }
+  .print-quiz-content .quiz-print-question .q-answer::before {
+    content: "💡 ";
+  }
+
+  /* Links don't need underline in print */
+  a { text-decoration: none !important; color: #0f4c75 !important; }
+
+  /* Hide the print-only container when not printing */
+}
+
+/* Always hide print-only elements on screen */
+.print-header { display: none; }
+.print-quiz-content { display: none; }
 </style>
 </head>
 <body>
@@ -961,6 +1242,9 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
     <span>SE113 · Kiểm chứng phần mềm</span>
   </div>
   <div class="actions">
+    <button class="iconbtn" id="printBtn" onclick="openPrintModal()" title="In / Lưu PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </button>
     <button class="iconbtn" id="themeToggle" onclick="toggleTheme()" title="Chuyển dark/light">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     </button>
@@ -1088,6 +1372,70 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
     </div>
   </div>
 </div>
+
+<!-- ============================================================
+     PRINT MODAL
+     ============================================================ -->
+<div class="print-modal-backdrop" id="printModal">
+  <div class="print-modal">
+    <h2>🖨️ In / Lưu PDF</h2>
+    <p class="text-soft" style="margin-top:-0.5rem;">Chọn nội dung muốn in. Trình duyệt sẽ mở hộp thoại In — chọn <strong>"Save as PDF"</strong> để lưu file.</p>
+
+    <div class="print-select-controls">
+      <a onclick="printSelectAll(true)">✅ Chọn tất cả</a>
+      <span style="color:var(--text-muted)">·</span>
+      <a onclick="printSelectAll(false)">❎ Bỏ chọn tất cả</a>
+    </div>
+
+    <div class="print-section-group">
+      <h4>📚 Tài liệu ôn tập</h4>
+      <div class="print-option">
+        <input type="checkbox" id="print-study-all" checked>
+        <label for="print-study-all">Toàn bộ 11 phần lý thuyết<span class="print-desc">Tất cả nội dung ôn tập từ Phần 0 → 10</span></label>
+      </div>
+      <div class="print-option">
+        <input type="checkbox" id="print-cheatsheet">
+        <label for="print-cheatsheet">Chỉ Cheat sheet công thức (Phần 9)<span class="print-desc">Tổng hợp công thức C0/C1/C2, Two-stage edit, SRGM, F-value</span></label>
+      </div>
+    </div>
+
+    <div class="print-section-group">
+      <h4>🎯 Đề thi + Đáp án</h4>
+      <div class="print-option">
+        <input type="checkbox" id="print-quiz1" checked>
+        <label for="print-quiz1">Bộ 1 — Foundations & Process<span class="print-desc">30 câu + đáp án + giải thích</span></label>
+      </div>
+      <div class="print-option">
+        <input type="checkbox" id="print-quiz2" checked>
+        <label for="print-quiz2">Bộ 2 — White-box & Reliability<span class="print-desc">30 câu + đáp án + giải thích</span></label>
+      </div>
+      <div class="print-option">
+        <input type="checkbox" id="print-quiz3" checked>
+        <label for="print-quiz3">Bộ 3 — Programming & Quality<span class="print-desc">30 câu + đáp án + giải thích</span></label>
+      </div>
+      <div class="print-option">
+        <input type="checkbox" id="print-quiz4" checked>
+        <label for="print-quiz4">Bộ 4 — Bug Prediction & Mixed<span class="print-desc">30 câu + đáp án + giải thích</span></label>
+      </div>
+    </div>
+
+    <div class="print-section-group">
+      <h4>📊 Kết quả thi</h4>
+      <div class="print-option">
+        <input type="checkbox" id="print-result">
+        <label for="print-result">Kết quả bài thi vừa nộp<span class="print-desc">Điểm, phân tích chủ đề, review chi tiết (cần nộp bài trước)</span></label>
+      </div>
+    </div>
+
+    <div class="print-actions">
+      <button class="btn" onclick="closePrintModal()">Huỷ</button>
+      <button class="btn primary" onclick="executePrint()">🖨️ In / Lưu PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print content container (hidden on screen, shown only during print) -->
+<div id="printContent" class="view"></div>
 
 <!-- ============================================================
      EXAM VIEW
@@ -2608,6 +2956,7 @@ function renderResult() {
     <div class="result-actions">
       <button class="btn" onclick="goQuizSelect()">← Về danh sách bộ thi</button>
       <button class="btn primary" onclick="retakeExam()">🔄 Thi lại bộ này</button>
+      <button class="btn" onclick="printResult()">🖨️ In kết quả</button>
       <button class="btn" onclick="goHome()">🏠 Trang chủ</button>
     </div>
   `;
@@ -2716,6 +3065,173 @@ window.addEventListener('beforeunload', (e) => {
     e.returnValue = '';
   }
 });
+
+/* ============================================================
+   PRINT / PDF SYSTEM
+   ============================================================ */
+function openPrintModal() {
+  // Enable/disable result option based on whether we have results
+  const hasResult = STATE.view === 'result' && document.getElementById('resultWrap').innerHTML.trim();
+  const resultCheckbox = document.getElementById('print-result');
+  resultCheckbox.disabled = !hasResult;
+  if (!hasResult) {
+    resultCheckbox.checked = false;
+    resultCheckbox.closest('.print-option').style.opacity = '0.5';
+  } else {
+    resultCheckbox.checked = true;
+    resultCheckbox.closest('.print-option').style.opacity = '1';
+  }
+  document.getElementById('printModal').classList.add('active');
+}
+
+function closePrintModal() {
+  document.getElementById('printModal').classList.remove('active');
+}
+
+function printSelectAll(checked) {
+  document.querySelectorAll('#printModal input[type="checkbox"]').forEach(cb => {
+    if (!cb.disabled) cb.checked = checked;
+  });
+}
+
+function printResult() {
+  // Quick print just the result
+  document.querySelectorAll('#printModal input[type="checkbox"]').forEach(cb => cb.checked = false);
+  document.getElementById('print-result').checked = true;
+  executePrint();
+}
+
+function generateQuizPrintHTML(setKey) {
+  const set = QUIZZES[setKey];
+  if (!set) return '';
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = `<div class="print-page-break"></div>`;
+  html += `<h1 style="color:#0f4c75; margin-bottom: 0.3rem;">${set.title}</h1>`;
+  html += `<p style="color:#444b5c; font-style:italic; margin-bottom: 1.5rem;">${set.subtitle} · 30 câu · 60 phút</p>`;
+
+  set.questions.forEach((q, i) => {
+    // Handle multi-line questions (code blocks)
+    const jpLines = q.jp.split('\n');
+    const enLines = q.en.split('\n');
+    const jpMain = jpLines[0];
+    const enMain = enLines[0];
+    const jpCode = jpLines.length > 1 ? jpLines.slice(1).join('\n') : '';
+    const enCode = enLines.length > 1 ? enLines.slice(1).join('\n') : '';
+    const codeBlock = jpCode || enCode;
+
+    html += `<div class="quiz-print-question">`;
+    html += `<div class="q-num">Câu ${i + 1} / ${set.questions.length}</div>`;
+    html += `<div class="q-jp">${escapeHtml(jpMain)}</div>`;
+    html += `<div class="q-en">${escapeHtml(enMain)}</div>`;
+    if (codeBlock) {
+      html += `<div class="q-code">${escapeHtml(codeBlock.trim())}</div>`;
+    }
+    html += `<div class="q-options">`;
+    q.options.forEach((opt, oi) => {
+      const isCorrect = oi === q.correct;
+      html += `<div class="q-option ${isCorrect ? 'correct-opt' : ''}">`;
+      html += `<span class="letter">${letters[oi]}.</span>`;
+      html += `<span>${escapeHtml(opt.jp)} <em style="color:#444b5c;">(${escapeHtml(opt.en)})</em>${isCorrect ? ' ✓' : ''}</span>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+    html += `<div class="q-answer">${q.explain}</div>`;
+    html += `</div>`;
+  });
+
+  return html;
+}
+
+function executePrint() {
+  const printStudyAll = document.getElementById('print-study-all').checked;
+  const printCheatsheet = document.getElementById('print-cheatsheet').checked;
+  const printQuiz1 = document.getElementById('print-quiz1').checked;
+  const printQuiz2 = document.getElementById('print-quiz2').checked;
+  const printQuiz3 = document.getElementById('print-quiz3').checked;
+  const printQuiz4 = document.getElementById('print-quiz4').checked;
+  const printResultChecked = document.getElementById('print-result').checked;
+
+  if (!printStudyAll && !printCheatsheet && !printQuiz1 && !printQuiz2 && !printQuiz3 && !printQuiz4 && !printResultChecked) {
+    alert('Vui lòng chọn ít nhất 1 mục để in.');
+    return;
+  }
+
+  closePrintModal();
+
+  // Build print content
+  const printContainer = document.getElementById('printContent');
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  let printHtml = '';
+
+  // Print header
+  const makeHeader = (title) => `
+    <div class="print-header">
+      <span class="print-title">SE113 — Kiểm chứng phần mềm · ${escapeHtml(title)}</span>
+      <span class="print-date">${dateStr}</span>
+    </div>`;
+
+  // 1. Study content
+  if (printStudyAll) {
+    printHtml += makeHeader('Tài liệu ôn tập');
+    printHtml += STUDY_HTML;
+  } else if (printCheatsheet) {
+    // Extract only Phần 9 from STUDY_HTML
+    printHtml += makeHeader('Cheat sheet công thức');
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = STUDY_HTML;
+    const section9 = tempDiv.querySelector('#phan-9');
+    if (section9) {
+      // Remove page-break-before from first section
+      printHtml += `<h1 style="color:#0f4c75;">📐 Cheat sheet công thức</h1>`;
+      printHtml += section9.outerHTML;
+    }
+  }
+
+  // 2. Quiz sets
+  const quizSets = [
+    { key: 'set1', checked: printQuiz1 },
+    { key: 'set2', checked: printQuiz2 },
+    { key: 'set3', checked: printQuiz3 },
+    { key: 'set4', checked: printQuiz4 }
+  ];
+  quizSets.forEach(({ key, checked }) => {
+    if (checked) {
+      printHtml += makeHeader(QUIZZES[key].title);
+      printHtml += `<div class="print-quiz-content" style="display:block !important;">${generateQuizPrintHTML(key)}</div>`;
+    }
+  });
+
+  // 3. Result
+  if (printResultChecked) {
+    const resultContent = document.getElementById('resultWrap').innerHTML;
+    if (resultContent.trim()) {
+      printHtml += `<div class="print-page-break"></div>`;
+      printHtml += makeHeader('Kết quả bài thi');
+      printHtml += `<div class="result-wrap" style="padding:0;max-width:100%;">${resultContent}</div>`;
+    }
+  }
+
+  printContainer.innerHTML = printHtml;
+
+  // Swap views for print
+  document.querySelectorAll('.view').forEach(v => {
+    v.classList.remove('print-active');
+  });
+  printContainer.classList.add('print-active');
+
+  // Small delay to let CSS apply, then print
+  setTimeout(() => {
+    window.print();
+
+    // Restore views after print dialog closes
+    setTimeout(() => {
+      printContainer.classList.remove('print-active');
+      // Re-show the current active view
+      document.getElementById('view-' + STATE.view).classList.add('active');
+    }, 500);
+  }, 300);
+}
 </script>
 </body>
 </html>
