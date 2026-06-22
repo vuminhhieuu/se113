@@ -1,3 +1,9 @@
+---
+key: set1
+title: Bộ 1 — Foundations & Process
+subtitle: Lectures 01–04 · SE Engineering, Process, Black-box Testing
+---
+
 # BỘ CÂU HỎI 1 — Foundations & Development Process
 ## (Lectures 01 — 04: Software Engineering, Development Process, Black-box Testing)
 
@@ -14,7 +20,7 @@ B) 良質のソフトウェアを効率的に開発すること / To develop hig
 C) ハードウェアを設計すること / To design hardware
 D) コンピュータの処理速度を上げること / To increase computer processing speed
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Software Engineering được sinh ra sau "Software Crisis 1968" với mục tiêu phát triển phần mềm **chất lượng cao** một cách **hiệu quả**. Đây là định nghĩa cốt lõi giáo trình nhắc đi nhắc lại. Các lựa chọn khác đều ngoài phạm vi (A: thuộc programming language design, C: hardware engineering, D: computer architecture).
@@ -30,7 +36,7 @@ B) 開発にかかる工数（労力）の単位 / Unit of effort (workload) for
 C) プロジェクトの納期 / Project deadline
 D) ソフトウェアの規模 / Software size
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 "人月" = man-month = số người × số tháng. Đây là đơn vị đo **effort** (công sức). Ví dụ: 6 man-month = 3 người làm trong 2 tháng. Sai lầm "Mythical Man-Month" nổi tiếng: thêm người vào dự án trễ deadline thường làm hỗn loạn hơn.
@@ -46,7 +52,7 @@ B) 開発工程に作業が集中する / Work is concentrated in the developmen
 C) ハードウェアより再利用が容易 / Easier to reuse than hardware
 D) 運用・保守の期間が長い / Operation and maintenance period is long
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình chỉ rõ ngược lại: phần mềm **khó tái sử dụng** hơn phần cứng. Phần cứng dùng linh kiện sẵn có; phần mềm cần customize nhiều, library cũng phải biết cách lập trình mới dùng được. A, B, D đều là 3 đặc trưng đúng của phần mềm.
@@ -62,7 +68,7 @@ B) 修正時にすべてのコピー先を同じように修正する必要が�
 C) 実行速度が遅くなる / Execution becomes slow
 D) メモリ使用量が増える / Memory usage increases
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Code clone (mã copy-paste) gây vấn đề lớn nhất khi cần fix bug: phải sửa tất cả 50 nơi đã copy. Bỏ sót 1 chỗ → vẫn còn bug. Giải pháp: gom đoạn lặp thành 1 hàm. A/C/D không phải vấn đề thực sự của code clone.
@@ -78,7 +84,7 @@ B) 機能仕様はユーザ向け、非機能仕様は開発者向け / Function
 C) 機能仕様は重要、非機能仕様は重要でない / Functional is important, Non-functional is not
 D) 機能仕様は文書化される、非機能仕様は文書化されない / Functional is documented, Non-functional is not
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 - **Functional** (機能仕様): WHAT phần mềm phải làm. Ví dụ: "cho phép xác thực user".
@@ -95,7 +101,7 @@ B) 要求分析 → 設計 → 実装 → テスト → 運用・保守 / Requir
 C) 実装 → 要求分析 → 設計 → テスト / Implementation → Requirements → Design → Testing
 D) 要求分析 → 実装 → 設計 → テスト / Requirements → Implementation → Design → Testing
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Đây là 5 pha cơ bản (sau pha 0 = development planning):
@@ -118,7 +124,7 @@ B) 外部仕様書 / External specification
 C) テスト報告書 / Test report
 D) 運用マニュアル / Operation manual
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 - External design (外部設計) sinh ra **External Specification** — chia hệ thống thành subsystems, định nghĩa interface với user và bên ngoài.
@@ -137,7 +143,7 @@ B) 障害 → フォールト → エラー / Failure → Fault → Error
 C) フォールト → エラー → 障害 / Fault → Error → Failure
 D) エラー → 障害 → フォールト / Error → Failure → Fault
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Quan hệ nhân quả CHUẨN trong Software Engineering:
@@ -158,7 +164,7 @@ B) 上流工程の遅延が下流に直接影響する / Upstream delays directl
 C) テストが後半に集中する / Testing is concentrated in the late stage
 D) プロジェクトの進捗が把握しにくい / Project progress is hard to track
 
-✅ **答え / Answer: D**
+✓ **答え / Answer: D**
 
 **Giải thích (Tiếng Việt):**
 Ngược lại, **dễ track tiến độ** là **ưu điểm** của Waterfall (đó cũng là lý do mô hình này phổ biến trong dự án lớn). A, B, C đều là 3/4 vấn đề chính giáo trình liệt kê. Vấn đề thứ 4 còn lại là "khó quay ngược lên sửa".
@@ -174,7 +180,7 @@ B) テスト工程を詳細化し、上流工程と対応付ける / Test phases
 C) プロトタイプを使う / Uses prototypes
 D) 繰り返し開発を行う / Iterative development
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 V-model về **bản chất giống Waterfall** (tuần tự), khác ở chỗ **làm rõ phân chia test** thành 4 mức (unit/integration/system/acceptance) và **gắn với pha thiết kế tương ứng**:
@@ -196,7 +202,7 @@ B) 一直線に進める / Proceed in a straight line
 C) プロトタイプを作らない / No prototypes
 D) 小規模プロジェクトに向いている / Suitable for small projects
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Spiral model là **risk-driven** (リスク駆動型): mỗi vòng lặp đều đánh giá rủi ro trước khi quyết định bước tiếp. Phù hợp **dự án lớn**, không phải nhỏ. Có dùng prototype.
@@ -214,7 +220,7 @@ B) 1つのモジュール（関数）/ A single module (function)
 C) 複数のサブシステム / Multiple subsystems
 D) ユーザの実運用 / User's actual operation
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 - **Unit test**: 1 module/function riêng.
@@ -235,7 +241,7 @@ B) ある特定の入力データ・条件と期待される出力の組 / A spe
 C) バグのリスト / A list of bugs
 D) テスト計画書 / Test plan document
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Test case = **cặp (input cụ thể, output mong đợi)**. Quan trọng: phải có cả input lẫn expected output, không chỉ input. Các khái niệm liên quan:
@@ -253,7 +259,7 @@ B) プログラムの中身を見ずに仕様に基づいてテスト / Test bas
 C) ランダムに入力を生成してテスト / Test by generating random inputs
 D) すべてのテスト手法を組み合わせる / Combines all testing techniques
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Black-box testing chỉ dựa vào **specification** (yêu cầu), KHÔNG nhìn code bên trong. Đối lập với White-box (nhìn code). Random là cách thứ 3 độc lập.
@@ -269,7 +275,7 @@ B) 対称律（symmetry）/ Symmetry
 C) 推移律（transitivity）/ Transitivity
 D) 順序律（ordering）/ Ordering
 
-✅ **答え / Answer: D**
+✓ **答え / Answer: D**
 
 **Giải thích (Tiếng Việt):**
 Quan hệ tương đương (equivalence relation) phải thỏa mãn **3 tính chất**:
@@ -290,7 +296,7 @@ B) 有効・無効同値クラスを設定 → 有効の組合せ → 無効を1
 C) ランダムに入力を選ぶ / Randomly select inputs
 D) プログラムの中身を見て分割する / Look at the code and divide
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Quy trình 3 bước (THUỘC LÒNG):
@@ -311,7 +317,7 @@ B) すべての境界値をテストする必要はない / No need to test all 
 C) 境界値の中央でテストする / Test in the middle of boundary values
 D) 境界値はランダムに選ぶ / Boundary values are selected randomly
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Bug thường nằm ngay tại **boundary** (chuyển condition). Ví dụ: `if (score > 90)` → test 90 và 91 sẽ phát hiện nếu lập trình viên dùng `>=` hay `>` sai. Boundary value test:
@@ -329,7 +335,7 @@ B) 89, 90, 91 / 89, 90, 91
 C) 0, 100 / 0, 100
 D) 95, 99, 100 / 95, 99, 100
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Boundary là 90. Test 89 (ngay dưới), 90 (boundary), 91 (ngay trên) để phát hiện các sai như:
@@ -349,7 +355,7 @@ B) はい、二等辺三角形 / Yes, isosceles triangle
 C) いいえ、線分になる / No, becomes a line segment
 D) はい、正三角形 / Yes, equilateral triangle
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Quy tắc tam giác: **cạnh dài nhất < tổng 2 cạnh còn lại**. Ở đây: 7 = 3 + 4 → **không thành tam giác** mà thành đoạn thẳng (degenerate). Đây là test case "edge" rất hay được kiểm tra. Giáo trình liệt kê đây là 1 trong các "input invalid" cho triangle problem.
@@ -365,7 +371,7 @@ B) 1968年 / 1968
 C) 1990年 / 1990
 D) 2000年 / 2000
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Software Crisis** được đề xuất năm **1968** tại hội nghị NATO. Đó là sự khủng hoảng khi phần mềm không bắt kịp sự phát triển hardware → cần ngành "Software Engineering". 3 vấn đề chính: cản trở tiến bộ máy tính, vấn đề xã hội, chi phí tăng vọt.
@@ -381,7 +387,7 @@ B) Quick, Clean, Direct
 C) Question, Check, Done
 D) Quality, Code, Documentation
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 **QCD** = Quality (品質), Cost (コスト), Delivery (納期) — 3 cột trụ của sản xuất công nghiệp. Đối lập với **KKD** (Kan-Keiken-Dokyo = Cảm tính-Kinh nghiệm-Gan dạ) là kiểu quản lý kém, không khoa học.
@@ -397,7 +403,7 @@ B) 分離可能な、差し替えができるプログラムの単位 / A separa
 C) コンパイラのオプション / A compiler option
 D) ライブラリのファイル / A library file
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Module = đơn vị **tách rời được, thay thế được**. Trong C: function (hoặc tập function). Trong Java: class (method không tự đứng được). Module testing nhằm test đơn vị nhỏ nhất "có thể test riêng".
@@ -413,7 +419,7 @@ B) その場しのぎでとりあえず動かすコード / Ad-hoc code that jus
 C) 機能とプログラムの対応を明確にする / Clarify the correspondence between functionality and code
 D) 設計段階からテストを念頭に置く / Consider testing from the design phase
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 "Code chạy được là xong" (その場しのぎ) là **anti-pattern** — viết code chỉ để cho chạy, không nghĩ tới test, sẽ gây khó test, khó bảo trì. A, C, D đều là 3 cách giáo trình nêu để tăng testability.
@@ -429,7 +435,7 @@ B) 試作品を作って要求や設計を確認する / Build a prototype to ve
 C) パフォーマンスを測定する / Measure performance
 D) バグを修正する / Fix bugs
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Prototype (試作品) hoặc mock-up dùng để **xác nhận với khách hàng** rằng requirements/design đúng ý họ TRƯỚC khi code thật. Tránh "phải sửa lớn sau khi đã code xong". Có 2 dạng: throwaway prototype, evolutionary prototype.
@@ -445,7 +451,7 @@ B) C 言語の標準ライブラリの scanf や printf を呼ぶ / Calling stdl
 C) 既存のコードを書き換える / Modify existing code
 D) チームメンバーがコードをレビューする / Team members review code
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 - **Black-box reuse**: dùng qua API/library, không quan tâm code bên trong (`scanf`, `printf`...).
@@ -464,7 +470,7 @@ B) コンパイラ / Compiler
 C) 顧客（ユーザ）/ Customers (users)
 D) プロジェクトマネージャ / Project manager
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Acceptance test = khách hàng/người dùng test trên môi trường thật để **chấp nhận** sản phẩm. Khác với system test do developer thực hiện. Đây là pha cuối trong V-model, đối ứng với requirements analysis.
@@ -480,7 +486,7 @@ B) 特定の機器に組込まれ、ハードウェアと一体化して動作 /
 C) 簡単にバージョンアップできる / Easy to upgrade
 D) 信頼性は重要ではない / Reliability is not important
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Embedded software có 4 đặc điểm:
@@ -500,7 +506,7 @@ B) 効率的に組合せを作ることができる / Can efficiently create com
 C) バグを 100% 検出する / Detects 100% of bugs
 D) ランダムにテストケースを生成 / Generates test cases randomly
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Orthogonal array giúp **giảm số tổ hợp** mà vẫn cover được mọi cặp 2-chức năng. Ví dụ: 4 chức năng có thể cần `C(4,2)·4 = 24` test → chỉ cần 8 test với orthogonal array. Nghiên cứu Kuhn 2004 cho thấy 70-95% bug được phát hiện chỉ với tổ hợp 1-2 chức năng → giá trị thực tế của orthogonal array.
@@ -516,7 +522,7 @@ B) 設計 / Design
 C) 実装 / Implementation
 D) 運用・保守 / Operation/Maintenance
 
-✅ **答え / Answer: D**
+✓ **答え / Answer: D**
 
 **Giải thích (Tiếng Việt):**
 Operation/Maintenance (運用・保守) thường kéo dài **10-30 năm** sau khi phát triển xong, lâu hơn tất cả các pha phát triển cộng lại. Đó là lý do **maintainability** (保守性) là yêu cầu cực kỳ quan trọng. Ví dụ kinh điển: hệ thống ngân hàng viết bằng COBOL từ thập niên 70 vẫn chạy.
@@ -532,7 +538,7 @@ B) 結果を記録し、適切に伝えること / Record results and communicat
 C) バグを開発者にすぐ報告すること / Report bugs to developers immediately
 D) テストを長時間行うこと / Perform tests for a long time
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình nhấn mạnh 2 điểm:
@@ -545,7 +551,7 @@ A bất khả thi (số input vô hạn). C/D không phản ánh điểm cốt l
 
 ---
 
-## 📊 PHÂN BỐ CÂU HỎI
+## PHÂN BỐ CÂU HỎI
 
 | Chủ đề | Số câu | Câu |
 |---|---|---|

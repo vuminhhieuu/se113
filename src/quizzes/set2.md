@@ -1,3 +1,9 @@
+---
+key: set2
+title: Bộ 2 — White-box & Reliability
+subtitle: Lectures 06, 08 · White-box (C0/C1/C2), Random Testing, Reliability & Bug Estimation
+---
+
 # BỘ CÂU HỎI 2 — White-box Testing & Test Evaluation
 ## (Lectures 06, 08: White-box Testing, Random Testing, Reliability)
 
@@ -14,7 +20,7 @@ B) プログラムの内部構造（フローチャート）に基づいたテ�
 C) ランダムな入力でテスト / Testing with random inputs
 D) ユーザの操作を真似たテスト / Testing that mimics user operations
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 White-box testing dựa vào **cấu trúc bên trong** của code (chủ yếu flowchart). Khác với Black-box (chỉ nhìn spec). Mục đích: kiểm tra mọi nhánh, mọi câu lệnh đã được chạy.
@@ -30,7 +36,7 @@ B) すべての命令が少なくとも1回実行された / All statements were
 C) すべての条件の組合せがテストされた / All condition combinations were tested
 D) すべての入力値がテストされた / All input values were tested
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **C0 (statement coverage / 命令網羅)**: yêu cầu mỗi câu lệnh executable chạy ít nhất 1 lần. Đây là yếu nhất trong 3 coverage. A là C1, C là C2, D bất khả thi.
@@ -46,7 +52,7 @@ B) すべての命令が実行された / All statements were executed
 C) すべての条件の組合せをテストした / All combinations of conditions tested
 D) ループが完了した / Loops are completed
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 **C1 (branch / 分岐網羅)**: mỗi nhánh (if/while/for) phải đi cả T và F ít nhất 1 lần. Mạnh hơn C0, yếu hơn C2.
@@ -71,7 +77,7 @@ B) 2個 / 2
 C) 4個 / 4
 D) 8個 / 8
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Chỉ cần 2 test:
@@ -93,7 +99,7 @@ B) 2個 / 2
 C) 4個 / 4
 D) 16個 / 16
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 C2 cần test mọi tổ hợp T/F của các condition. Có 2 condition độc lập (x>0, y>0) → 2² = 4 tổ hợp: (T,T), (T,F), (F,T), (F,F). Mỗi tổ hợp cần ít nhất 1 test case → 4 test.
@@ -109,7 +115,7 @@ B) 100%の場合のみに成り立ち、それ以外の場合は保証されな�
 C) すべての場合に C0 ≥ C1 ≥ C2 が成り立つ / C0 ≥ C1 ≥ C2 always holds
 D) 関係はランダム / The relation is random
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Quan hệ bao hàm CHỈ áp dụng khi coverage = 100%. Khi <100%, không có thứ tự cố định. **Sai lầm phổ biến** mà giáo trình cảnh báo rõ. Phản ví dụ: 1 if có T-branch 1 statement, F-branch 2 statements; test F → C0=2/3, C1=1/2 → C0 > C1.
@@ -125,7 +131,7 @@ B) 命令として数えない / Not counted as a statement
 C) 分岐として数える / Counted as a branch
 D) コメントとして扱う / Treated as a comment
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình ghi rõ: `}` **không** tính là statement. Tương tự `else` đơn không tính riêng. Chỉ tính các dòng có "lệnh thực sự": gán, gọi hàm, header điều kiện, return... Đây là quy ước quan trọng để tính C0 đúng.
@@ -151,7 +157,7 @@ B) x = 1 だけ / Only x = 1
 C) x = -1 だけ / Only x = -1
 D) どんな入力でも100% / Any input achieves 100%
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 - x = 0: vòng for không chạy (0<0 = F) → `sum += n` không chạy → C0 < 100%.
@@ -186,7 +192,7 @@ B) 3/6 = 50%
 C) 5/6 ≈ 83%
 D) 6/6 = 100%
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Có 3 condition (A, B, C) → tổng 6 nhánh T/F.
@@ -214,7 +220,7 @@ B) 多数のテストケースを自動的に生成でき、思いつかない�
 C) 必ずバグを100%発見できる / Always finds 100% of bugs
 D) 網羅率が必ず高くなる / Coverage is always high
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Random testing tự động sinh nhiều case và đôi khi tìm ra case mà người thiết kế không nghĩ ra. Nhưng KHÔNG bám sát spec, coverage thấp/test case. A sai (random không theo spec), C/D over-claim.
@@ -230,7 +236,7 @@ B) ポアソン分布 / Poisson distribution
 C) 正規分布 / Normal distribution
 D) ベルヌーイ分布 / Bernoulli distribution
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Poisson distribution** mô hình hoá các "sự kiện hiếm trong đơn vị thời gian" — chính là loại của request đến server, call đến tổng đài, tai nạn... Đây là kiến thức quan trọng vì cũng dùng cho NHPP trong SRGM.
@@ -246,7 +252,7 @@ B) 受入れテスト / Acceptance testing
 C) ストレステスト / Stress testing
 D) システム全体のテスト / Whole system testing
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 White-box phù hợp **unit + integration nhỏ**. Với system test thì code quá lớn, C1/C2 không khả thi. Acceptance là khách hàng test theo spec → black-box.
@@ -262,7 +268,7 @@ B) 網羅率・バグ解決率・運用性に基づく評価 / Coverage / bug re
 C) コードの長さによる評価 / Evaluation by code length
 D) 開発者の自信による評価 / Evaluation by developer's confidence
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 3 cách đánh giá test (giáo trình lec 08):
@@ -281,7 +287,7 @@ B) いいえ、統計的に推定するしかない / No, can only be estimated 
 C) コンパイラが自動的に教える / Compiler tells automatically
 D) ソースコードを読めば分かる / Can be known by reading source
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình so sánh: "Cũng như không biết 1 đời người mắc bệnh mấy lần" — chỉ có thể **ước lượng thống kê**. Đây là tiền đề cho 4 phương pháp estimation: capture-recapture, two-stage edit, SRGM, bug density.
@@ -297,7 +303,7 @@ B) n × y / x
 C) n × x / y
 D) (n + x) / y
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giả định cốt lõi: tỷ lệ phát hiện bug nhân tạo = tỷ lệ phát hiện bug thật. Lập tỷ lệ:
@@ -317,7 +323,7 @@ B) 計算が複雑 / Calculation is complex
 C) 1チームしか使えない / Can use only 1 team
 D) 人工バグの作成が簡単すぎる / Creating artificial bugs is too easy
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Bug nhân tạo có xu hướng dễ phát hiện hơn bug thật → x bị overestimate, y bị underestimate → công thức `n × y / x` cho kết quả **thấp hơn thực tế**. Đây là weakness lớn của phương pháp.
@@ -333,7 +339,7 @@ B) a × b / c
 C) (a + b) / c
 D) a × b - c
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Cùng nguyên lý capture-recapture: A "đánh dấu" a bug. B tìm b bug; c trùng. Tỷ lệ:
@@ -353,7 +359,7 @@ B) 75
 C) 100
 D) 250
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Áp dụng: T = a × b / c = 10 × 50 / 5 = **100**. Đây chính là đáp án bài tập 1① của lec 08.
@@ -369,7 +375,7 @@ B) 240
 C) 400
 D) 60
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 - Tổng ước lượng = 100 × 80 / 20 = **400**.
@@ -389,7 +395,7 @@ B) 1チームで十分 / One team is enough
 C) 2チームが必要で時間とコストがかかる / Needs 2 teams, costs more time and money
 D) 推定値は常に実際より大きい / Estimate is always higher than actual
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 2-stage edit cải tiến capture-recapture ở chỗ **không cần bug nhân tạo**, nhưng cần 2 team độc lập (giấu kết quả với nhau) → tốn 2× chi phí. Ước lượng cũng có xu hướng **thấp hơn** thực tế (do shared bias 2 team).
@@ -405,7 +411,7 @@ B) H(t) = a · (1 − e^(−bt))
 C) H(t) = a · (1 − (1 + bt) · e^(−bt))
 D) H(t) = a · log(bt)
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Exponential SRGM**: `H(t) = a · (1 − e^(−bt))`
@@ -425,7 +431,7 @@ B) H(t) = a · (1 − (1 + bt) · e^(−bt))
 C) H(t) = a · e^(−bt)
 D) H(t) = a · t^b
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Delayed S-shaped**: `H(t) = a · (1 − (1 + bt) · e^(−bt))`. Hình dạng chữ S, phù hợp khi tìm bug có độ trễ giữa "phát hiện failure" → "tìm ra fault". Phản ánh phần mềm phức tạp.
@@ -441,7 +447,7 @@ B) 単位時間あたりに発見されるバグ数は、残存しているバ�
 C) バグの発見はランダム / Bug detection is purely random
 D) バグの総数は無限 / Total bug count is infinite
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giả định cốt lõi (lec 08): `h(t) = b(t) · (a − H(t))`. Trực giác: càng còn nhiều bug → càng dễ tìm → tốc độ phát hiện cao; càng test lâu → bug còn ít → tốc độ giảm dần.
@@ -457,7 +463,7 @@ B) 50
 C) 100
 D) 250
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Tổng bug ước lượng = mật độ × quy mô = 2.5 × 20 = **50 bug**. Phương pháp đơn giản nhưng đủ tốt khi có data lịch sử.
@@ -473,7 +479,7 @@ B) 12
 C) 38
 D) 50
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Tổng ước lượng 50, đã tìm 38 → Còn lại = 50 − 38 = **12** (chiếm 24% còn lại). Đây là đáp án bài 2 của lec 08.
@@ -489,7 +495,7 @@ B) Maximum Time Before Failure
 C) Minimum Time Between Faults
 D) Mean Test of Bug Frequency
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 **MTBF = Mean Time Between Failure**. Đo khoảng thời gian trung bình giữa 2 lần failure liên tiếp. MTBF dài → độ tin cậy cao. Lưu ý: cần môi trường test giống vận hành thật (ví dụ: Poisson cho server) để MTBF có ý nghĩa.
@@ -505,7 +511,7 @@ B) テストが 50〜60% 完了した後 / After 50-60% of testing is completed
 C) テストが 100% 完了した後 / After 100% of testing is completed
 D) テストの長さに無関係 / Regardless of testing duration
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình ghi rõ: ước lượng đáng tin từ SRGM chỉ thực sự ổn định khi đã test xong **50-60%**. Trước đó đường cong chưa rõ hình dạng (preparation phase) → fit không chính xác.
@@ -521,7 +527,7 @@ B) C1（分岐網羅）/ C1 (branch)
 C) C2（条件網羅）/ C2 (condition)
 D) すべて同じ難易度 / All equally difficult
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 C0 dễ nhất vì chỉ cần "ghé qua" mỗi câu lệnh 1 lần. C1 phức tạp hơn (cả T và F). C2 có thể bùng nổ tổ hợp 2ⁿ → khó với code lớn. Giáo trình ghi: "C0 là cơ bản nhất, ít nhất phải đạt 100%".
@@ -537,7 +543,7 @@ B) ホワイトボックスは仕様通りかをテストしない、ブラッ�
 C) どちらか一方しか使えない / Only one can be used
 D) ホワイトボックスは無意味 / White-box is meaningless
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình nhấn mạnh:
@@ -556,7 +562,7 @@ B) いずれも非機能要件のテスト / All test non-functional requirement
 C) すべてランダムなテスト / All are random tests
 D) すべて単体テストに分類 / All are unit tests
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 3 loại này đều test **non-functional requirements**:
@@ -568,7 +574,7 @@ Khác với functional test (test có đúng spec functional không).
 
 ---
 
-## 📊 PHÂN BỐ CÂU HỎI
+## PHÂN BỐ CÂU HỎI
 
 | Chủ đề | Số câu | Câu |
 |---|---|---|

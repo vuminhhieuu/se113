@@ -1,0 +1,695 @@
+[
+  {
+    "en": "Acceptance Testing",
+    "ja": "受け入れテスト",
+    "romaji": "Ukeire test",
+    "vi": "Kiểm thử nghiệm thu",
+    "def": "Kiểm thử do người dùng hoặc khách hàng thực hiện để quyết định xem có chấp nhận bàn giao hệ thống hay không."
+  },
+  {
+    "en": "Actor",
+    "ja": "アクター",
+    "romaji": "Actor",
+    "vi": "Tác nhân",
+    "def": "Người dùng hoặc hệ thống bên ngoài tương tác trực tiếp với hệ thống đang xét."
+  },
+  {
+    "en": "Adaptive Maintenance",
+    "ja": "適応保守",
+    "romaji": "Tekiou hoshu",
+    "vi": "Bảo trì thích ứng",
+    "def": "Sửa đổi phần mềm để chạy tương thích trên môi trường mới (OS mới, phần cứng mới, nâng cấp database)."
+  },
+  {
+    "en": "Application Software",
+    "ja": "応用ソフトウェア",
+    "romaji": "Ouyou software",
+    "vi": "Phần mềm ứng dụng",
+    "def": "Phần mềm giải quyết trực tiếp một nhu cầu nghiệp vụ của người dùng (ví dụ: Excel, trình duyệt, phần mềm bán hàng)."
+  },
+  {
+    "en": "Basic Software / System Software",
+    "ja": "基本ソフトウェア",
+    "romaji": "Kihon software",
+    "vi": "Phần mềm cơ bản",
+    "def": "Hệ điều hành, compiler, trình quản lý file... đóng vai trò làm nền tảng hoạt động cho các phần mềm khác."
+  },
+  {
+    "en": "Black-box Testing",
+    "ja": "ブラックボックステスト",
+    "romaji": "",
+    "vi": "Kiểm thử hộp đen",
+    "def": ""
+  },
+  {
+    "en": "Boundary Value Analysis",
+    "ja": "限界値分析 / 境界値分析",
+    "romaji": "Genkaichi / Kyoukaichi bunseki",
+    "vi": "Phân tích giá trị biên",
+    "def": "Phương pháp thiết kế ca kiểm thử tập trung vào các giá trị ở biên (ranh giới) của phân vùng tương đương (ví dụ: A, B, A-1, B+1)."
+  },
+  {
+    "en": "Branch / Decision Coverage",
+    "ja": "分岐網羅 / 判定条件網羅 (C1)",
+    "romaji": "Bunki moura / Hantei jouken moura",
+    "vi": "Độ bao phủ nhánh / quyết định",
+    "def": "Tiêu chí yêu cầu mỗi nhánh rẽ (True/False) của câu lệnh điều kiện phải được thực thi ít nhất một lần."
+  },
+  {
+    "en": "Branch Coverage (C1)",
+    "ja": "分岐網羅",
+    "romaji": "",
+    "vi": "Bao phủ nhánh",
+    "def": ""
+  },
+  {
+    "en": "Bug Density",
+    "ja": "バグ密度",
+    "romaji": "",
+    "vi": "Mật độ bug",
+    "def": ""
+  },
+  {
+    "en": "Capture-Recapture",
+    "ja": "捕獲・再捕獲",
+    "romaji": "",
+    "vi": "Bắt-bắt lại",
+    "def": ""
+  },
+  {
+    "en": "Capture-Recapture Method",
+    "ja": "捕獲・再捕獲法",
+    "romaji": "Hokaku - saihokaku hou",
+    "vi": "Phương pháp bắt - thả lại",
+    "def": "Phương pháp ước lượng lỗi bằng cách đưa n lỗi nhân tạo vào hệ thống, sau đó đếm số lỗi nhân tạo (x) và lỗi thực tế (y) tìm thấy để tính N = n*y/x."
+  },
+  {
+    "en": "Code Clone",
+    "ja": "コードクローン",
+    "romaji": "",
+    "vi": "Mã trùng lặp",
+    "def": ""
+  },
+  {
+    "en": "Code Smell",
+    "ja": "不吉なにおい",
+    "romaji": "Fukitsu na nioi",
+    "vi": "Mùi xấu của code",
+    "def": "Các dấu hiệu cho thấy mã nguồn có cấu trúc không tốt và cần phải refactor (ví dụ: lặp code, hàm quá dài)."
+  },
+  {
+    "en": "Coding Standard",
+    "ja": "コーディング標準",
+    "romaji": "Coding hyoujun",
+    "vi": "Chuẩn mực viết code",
+    "def": "Tập hợp các quy tắc định dạng code thống nhất trong nhóm (cách đặt tên biến, comment, thụt dòng)."
+  },
+  {
+    "en": "Collective Ownership",
+    "ja": "共同所有",
+    "romaji": "Kyoudou shoyuu",
+    "vi": "Đồng sở hữu mã nguồn",
+    "def": "Thực hành trong XP cho phép mọi thành viên trong đội đều có quyền sửa đổi bất kỳ phần code nào trong hệ thống."
+  },
+  {
+    "en": "Condition Coverage",
+    "ja": "条件網羅 (C2)",
+    "romaji": "Jouken moura",
+    "vi": "Độ bao phủ điều kiện",
+    "def": "Tiêu chí yêu cầu mọi điều kiện con đơn lẻ trong câu lệnh điều kiện phức hợp phải đạt được cả giá trị True và False nhất một lần."
+  },
+  {
+    "en": "Condition Coverage (C2)",
+    "ja": "条件網羅",
+    "romaji": "",
+    "vi": "Bao phủ điều kiện",
+    "def": ""
+  },
+  {
+    "en": "Continuous Integration (CI)",
+    "ja": "継続的インテグレーション",
+    "romaji": "Keizokuteki integration",
+    "vi": "Tích hợp liên tục",
+    "def": "Quy trình tích hợp code của các thành viên nhiều lần trong ngày, chạy test tự động để phát hiện lỗi tích hợp sớm."
+  },
+  {
+    "en": "Corrective Maintenance",
+    "ja": "是正保守",
+    "romaji": "Zeisei hoshu",
+    "vi": "Bảo trì sửa chữa",
+    "def": "Hoạt động sửa các lỗi (bug) phát sinh sau khi hệ thống đã đi vào vận hành thực tế."
+  },
+  {
+    "en": "Cyclomatic Complexity (McCabe)",
+    "ja": "循環的複雑度",
+    "romaji": "Junkanteki fukuzatudo",
+    "vi": "Độ phức tạp vòng tuần hoàn",
+    "def": "Metric đo lường độ phức tạp của luồng điều khiển trong mã nguồn. Công thức thực hành: CC = số nhánh rẽ + 1."
+  },
+  {
+    "en": "Cyclomatic Number",
+    "ja": "サイクロマティック数",
+    "romaji": "",
+    "vi": "Độ phức tạp McCabe",
+    "def": ""
+  },
+  {
+    "en": "Delayed S-shaped Model",
+    "ja": "遅延Ｓ字形モデル",
+    "romaji": "Chien S-jigata model",
+    "vi": "Mô hình chữ S trễ",
+    "def": "Mô hình SRGM giả định kiểm thử có giai đoạn trễ ban đầu (do học hỏi, phân tích nguyên nhân) trước khi đạt tốc độ tối đa rồi bão hòa. m(t) = a*(1 - (1 + b*t)*e^(-b*t))."
+  },
+  {
+    "en": "Dynamic Analysis",
+    "ja": "動的解析",
+    "romaji": "Douteki kaiseki",
+    "vi": "Phân tích động",
+    "def": "Kiểm tra hành vi của phần mềm trong khi chương trình đang chạy thực tế (ví dụ: gcov đo đạc độ bao phủ)."
+  },
+  {
+    "en": "Embedded Software",
+    "ja": "組み込みソフトウェア",
+    "romaji": "Kumikomi software",
+    "vi": "Phần mềm nhúng",
+    "def": "Phần mềm được nạp trực tiếp vào các chip điều khiển nằm trong thiết bị phần cứng (tivi, máy giặt, ô tô), yêu cầu độ tin cậy rất cao."
+  },
+  {
+    "en": "Emergency Maintenance",
+    "ja": "緊急保守",
+    "romaji": "Kinkyuu hoshu",
+    "vi": "Bảo trì khẩn cấp",
+    "def": "Sửa lỗi cực kỳ nghiêm trọng làm ngưng trệ hệ thống ngay lập tức ngoài giờ làm việc hành chính."
+  },
+  {
+    "en": "Enhancement Maintenance",
+    "ja": "改良保守",
+    "romaji": "",
+    "vi": "Bảo trì nâng cấp",
+    "def": ""
+  },
+  {
+    "en": "Equivalence Partitioning",
+    "ja": "同値分割",
+    "romaji": "Douchi bunkatsu",
+    "vi": "Phân vùng tương đương",
+    "def": "Phương pháp chia miền giá trị đầu vào thành các nhóm (phân vùng) tương đương mà hệ thống sẽ xử lý giống nhau. Chỉ cần kiểm thử một đại diện."
+  },
+  {
+    "en": "Error",
+    "ja": "誤り / エラー",
+    "romaji": "",
+    "vi": "Lỗi của con người",
+    "def": ""
+  },
+  {
+    "en": "Exploratory Testing",
+    "ja": "探索的テスト",
+    "romaji": "Tansakuteki test",
+    "vi": "Kiểm thử khám phá",
+    "def": "Kiểm thử không có kịch bản định trước, tester vừa tìm hiểu hệ thống vừa thiết kế và chạy testcase đồng thời."
+  },
+  {
+    "en": "Exponential Model (Goel-Okumoto)",
+    "ja": "指数形モデル",
+    "romaji": "Shisuugata model",
+    "vi": "Mô hình tăng trưởng hàm mũ",
+    "def": "Mô hình SRGM giả định tốc độ phát hiện lỗi tỷ lệ thuận với số lỗi còn sót lại. m(t) = a*(1 - e^(-b*t))."
+  },
+  {
+    "en": "External Design",
+    "ja": "外部設計",
+    "romaji": "",
+    "vi": "Thiết kế ngoài",
+    "def": ""
+  },
+  {
+    "en": "F-measure",
+    "ja": "F値",
+    "romaji": "F-measure / F1-score",
+    "vi": "Điểm F1",
+    "def": "Trung bình điều hòa của Precision và Recall. Chỉ số duy nhất biểu thị hiệu năng tổng thể của mô hình."
+  },
+  {
+    "en": "F-value",
+    "ja": "F値",
+    "romaji": "",
+    "vi": "Giá trị F",
+    "def": ""
+  },
+  {
+    "en": "Failure / Bug",
+    "ja": "障害 / 不具合 / 故障",
+    "romaji": "",
+    "vi": "Sự cố khi chạy",
+    "def": ""
+  },
+  {
+    "en": "Fault / Defect",
+    "ja": "欠陥 / フォールト",
+    "romaji": "",
+    "vi": "Lỗi trong code",
+    "def": ""
+  },
+  {
+    "en": "Fault-Prone Module",
+    "ja": "フォールトプローン",
+    "romaji": "",
+    "vi": "Module có nguy cơ lỗi",
+    "def": ""
+  },
+  {
+    "en": "Hard-coding",
+    "ja": "ハードコーディング",
+    "romaji": "",
+    "vi": "Mã cứng",
+    "def": ""
+  },
+  {
+    "en": "Imbalanced Data",
+    "ja": "不均衡データ",
+    "romaji": "Fukin kou data",
+    "vi": "Dữ liệu mất cân bằng",
+    "def": "Hiện tượng tập dữ liệu huấn luyện có số mẫu nhóm lỗi quá ít so với nhóm không lỗi (ví dụ: 5% lỗi vs 95% không lỗi)."
+  },
+  {
+    "en": "Implementation",
+    "ja": "実装",
+    "romaji": "",
+    "vi": "Cài đặt/lập trình",
+    "def": ""
+  },
+  {
+    "en": "Integration Testing",
+    "ja": "結合テスト",
+    "romaji": "Ketsugou test",
+    "vi": "Kiểm thử tích hợp",
+    "def": "Kiểm thử sự tương tác và giao tiếp giữa các module hoặc thành phần sau khi tích hợp lại với nhau."
+  },
+  {
+    "en": "Internal Design",
+    "ja": "内部設計",
+    "romaji": "",
+    "vi": "Thiết kế trong",
+    "def": ""
+  },
+  {
+    "en": "LOC",
+    "ja": "Lines Of Code",
+    "romaji": "",
+    "vi": "Số dòng code",
+    "def": ""
+  },
+  {
+    "en": "Logistic Regression",
+    "ja": "ロジスティック回帰",
+    "romaji": "Logistic kaikou",
+    "vi": "Hồi quy Logistic",
+    "def": "Thuật toán học máy dự báo xác suất nhị phân (có/không lỗi) bằng cách áp dụng hàm Sigmoid lên một tổ hợp tuyến tính."
+  },
+  {
+    "en": "Logit Transformation",
+    "ja": "ロジット変換",
+    "romaji": "Logit henkan",
+    "vi": "Biến đổi Logit",
+    "def": "Công thức chuyển đổi xác suất p thành giá trị log-odds: log(p / (1-p))."
+  },
+  {
+    "en": "Maintainability",
+    "ja": "保守性",
+    "romaji": "",
+    "vi": "Khả năng bảo trì",
+    "def": ""
+  },
+  {
+    "en": "Maintenance",
+    "ja": "保守",
+    "romaji": "",
+    "vi": "Bảo trì",
+    "def": ""
+  },
+  {
+    "en": "Middleware",
+    "ja": "ミドルウェア",
+    "romaji": "Middleware",
+    "vi": "Phần mềm trung gian",
+    "def": "Phần mềm kết nối phần mềm cơ bản và phần mềm ứng dụng, cung cấp dịch vụ giao tiếp (ví dụ: DBMS, Web Server)."
+  },
+  {
+    "en": "Mock-up",
+    "ja": "モックアップ",
+    "romaji": "Mock-up",
+    "vi": "Bản vẽ giao diện tĩnh",
+    "def": "Hình vẽ giao diện mô phỏng các màn hình của ứng dụng để khách hàng hình dung luồng hoạt động."
+  },
+  {
+    "en": "MTBF",
+    "ja": "MTBF",
+    "romaji": "",
+    "vi": "Thời gian TB giữa các failure",
+    "def": ""
+  },
+  {
+    "en": "NHPP",
+    "ja": "非同次ポアソン過程",
+    "romaji": "",
+    "vi": "Quá trình Poisson không thuần nhất",
+    "def": ""
+  },
+  {
+    "en": "Orthogonal Array",
+    "ja": "直交表",
+    "romaji": "Chokkouhyou",
+    "vi": "Bảng trực giao",
+    "def": "Bảng toán học giúp thiết kế tập hợp ca kiểm thử tối thiểu nhưng vẫn bao phủ được tất cả các tương tác 2 yếu tố (pairwise/2-way testing)."
+  },
+  {
+    "en": "Oversampling",
+    "ja": "オーバーサンプリング",
+    "romaji": "",
+    "vi": "Lấy mẫu tăng",
+    "def": ""
+  },
+  {
+    "en": "Pair Programming",
+    "ja": "ペア・プログラミング",
+    "romaji": "Pair programming",
+    "vi": "Lập trình cặp",
+    "def": "Hai người cùng lập trình trên một máy tính: Một người gõ code (Driver) và một người soát lỗi, định hướng (Navigator)."
+  },
+  {
+    "en": "Pareto Principle",
+    "ja": "パレートの原理",
+    "romaji": "",
+    "vi": "Nguyên lý Pareto",
+    "def": ""
+  },
+  {
+    "en": "Pareto Principle (80/20 Rule)",
+    "ja": "パレートの法則 (80/20の法則)",
+    "romaji": "Pareto no housoku",
+    "vi": "Nguyên lý Pareto (Quy luật 80/20)",
+    "def": "Quy luật chỉ ra rằng khoảng 80% lỗi nằm tập trung ở 20% số lượng module nguồn phức tạp nhất."
+  },
+  {
+    "en": "PDCA Cycle",
+    "ja": "PDCAサイクル",
+    "romaji": "",
+    "vi": "Chu trình PDCA",
+    "def": ""
+  },
+  {
+    "en": "Perfective Maintenance",
+    "ja": "完全化保守",
+    "romaji": "Kanzenka hoshu",
+    "vi": "Bảo trì hoàn thiện / cải tiến",
+    "def": "Thêm tính năng mới hoặc tối ưu hóa hiệu năng theo yêu cầu cải tiến của khách hàng."
+  },
+  {
+    "en": "Person-Month / Man-Month",
+    "ja": "人月",
+    "romaji": "Ningetsu",
+    "vi": "Công thợ / Người-Tháng",
+    "def": "Đơn vị ước lượng công việc phần mềm: Số người nhân với số tháng thực hiện. Brooks' Law: thêm người vào dự án trễ chỉ làm nó trễ thêm."
+  },
+  {
+    "en": "Planning Game",
+    "ja": "計画ゲーム",
+    "romaji": "Keikaku game",
+    "vi": "Trò chơi lập kế hoạch",
+    "def": "Thực hành XP trong đó khách hàng định nghĩa tính năng yêu cầu và lập trình viên ước lượng thời gian hoàn thành."
+  },
+  {
+    "en": "Precision",
+    "ja": "適合率",
+    "romaji": "Tekigouritsu",
+    "vi": "Độ chính xác dự báo",
+    "def": "Tỷ lệ số mô-đun thực sự lỗi trong số các mô-đun bị mô hình dự đoán là lỗi. TP / (TP + FP)."
+  },
+  {
+    "en": "Preventive Maintenance",
+    "ja": "予防保守",
+    "romaji": "Yobou hoshu",
+    "vi": "Bảo trì phòng ngừa",
+    "def": "Hoạt động sửa đổi mã nguồn để cải thiện tính bảo trì hoặc ngăn ngừa lỗi tiềm ẩn trước khi chúng xảy ra."
+  },
+  {
+    "en": "Prototyping Model",
+    "ja": "プロトタイピングモデル",
+    "romaji": "Prototyping model",
+    "vi": "Mô hình bản mẫu",
+    "def": "Quy trình xây dựng nhanh bản thử nghiệm sơ bộ (Prototype) để lấy ý kiến phản hồi sớm từ người dùng."
+  },
+  {
+    "en": "Quality Management",
+    "ja": "品質管理",
+    "romaji": "",
+    "vi": "Quản lý chất lượng",
+    "def": ""
+  },
+  {
+    "en": "Random Testing",
+    "ja": "ランダムテスト",
+    "romaji": "Random test",
+    "vi": "Kiểm thử ngẫu nhiên",
+    "def": "Kiểm thử bằng cách sinh ngẫu nhiên các giá trị đầu vào dựa trên một phân phối xác suất nhất định."
+  },
+  {
+    "en": "Recall",
+    "ja": "再現率",
+    "romaji": "",
+    "vi": "Độ phủ",
+    "def": ""
+  },
+  {
+    "en": "Recall / Sensitivity",
+    "ja": "再現率",
+    "romaji": "Saigenritsu",
+    "vi": "Độ thu hồi / Bao phủ",
+    "def": "Tỷ lệ số mô-đun lỗi tìm được so với tổng số mô-đun lỗi thực tế ngoài đời. TP / (TP + FN)."
+  },
+  {
+    "en": "Recurrence Prevention",
+    "ja": "再発防止",
+    "romaji": "Saihatsu boushi",
+    "vi": "Ngăn ngừa tái diễn lỗi",
+    "def": "Phân tích nguyên nhân gốc rễ của lỗi đã xảy ra và đưa ra các quy trình mới để đảm bảo lỗi đó không bao giờ lặp lại."
+  },
+  {
+    "en": "Refactoring",
+    "ja": "リファクタリング",
+    "romaji": "Refactoring",
+    "vi": "Tái cấu trúc mã nguồn",
+    "def": "Cải tiến cấu trúc bên trong của mã nguồn mà không làm thay đổi hành vi bên ngoài, giúp code sạch hơn và dễ bảo trì."
+  },
+  {
+    "en": "Regression Testing",
+    "ja": "回帰テスト / 退行テスト",
+    "romaji": "Kaiki test / Taikou test",
+    "vi": "Kiểm thử hồi quy",
+    "def": "Chạy lại các testcase cũ sau khi sửa đổi mã nguồn hoặc bảo trì để đảm bảo các tính năng cũ không bị hỏng."
+  },
+  {
+    "en": "Reliability",
+    "ja": "信頼性",
+    "romaji": "",
+    "vi": "Độ tin cậy",
+    "def": ""
+  },
+  {
+    "en": "Requirements Analysis",
+    "ja": "要求分析",
+    "romaji": "",
+    "vi": "Phân tích yêu cầu",
+    "def": ""
+  },
+  {
+    "en": "SMOTE",
+    "ja": "SMOTE",
+    "romaji": "",
+    "vi": "Sinh dữ liệu thiểu số",
+    "def": ""
+  },
+  {
+    "en": "Software Engineering",
+    "ja": "ソフトウェア工学",
+    "romaji": "",
+    "vi": "Công nghệ phần mềm",
+    "def": ""
+  },
+  {
+    "en": "Software Metrics",
+    "ja": "ソフトウェアメトリクス",
+    "romaji": "",
+    "vi": "Độ đo phần mềm",
+    "def": ""
+  },
+  {
+    "en": "Software Reliability Growth Model",
+    "ja": "ソフトウェア信頼度成長モデル",
+    "romaji": "",
+    "vi": "Mô hình tăng trưởng độ tin cậy",
+    "def": ""
+  },
+  {
+    "en": "Software Reliability Growth Model (SRGM)",
+    "ja": "ソフトウェア信頼度成長モデル",
+    "romaji": "Software shinraido seichou model",
+    "vi": "Mô hình tăng trưởng độ tin cậy phần mềm",
+    "def": "Mô hình toán học dựa trên tiến trình Poisson phi đồng nhất (NHPP) để mô tả quá trình phát hiện và sửa lỗi theo thời gian kiểm thử."
+  },
+  {
+    "en": "Specification",
+    "ja": "仕様",
+    "romaji": "",
+    "vi": "Đặc tả",
+    "def": ""
+  },
+  {
+    "en": "Spiral Model",
+    "ja": "スパイラルモデル",
+    "romaji": "Spiral model",
+    "vi": "Mô hình xoắn ốc",
+    "def": "Quy trình lặp nhiều vòng xoắn ốc, mỗi vòng đều thực hiện phân tích rủi ro kỹ lưỡng trước khi phát triển tiếp."
+  },
+  {
+    "en": "Statement Coverage",
+    "ja": "命令網羅 (C0)",
+    "romaji": "Meirei moura",
+    "vi": "Độ bao phủ câu lệnh",
+    "def": "Tiêu chí đo lường tỷ lệ các câu lệnh đơn trong mã nguồn được thực thi ít nhất một lần bởi bộ testcase."
+  },
+  {
+    "en": "Statement Coverage (C0)",
+    "ja": "命令網羅",
+    "romaji": "",
+    "vi": "Bao phủ câu lệnh",
+    "def": ""
+  },
+  {
+    "en": "Static Analysis",
+    "ja": "静的解析",
+    "romaji": "Seiteki kaiseki",
+    "vi": "Phân tích tĩnh",
+    "def": "Kiểm tra mã nguồn mà không cần chạy chương trình (ví dụ: xem cú pháp, kiểm tra chuẩn viết code)."
+  },
+  {
+    "en": "System Testing",
+    "ja": "システムテスト",
+    "romaji": "System test",
+    "vi": "Kiểm thử hệ thống",
+    "def": "Kiểm thử toàn bộ hệ thống tích hợp hoàn chỉnh để đảm bảo đáp ứng đúng các yêu cầu đặc tả (hộp đen)."
+  },
+  {
+    "en": "Test Case",
+    "ja": "テストケース",
+    "romaji": "",
+    "vi": "Test case",
+    "def": ""
+  },
+  {
+    "en": "Test Suite",
+    "ja": "テストスイート",
+    "romaji": "",
+    "vi": "Bộ test",
+    "def": ""
+  },
+  {
+    "en": "Test-Driven Development",
+    "ja": "テスト駆動開発",
+    "romaji": "",
+    "vi": "Phát triển hướng test",
+    "def": ""
+  },
+  {
+    "en": "Test-Driven Development (TDD)",
+    "ja": "テスト駆動開発",
+    "romaji": "Test kudou kaihatsu",
+    "vi": "Phát triển hướng kiểm thử",
+    "def": "Phương pháp lập trình lặp ngắn: Viết kiểm thử tự động lỗi (Red), viết code vừa đủ để pass (Green), rồi dọn dẹp mã nguồn (Refactor)."
+  },
+  {
+    "en": "Testability",
+    "ja": "テスト容易性",
+    "romaji": "",
+    "vi": "Khả năng test",
+    "def": ""
+  },
+  {
+    "en": "TQC",
+    "ja": "TQC",
+    "romaji": "",
+    "vi": "Tổng kiểm soát chất lượng",
+    "def": ""
+  },
+  {
+    "en": "Two-Stage Edit",
+    "ja": "２段階エディット",
+    "romaji": "",
+    "vi": "Hai-pha edit",
+    "def": ""
+  },
+  {
+    "en": "Two-stage Edit Procedure",
+    "ja": "２段階エディット法",
+    "romaji": "Nidankai edit hou",
+    "vi": "Phương pháp ước lượng lỗi 2 đội",
+    "def": "Ước lượng tổng số lỗi bằng cách để hai đội A và B test độc lập. Tổng lỗi N = a*b/c (với a, b là số lỗi mỗi đội tìm thấy, c là số lỗi trùng)."
+  },
+  {
+    "en": "Undersampling",
+    "ja": "アンダーサンプリング",
+    "romaji": "",
+    "vi": "Lấy mẫu giảm",
+    "def": ""
+  },
+  {
+    "en": "Unit Testing",
+    "ja": "単体テスト",
+    "romaji": "Tantai test",
+    "vi": "Kiểm thử đơn vị",
+    "def": "Kiểm thử các module, lớp, hoặc hàm đơn lẻ. Thường do lập trình viên thực hiện và dùng White-box testing."
+  },
+  {
+    "en": "Upstream Control",
+    "ja": "上流制御",
+    "romaji": "Jouryuu seigyo",
+    "vi": "Quản lý nguồn lưu (thượng nguồn)",
+    "def": "Nguyên lý QA tập trung kiểm tra, rà soát lỗi sớm ở các khâu đầu (thiết kế, đặc tả) để giảm thiểu chi phí sửa lỗi."
+  },
+  {
+    "en": "Usability",
+    "ja": "操作性",
+    "romaji": "",
+    "vi": "Tính khả dụng",
+    "def": ""
+  },
+  {
+    "en": "Use Case",
+    "ja": "ユースケース",
+    "romaji": "Use Case",
+    "vi": "Trường hợp sử dụng / Kịch bản tương tác",
+    "def": "Đặc tả các bước tương tác giữa tác nhân ngoài (Actor) và hệ thống để hoàn thành một mục tiêu cụ thể."
+  },
+  {
+    "en": "Waterfall Model",
+    "ja": "ウォーターフォールモデル",
+    "romaji": "Waterfall model",
+    "vi": "Mô hình thác nước",
+    "def": "Quy trình phát triển tuần tự: xong giai đoạn trước mới chuyển sang giai đoạn sau. Khó thích ứng với thay đổi."
+  },
+  {
+    "en": "White-box Testing",
+    "ja": "ホワイトボックステスト",
+    "romaji": "",
+    "vi": "Kiểm thử hộp trắng",
+    "def": ""
+  },
+  {
+    "en": "XP (eXtreme Programming)",
+    "ja": "XP",
+    "romaji": "",
+    "vi": "Lập trình cực hạn",
+    "def": ""
+  }
+]

@@ -1,3 +1,9 @@
+---
+key: set3
+title: Bộ 3 — Programming & Quality
+subtitle: Lectures 09, 12 · XP/TDD, Refactoring, Quality Management, Metrics
+---
+
 # BỘ CÂU HỎI 3 — Programming & Quality Management
 ## (Lectures 09, 12: Programming Tips, XP/TDD, Quality Management, Metrics)
 
@@ -14,7 +20,7 @@ B) プログラミングは簡単だから / Because programming is easy
 C) ソフトウェアにはコードがないから / Because software has no code
 D) 開発はテストだけで成立するから / Because development consists only of testing
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Phần mềm lớn (vd: OS smartphone hàng triệu dòng) không thể chỉ bằng "code giỏi" mà phải có cả: requirements analysis, design, project management. Giáo trình lưu ý: lập trình giỏi quan trọng, nhưng không thay được design/management.
@@ -30,7 +36,7 @@ B) 自分や他人が保守できるようにするため / So oneself or others
 C) コンパイル時間が短くなるため / To reduce compilation time
 D) メモリ使用量を減らすため / To reduce memory usage
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình nhấn mạnh: code chính bạn viết sau 6 tháng cũng có thể không hiểu. Người khác sửa code → cần hiểu. "Self-only readable" code = không bảo trì được. A/C/D không liên quan tới readability.
@@ -46,7 +52,7 @@ B) is_xxx, has_xxx
 C) print_xxx
 D) sort_xxx
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Quy ước: hàm Yes/No (boolean) dùng tiền tố `is_`, `has_`, `can_`:
@@ -66,7 +72,7 @@ B) 意味が把握しやすい / Meaning is easier to understand
 C) 設定管理がしやすい / Configuration management is easier
 D) 実行速度が速くなる / Execution becomes faster
 
-✅ **答え / Answer: D**
+✓ **答え / Answer: D**
 
 **Giải thích (Tiếng Việt):**
 Tránh hard-coding bằng macro/constant có 3 lợi ích (giáo trình bài 2 lec 09):
@@ -87,7 +93,7 @@ B) フローチャート中の独立したループの個数（= 条件分岐の
 C) 関数の引数の数 / Number of function arguments
 D) コンパイル時のエラー数 / Number of compilation errors
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Cyclomatic number (McCabe) = số vòng lặp độc lập trong flowchart = **số condition + 1**. Đo độ phức tạp control flow. > 10: bảo trì xấu. Cũng = số path độc lập tối thiểu cần test để đạt branch coverage cao.
@@ -113,7 +119,7 @@ B) 2
 C) 3
 D) 4
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Có **2 condition** (`x>0`, `x>10`) → cyclomatic = 2 + 1 = **3**. Tổng quát: đếm `if`, `while`, `for`, `case` rồi +1.
@@ -129,7 +135,7 @@ B) すべて大文字 / All uppercase
 C) キャメルケース / camelCase
 D) アンダースコア無し / No underscores
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Quy ước C: macro **VIẾT HOA** (`#define SIZE 256`), biến viết thường (`int size;`). Nhờ vậy đọc code biết ngay là macro hay biến. PascalCase/camelCase dành cho class/method.
@@ -145,7 +151,7 @@ B) コードの機能や意味を変えずに、可読性や保守性を向上�
 C) バグを修正する / Fix bugs
 D) ソースコードを暗号化する / Encrypt source code
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Refactoring = cải tiến code **mà không đổi behavior**. Mục tiêu: dễ đọc, dễ bảo trì, đôi khi tăng performance. KHÔNG thêm chức năng (đó là enhancement). KHÔNG fix bug (đó là corrective maintenance).
@@ -161,7 +167,7 @@ B) 大規模で長期間の開発に最適 / Optimal for large-scale long-term d
 C) アジャイル開発手法 / Agile development method
 D) テストファースト / Test-first
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 XP phù hợp **dự án nhỏ, thời gian ngắn** (vài tháng). Dự án lớn dùng Waterfall hoặc Spiral. XP là một dạng Agile, có 12 practices đặc trưng.
@@ -177,7 +183,7 @@ B) テストツールを最初にインストール / Install test tools first
 C) テストを最後にやる / Do testing last
 D) 開発者ではなくテスターが担当 / Assigned to testers, not developers
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Test-first: viết test case TRƯỚC khi code. Test case đóng vai trò "specification cụ thể". Sau đó code đủ để test pass. Đây là nền tảng của TDD.
@@ -193,7 +199,7 @@ B) リアルタイムでレビューが行われる / Real-time review happens
 C) 個人で集中して作業できる / Can focus alone
 D) 一人が壁にぶつかってもペアが助ける / If one hits a wall, the pair helps
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 Pair programming = 2 người cùng máy → KHÔNG phải "làm 1 mình". Tưởng kém hiệu quả nhưng thực tế:
@@ -202,7 +208,7 @@ Pair programming = 2 người cùng máy → KHÔNG phải "làm 1 mình". Tư�
 - Khi 1 người bí, người kia gỡ.
 - Chia sẻ kiến thức.
 
-⚠ Cần đổi cặp thường xuyên (nếu không sẽ "đóng băng").
+Lưu ý: Cần đổi cặp thường xuyên (nếu không sẽ "đóng băng").
 
 ---
 
@@ -215,7 +221,7 @@ B) テストケース作成 → テスト（失敗）→ プログラミング �
 C) 設計 → 実装 → テスト / Design → Implement → Test
 D) リファクタリング → テスト → 実装 / Refactor → Test → Implement
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 TDD cycle (Red-Green-Refactor):
@@ -239,7 +245,7 @@ B) テストが不要になる / Testing becomes unnecessary
 C) 設計を省ける / Design can be skipped
 D) コードの量が必ず減る / Code quantity always decreases
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 TDD có 2 đặc điểm chính:
@@ -259,7 +265,7 @@ B) コードの著作権は会社のもの / Code copyright belongs to the compa
 C) 全員が同じファイルを編集 / Everyone edits the same file
 D) コードを公開する / Open-source the code
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Collective ownership: không có "code thuộc về 1 người", ai cũng được sửa. Lợi ích: cải tiến nhanh, không có bottleneck "phải đợi anh X về". Cần **version control system** để hỗ trợ.
@@ -275,7 +281,7 @@ B) コードのコメントを増やす / Add more comments to code
 C) ファイル名を統一する / Standardize file names
 D) 文字修飾を統一 / Standardize text formatting
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Metaphor = ẩn dụ chung. Vd: "hệ thống này như một hộp thư bưu điện" → cả team hiểu rõ vai trò module, đỡ phải giải thích lại. Tăng hiệu quả giao tiếp.
@@ -291,7 +297,7 @@ B) バグを完全になくすこと / Completely eliminate all bugs
 C) 開発期間を短くする / Shorten development time
 D) コストだけを下げる / Reduce only cost
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Quality management có **2 mặt**:
@@ -311,7 +317,7 @@ B) 適応保守 (Adaptive)
 C) 完全化保守 (Perfective)
 D) 予防保守 (Preventive)
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Adaptive maintenance (適応保守)** = sửa để thích ứng môi trường thay đổi (OS update, lib version, hardware). Ví dụ: app chạy iOS 14 cần update để chạy iOS 17.
@@ -327,7 +333,7 @@ B) 緊急保守 / Emergency
 C) 予防保守 / Preventive
 D) 改良保守 / Enhancement
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 **Preventive (予防保守)**: ngăn chặn **trước khi** vấn đề biểu hiện. Đối lập với Corrective (sửa SAU KHI lỗi xảy ra). Đây là câu phân biệt rất hay được hỏi.
@@ -343,7 +349,7 @@ B) 是正は無料、予防は有料 / Corrective is free, preventive is paid
 C) 是正は自動、予防は手動 / Corrective is automatic, preventive is manual
 D) 是正は短期間、予防は長期間 / Corrective is short-term, preventive is long-term
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Câu chốt từ giáo trình (đáp án bài 1 lec 12): **Corrective** = sửa **sau khi** lỗi xảy ra. **Preventive** = sửa **trước khi** lỗi biểu hiện thành failure. Khác biệt về **thời điểm xử lý**.
@@ -359,7 +365,7 @@ B) 修正したモジュールと関連するモジュールを再テストす�
 C) 性能を測定する / Measure performance
 D) ユーザ受入れを確認 / Confirm user acceptance
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Regression test: khi sửa code, có thể vô tình breaking các module khác → phải test lại không chỉ module vừa sửa mà cả các module liên quan. Quan trọng trong maintenance. "1 dòng code đổi có thể làm sập hệ thống".
@@ -375,7 +381,7 @@ B) 源流管理 (上流で問題解決) / Upstream management
 C) KKD（経験・勘・度胸）/ KKD (Experience, Intuition, Guts)
 D) PDCA サイクル / PDCA cycle
 
-✅ **答え / Answer: C**
+✓ **答え / Answer: C**
 
 **Giải thích (Tiếng Việt):**
 TQC dùng **data-driven decisions** (見える化), ĐỐI LẬP với **KKD** (cảm tính-kinh nghiệm-gan dạ). 6 đặc trưng TQC: 重点管理, 源流管理, 再発防止, データによる事実の把握, 標準化, PDCAサイクル.
@@ -391,7 +397,7 @@ B) Plan → Check → Do → Action
 C) Do → Plan → Check → Action
 D) Action → Plan → Do → Check
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 PDCA = Plan → Do → Check → Action (rồi lặp lại).
@@ -413,7 +419,7 @@ B) バグの 80% は 80% のモジュールに存在する / 80% of bugs exist i
 C) バグはすべてのモジュールに均等 / Bugs are evenly distributed
 D) バグは 50% のモジュールに集中 / Bugs concentrate in 50% of modules
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Pareto Principle áp dụng: 80% bug nằm ở 20% module. → Trọng tâm test/review nên ưu tiên 20% đó. Đây là motivation cho **Fault-Prone Module Analysis** ở lec 13.
@@ -429,7 +435,7 @@ B) 特性を測定すること / To measure characteristics
 C) バグを修正する / Fix bugs
 D) コードを自動生成する / Auto-generate code
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Giáo trình ghi rõ: metrics là để **đo đặc tính** (đo lường), KHÔNG phải để cho điểm/đánh giá trực tiếp. Vd: LOC đo quy mô, cyclomatic đo độ phức tạp — nhưng "code dài" không đồng nghĩa "code xấu".
@@ -445,7 +451,7 @@ B) コメント行と空行は含めない / Excludes comments and blank lines
 C) ファイルサイズで数える / Counted by file size
 D) 関数の数で数える / Counted by number of functions
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 LOC tiêu chuẩn: **không tính** comment + blank line. KLOC = 1000 LOC. Dùng cho bug density (bug/KLOC) và đo quy mô. Định nghĩa có thể khác chút (logical LOC vs physical LOC), nhưng quy ước phổ biến là loại comment + blank.
@@ -461,7 +467,7 @@ B) 平均値 < 中央値 / Mean < Median
 C) 平均値 = 中央値 / Mean = Median
 D) 対数変換すると右に歪む / Becomes right-skewed after log transformation
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Right-skewed = "đuôi bên phải dài". Mean bị "kéo" về phía outliers lớn → mean > median. LOC, cyclomatic thường right-skewed (vài hàm rất lớn, đa số nhỏ). Log transformation `log(x+1)` giúp phân tán dữ liệu, làm dễ phân tích hơn.
@@ -486,7 +492,7 @@ B) サイズとバグは無関係 / Size and bugs are unrelated
 C) 小さいモジュールほどバグが多い / Smaller modules have more bugs
 D) バグ無しモジュールの方が複雑 / Non-buggy modules are more complex
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 Module có bug có LOC trung bình 2.4× module không bug → có tương quan: **module lớn → nhiều bug hơn**. Đây là cơ sở thực nghiệm cho việc dùng LOC làm predictor trong fault-prone analysis (lec 13).
@@ -502,7 +508,7 @@ B) サイクロマティック数（McCabe）/ Cyclomatic number (McCabe)
 C) コメントの個数 / Number of comments
 D) ファイルのサイズ / File size
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 **Cyclomatic (McCabe)**: đo độ phức tạp control flow. LOC chỉ đo *quy mô* (length). Giáo trình liệt kê 2 metric chính: LOC (kích thước) + Cyclomatic (phức tạp).
@@ -518,7 +524,7 @@ B) 標準化と再発防止 / Standardization and prevention of recurrence
 C) ストレステスト / Stress test
 D) 性能テスト / Performance test
 
-✅ **答え / Answer: B**
+✓ **答え / Answer: B**
 
 **Giải thích (Tiếng Việt):**
 Checklist = công cụ **chuẩn hoá** (標準化) + **ngăn tái phát lỗi** (再発防止) — 2 trong 6 đặc trưng TQC. Bằng cách liệt kê các "ありがちなミス" (lỗi hay gặp), team tránh lặp lại. C/D là loại test khác.
@@ -534,14 +540,14 @@ B) 法律で決まっているから / Because it's the law
 C) 給料を計算しやすくするため / To make salary calculation easier
 D) コードの品質を上げるため直接的な技術 / Direct technique to increase code quality
 
-✅ **答え / Answer: A**
+✓ **答え / Answer: A**
 
 **Giải thích (Tiếng Việt):**
 40-hour week ≠ "không vượt quá". Là **mục tiêu** giữ năng suất bền vững. Mệt mỏi → giảm chất lượng code, đặc biệt khi pair programming (1 người mệt → cả pair sập). Đây là practice "đặc biệt" của XP — hướng đến yếu tố con người.
 
 ---
 
-## 📊 PHÂN BỐ CÂU HỎI
+## PHÂN BỐ CÂU HỎI
 
 | Chủ đề | Số câu | Câu |
 |---|---|---|

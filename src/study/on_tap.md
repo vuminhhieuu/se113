@@ -1,22 +1,21 @@
 # TÀI LIỆU ÔN THI MÔN KIỂM CHỨNG PHẦN MỀM (Software Testing)
-## Dành cho người mới bắt đầu - Tổng hợp từ 9 lecture
 
 ---
 
 ## MỤC LỤC
 
-- [PHẦN 0 — TỔNG QUAN MÔN HỌC](#phần-0--tổng-quan-môn-học)
-- [PHẦN 1 — CÔNG NGHỆ PHẦN MỀM (Software Engineering) — Lec 02](#phần-1--công-nghệ-phần-mềm-software-engineering--lec-02)
-- [PHẦN 2 — QUY TRÌNH PHÁT TRIỂN PHẦN MỀM — Lec 03](#phần-2--quy-trình-phát-triển-phần-mềm--lec-03)
-- [PHẦN 3 — BLACK-BOX TESTING — Lec 04](#phần-3--black-box-testing--lec-04)
-- [PHẦN 4 — WHITE-BOX TESTING & RANDOM TESTING — Lec 06](#phần-4--white-box-testing--random-testing--lec-06)
-- [PHẦN 5 — ĐÁNH GIÁ TEST & ĐỘ TIN CẬY — Lec 08](#phần-5--đánh-giá-test--độ-tin-cậy--lec-08)
-- [PHẦN 6 — KỸ THUẬT LẬP TRÌNH (XP, TDD) — Lec 09](#phần-6--kỹ-thuật-lập-trình-xp-tdd--lec-09)
-- [PHẦN 7 — QUẢN LÝ CHẤT LƯỢNG & METRICS — Lec 12](#phần-7--quản-lý-chất-lượng--metrics--lec-12)
-- [PHẦN 8 — DỰ ĐOÁN LỖI & LẬP KẾ HOẠCH TEST — Lec 13](#phần-8--dự-đoán-lỗi--lập-kế-hoạch-test--lec-13)
-- [PHẦN 9 — CÔNG THỨC TÓM TẮT (CHEAT SHEET)](#phần-9--công-thức-tóm-tắt-cheat-sheet)
-- [PHẦN 10 — CÁC DẠNG BÀI TẬP MẪU](#phần-10--các-dạng-bài-tập-mẫu)
-- [PHẦN 11 — THUẬT NGỮ ANH-NHẬT-VIỆT](#phần-11--thuật-ngữ-anh-nhật-việt)
+- PHẦN 0 — TỔNG QUAN MÔN HỌC
+- PHẦN 1 — CÔNG NGHỆ PHẦN MỀM (Software Engineering) — Lec 02
+- PHẦN 2 — QUY TRÌNH PHÁT TRIỂN PHẦN MỀM — Lec 03
+- PHẦN 3 — BLACK-BOX TESTING — Lec 04
+- PHẦN 4 — WHITE-BOX TESTING & RANDOM TESTING — Lec 06
+- PHẦN 5 — ĐÁNH GIÁ TEST & ĐỘ TIN CẬY — Lec 08
+- PHẦN 6 — KỸ THUẬT LẬP TRÌNH (XP, TDD) — Lec 09
+- PHẦN 7 — QUẢN LÝ CHẤT LƯỢNG & METRICS — Lec 12
+- PHẦN 8 — DỰ ĐOÁN LỖI & LẬP KẾ HOẠCH TEST — Lec 13
+- PHẦN 9 — CÔNG THỨC TÓM TẮT (CHEAT SHEET)
+- PHẦN 10 — CÁC DẠNG BÀI TẬP MẪU
+- PHẦN 11 — THUẬT NGỮ ANH-NHẬT-VIỆT
 
 ---
 
@@ -29,22 +28,22 @@ Tuy gọi là "Testing" nhưng thực ra bao quát rất rộng: từ **Software
 
 | Buổi | Chủ đề | Đã có file? |
 |---|---|---|
-| 1 | Giới thiệu khoá học | ✅ |
-| 2 | Tổng quan Software Engineering | ✅ |
-| 3 | Quy trình phát triển phần mềm | ✅ |
-| 4 | **Black-box testing — thiết kế test case** | ✅ |
+| 1 | Giới thiệu khoá học | ✓ |
+| 2 | Tổng quan Software Engineering | ✓ |
+| 3 | Quy trình phát triển phần mềm | ✓ |
+| 4 | **Black-box testing — thiết kế test case** | ✓ |
 | 5 | Bài tập black-box | (không có file) |
-| 6 | **White-box testing** | ✅ |
+| 6 | **White-box testing** | ✓ |
 | 7 | Bài tập white-box | (không có file) |
-| 8 | **Đánh giá test & độ tin cậy** | ✅ |
-| 9 | Kỹ thuật lập trình phục vụ test | ✅ |
+| 8 | **Đánh giá test & độ tin cậy** | ✓ |
+| 9 | Kỹ thuật lập trình phục vụ test | ✓ |
 | 10 | Code review & refactoring | (không có file) |
 | 11 | Test-driven development | (không có file) |
-| 12 | **Quản lý chất lượng & Software Metrics** | ✅ |
-| 13 | **Dự đoán lỗi & lập kế hoạch test** | ✅ |
+| 12 | **Quản lý chất lượng & Software Metrics** | ✓ |
+| 13 | **Dự đoán lỗi & lập kế hoạch test** | ✓ |
 | 14-15 | Final project | (không có file) |
 
-➡️ **Các phần in đậm là trọng tâm chắc chắn ra thi**.
+→ **Các phần in đậm là trọng tâm chắc chắn ra thi**.
 
 ---
 
@@ -60,7 +59,7 @@ Bao gồm:
 ### 1.2. Khái niệm "Người-tháng" (Man-month = 人月)
 - 1 Người-tháng = công sức 1 người làm trong 1 tháng.
 - Ví dụ: 6 người-tháng = 3 kỹ sư × 2 tháng.
-- **Sai lầm cổ điển**: thêm người vào dự án trễ deadline → còn hỗn loạn hơn. ➡ Phải có **quy trình phát triển tổ chức bài bản**.
+- **Sai lầm cổ điển**: thêm người vào dự án trễ deadline → còn hỗn loạn hơn. → Phải có **quy trình phát triển tổ chức bài bản**.
 
 ### 1.3. Đặc trưng của phần mềm (4 đặc điểm)
 
@@ -71,7 +70,7 @@ Bao gồm:
    - Phần mềm: "sản xuất" chỉ là copy. Nếu thiết kế sai → toàn bộ sản phẩm sai.
 3. **Vận hành – bảo trì kéo dài rất lâu**
    Phần mềm sống 10-30 năm là bình thường (ví dụ: COBOL ngân hàng).
-   ➡ **Maintainability** (保守性 — tính dễ bảo trì) là cực kỳ quan trọng.
+   → **Maintainability** (保守性 — tính dễ bảo trì) là cực kỳ quan trọng.
 4. **Khó tái sử dụng (low reuse)**
    - **Black-box reuse**: dùng library qua API (vd: `scanf`, `printf`).
    - **White-box reuse**: copy-paste mã nguồn rồi sửa → dễ tạo *code clone* (mã trùng lặp).
@@ -111,7 +110,7 @@ Kế hoạch phát triển → Yêu cầu → Thiết kế ngoài → Thiết k�
 2. Phần mềm phức tạp + bug nhiều → ảnh hưởng xã hội (điện, ga, nước, giao thông, tài chính).
 3. Chi phí phát triển tăng vọt.
 
-➡ Sinh ra **Software Engineering** để hệ thống hoá việc phát triển phần mềm.
+→ Sinh ra **Software Engineering** để hệ thống hoá việc phát triển phần mềm.
 
 ### 1.9. QCD & KKD (thường gặp trong tiếng Nhật)
 - **QCD** = Quality, Cost, Delivery — 3 cột trụ của sản xuất.
@@ -239,7 +238,7 @@ Ví dụ KHÔNG phải: <, "biết nhau".
 | 0-59 → D | {0..59} | |
 | -1 → NA | {-1} | |
 
-➡ Mỗi lớp chọn 1 giá trị đại diện để test.
+→ Mỗi lớp chọn 1 giá trị đại diện để test.
 
 #### Quy trình (3 bước)
 1. Liệt kê valid + invalid class cho **từng input condition**.
@@ -293,7 +292,7 @@ Cho n chức năng cần tổ hợp: thay vì test C(n,2) tổ hợp, dùng bả
 - **Điểm khác biệt với Black-box**:
   - Black-box: nhìn spec, không quan tâm code → kiểm tra "phần mềm có làm đúng spec không?"
   - White-box: nhìn code, không quan tâm spec → kiểm tra "mọi đường đi trong code đã được chạy chưa?"
-- ⚠ White-box **KHÔNG kiểm tra** "có đúng spec hay không" — chỉ kiểm tra "có chạy hết các đường code hay không". Vì vậy white-box **chỉ là bổ trợ** cho black-box.
+- Lưu ý: White-box **KHÔNG kiểm tra** "có đúng spec hay không" — chỉ kiểm tra "có chạy hết các đường code hay không". Vì vậy white-box **chỉ là bổ trợ** cho black-box.
 
 #### Tại sao cần White-box dù đã có Black-box?
 - Black-box dễ bỏ sót **tổ hợp điều kiện phức tạp** (ví dụ: kết hợp các flag, các case đặc biệt mà spec không nêu rõ).
@@ -320,7 +319,7 @@ C2 = (số tổ hợp T/F đã chạy) / (tổng số tổ hợp T/F khả thi)
 
 ---
 
-### 4.3. ⭐ ĐỊNH NGHĨA "STATEMENT EXECUTABLE" — DÒNG NÀO TÍNH, DÒNG NÀO KHÔNG
+### 4.3. ★ ĐỊNH NGHĨA "STATEMENT EXECUTABLE" — DÒNG NÀO TÍNH, DÒNG NÀO KHÔNG
 
 Đây là phần **rất hay gây nhầm lẫn**. Trước khi tính C0, bạn PHẢI **định nghĩa rõ** dòng nào là một "executable statement".
 
@@ -328,18 +327,18 @@ C2 = (số tổ hợp T/F đã chạy) / (tổng số tổ hợp T/F khả thi)
 
 | Loại dòng | Có tính là statement? | Ghi chú |
 |---|---|---|
-| Lệnh gán (`x = 5;`) | ✅ Có | Là statement điển hình |
-| Lệnh khai báo (`int x;`) | ✅ Có | (giáo trình lec 06 đếm là statement, có thể tuỳ định nghĩa) |
-| Lệnh khai báo + gán (`int x = 0;`) | ✅ Có | Tính 1 statement |
-| `printf(...)`, gọi hàm | ✅ Có | Là statement |
-| `return ...;` | ✅ Có | Khi chạy đến → thoát hàm ngay |
-| Header của `if`, `for`, `while` | ✅ Có | Là statement chứa condition |
-| Body của `if/else/for/while` | ✅ Có (mỗi lệnh trong body) | Đếm riêng từng dòng |
-| Dấu `}` đóng block | ❌ KHÔNG | Không phải statement (giáo trình ghi rõ) |
-| `else { ` (riêng từ khoá `else`) | ❌ KHÔNG | Phần `else` không phải statement độc lập |
-| Dòng trống, comment | ❌ KHÔNG | Bỏ qua |
+| Lệnh gán (`x = 5;`) | ✓ Có | Là statement điển hình |
+| Lệnh khai báo (`int x;`) | ✓ Có | (giáo trình lec 06 đếm là statement, có thể tuỳ định nghĩa) |
+| Lệnh khai báo + gán (`int x = 0;`) | ✓ Có | Tính 1 statement |
+| `printf(...)`, gọi hàm | ✓ Có | Là statement |
+| `return ...;` | ✓ Có | Khi chạy đến → thoát hàm ngay |
+| Header của `if`, `for`, `while` | ✓ Có | Là statement chứa condition |
+| Body của `if/else/for/while` | ✓ Có (mỗi lệnh trong body) | Đếm riêng từng dòng |
+| Dấu `}` đóng block | ✗ KHÔNG | Không phải statement (giáo trình ghi rõ) |
+| `else { ` (riêng từ khoá `else`) | ✗ KHÔNG | Phần `else` không phải statement độc lập |
+| Dòng trống, comment | ✗ KHÔNG | Bỏ qua |
 
-⚠️ **Khi làm bài thi**: bạn nên đếm `int sum;` và `sum = 0;` là 2 statement riêng nếu khai báo và gán nằm trên 2 dòng. Nếu là `int sum = 0;` thì đếm là 1.
+Lưu ý: **Khi làm bài thi**: bạn nên đếm `int sum;` và `sum = 0;` là 2 statement riêng nếu khai báo và gán nằm trên 2 dòng. Nếu là `int sum = 0;` thì đếm là 1.
 
 #### Ý nghĩa "đã chạy" (executed)
 
@@ -350,7 +349,7 @@ Một statement được coi là "đã chạy" khi:
 
 ---
 
-### 4.4. ⭐ VÍ DỤ TỪNG BƯỚC — TÍNH C0 & C1 CHI TIẾT
+### 4.4. ★ VÍ DỤ TỪNG BƯỚC — TÍNH C0 & C1 CHI TIẾT
 
 #### Code mẫu (giống lecture 06):
 ```c
@@ -379,19 +378,19 @@ void foo(int x, int y){       // (a) header hàm
 Mô phỏng thực thi:
 | Dòng | Có chạy không? | Vì sao? |
 |---|---|---|
-| (1) `int sum, n;` | ✅ | Luôn chạy đầu hàm |
-| (2) `sum = 0;` | ✅ | Luôn chạy |
-| (3) `for (n=0; n<x; n++)` | ✅ | Vào kiểm tra cond: 0<1=T → vào body; sau đó n=1, 1<1=F → thoát |
-| (4) `sum += n;` | ✅ | Chạy 1 lần (n=0) → sum=0 |
-| (5) `if (sum < y)` | ✅ | Kiểm tra: 0<0 = **F** |
-| (6) `printf sum` | ❌ | F-branch → bỏ qua |
-| (7) `printf y` | ✅ | Vào else |
+| (1) `int sum, n;` | ✓ | Luôn chạy đầu hàm |
+| (2) `sum = 0;` | ✓ | Luôn chạy |
+| (3) `for (n=0; n<x; n++)` | ✓ | Vào kiểm tra cond: 0<1=T → vào body; sau đó n=1, 1<1=F → thoát |
+| (4) `sum += n;` | ✓ | Chạy 1 lần (n=0) → sum=0 |
+| (5) `if (sum < y)` | ✓ | Kiểm tra: 0<0 = **F** |
+| (6) `printf sum` | ✗ | F-branch → bỏ qua |
+| (7) `printf y` | ✓ | Vào else |
 
 **Statement đã chạy**: 6/7 → **C0 = 6/7 ≈ 85.7%**
 
 **Phân tích nhánh**:
-- Cond `n<x` (dòng 3): đã đi cả T (n=0<1) và F (n=1<1 fail). → **T:✅, F:✅**
-- Cond `sum<y` (dòng 5): chỉ đi F. → **T:❌, F:✅**
+- Cond `n<x` (dòng 3): đã đi cả T (n=0<1) và F (n=1<1 fail). → **T:✓, F:✓**
+- Cond `sum<y` (dòng 5): chỉ đi F. → **T:✗, F:✓**
 
 → **C1 = 3/4 = 75%**
 
@@ -399,14 +398,14 @@ Mô phỏng thực thi:
 
 | Dòng | Chạy? |
 |---|---|
-| (1)-(4) | ✅ (tương tự case 1) |
-| (5) `if (sum<y)` | ✅ - 0<1 = **T** |
-| (6) `printf sum` | ✅ |
-| (7) `printf y` | ❌ |
+| (1)-(4) | ✓ (tương tự case 1) |
+| (5) `if (sum<y)` | ✓ - 0<1 = **T** |
+| (6) `printf sum` | ✓ |
+| (7) `printf y` | ✗ |
 
 **Hợp 2 test case**:
-- Statement: tất cả 7 dòng đều đã chạy ít nhất 1 lần → **C0 = 7/7 = 100%** ✅
-- Nhánh: cond `n<x` đủ T+F (từ case 1); cond `sum<y` đủ T (case 2) + F (case 1) → **C1 = 4/4 = 100%** ✅
+- Statement: tất cả 7 dòng đều đã chạy ít nhất 1 lần → **C0 = 7/7 = 100%** ✓
+- Nhánh: cond `n<x` đủ T+F (từ case 1); cond `sum<y` đủ T (case 2) + F (case 1) → **C1 = 4/4 = 100%** ✓
 
 #### Bước 3 — Tính C2 (condition coverage)
 
@@ -416,7 +415,92 @@ Trong ví dụ trên, mỗi condition độc lập → **C2 ≈ C1** trong trư�
 
 ---
 
-### 4.5. ⭐ PHÂN BIỆT C1 vs C2 — KHI NÀO KHÁC NHAU?
+### 4.4-bis. ★ VÍ DỤ BỔ SUNG — HÀM `is_prime` (return giữa hàm)
+
+Ví dụ này nhấn mạnh điểm bẫy: khi gặp `return` ở giữa, **các dòng sau KHÔNG được chạy** trong test case đó.
+
+```c
+int is_prime(int n){
+    int k;                          // khai báo — không đếm
+    if ( n < 2 ){                   // điều kiện 1
+        return 0;                   // S1
+    }
+    for ( k = 2; k < n; k++ ){      // điều kiện 2
+        if ( n % k == 0 ){          // điều kiện 3
+            return 0;               // S2
+        }
+    }
+    return 1;                       // S3
+}
+```
+
+**Test case A: `is_prime(1)`**
+
+| Bước | Dòng | Chạy? | Kết quả |
+|---|---|---|---|
+| 1 | `if (1 < 2)` | ✓ | **T** → vào nhánh return |
+| 2 | `return 0` (S1) | ✓ | Hàm KẾT THÚC ngay |
+| — | S2, S3 | ✗ | Không bao giờ chạy sau return |
+
+**Test case B: `is_prime(2)`**
+
+| Bước | Dòng | Chạy? | Kết quả |
+|---|---|---|---|
+| 1 | `if (2 < 2)` | ✓ | **F** → bỏ qua |
+| 2 | `for (k=2; 2<2)` | ✓ | **F** → không vào loop |
+| 3 | `return 1` (S3) | ✓ | — |
+
+**Tổng hợp 2 test case**:
+
+| Statement | n=1 | n=2 | Tổng |
+|---|---|---|---|
+| S1 (return 0 đầu hàm) | ✓ | ✗ | ✓ |
+| S2 (return 0 trong for) | ✗ | ✗ | ✗ |
+| S3 (return 1) | ✗ | ✓ | ✓ |
+
+→ **C0 = 2/3 ≈ 66.7%** (S2 chưa được chạy).
+
+| Condition | n=1 | n=2 | T | F |
+|---|---|---|---|---|
+| `n<2` | T | F | ✓ | ✓ |
+| `k<n` (for) | — | F | ✗ | ✓ |
+| `n%k==0` | — | — | ✗ | ✗ |
+
+→ **C1 = 3/6 = 50%** (đáp án lecture).
+
+> Lưu ý: **Bẫy thi**: Để tăng C1 → cần thêm `is_prime(4)`: vào for (T) → gặp `4%2==0` (T) → return 0 (S2 chạy).
+
+---
+
+### 4.4-tris. ★ VÍ DỤ BỔ SUNG — Password check (tổ hợp infeasible)
+
+Code logic check password:
+```
+START → [length(password) ≥ 6?]
+  F → print "No" → END
+  T → [password ≠ username?]
+      F → print "No" → END
+      T → print "OK" → END
+```
+
+**Tổ hợp T/F cho 2 condition** (length≥6, pass≠user):
+
+| # | length≥6 | pass≠user | Kết quả | Có khả thi? | Test case |
+|---|---|---|---|---|---|
+| 1 | F | — | "No" | ✓ | `("taro", "")` |
+| 2 | T | F | "No" | ✓ | `("momotaro", "momotaro")` |
+| 3 | T | T | "OK" | ✓ | `("taro12", "foobar")` |
+| 4 | **F** | **F** | — | ✗ KHÔNG | (length đã F thì không kiểm tra điều kiện 2) |
+
+→ Tổ hợp (F, F) là **infeasible** (không thể thực thi do short-circuit / cấu trúc luồng). **Bỏ qua khi tính C2**.
+
+→ **C2 = 3/3 = 100%** (chỉ tính 3 tổ hợp khả thi).
+
+> Nguyên tắc: **Quy tắc khi gặp tổ hợp infeasible**: Mẫu số của C2 = số tổ hợp **khả thi**, không phải `2ⁿ` máy móc. Phải đọc luồng để xác định tổ hợp nào không thể xảy ra.
+
+---
+
+### 4.5. ★ PHÂN BIỆT C1 vs C2 — KHI NÀO KHÁC NHAU?
 
 C1 và C2 chỉ **khác nhau rõ rệt** khi 1 if/while có **nhiều condition con ghép bằng && hoặc ||**.
 
@@ -460,7 +544,7 @@ if (x > 0 && y > 0) {
 
 ---
 
-### 4.6. ⭐ QUAN HỆ BAO HÀM — RẤT DỄ RA THI
+### 4.6. ★ QUAN HỆ BAO HÀM — RẤT DỄ RA THI
 
 ```
         C2 = 100%  ⇒  C1 = 100%  ⇒  C0 = 100%
@@ -472,7 +556,7 @@ if (x > 0 && y > 0) {
 {test case đạt C2=100%} ⊂ {test case đạt C1=100%} ⊂ {test case đạt C0=100%}
 ```
 
-#### ❌ SAI LẦM PHỔ BIẾN
+#### ✗ SAI LẦM PHỔ BIẾN
 > "C1 ≤ C0 luôn đúng" — **SAI**!
 
 Quan hệ bao hàm trên CHỈ áp dụng khi coverage = 100%. Với coverage <100%, không có quan hệ thứ tự cố định.
@@ -516,7 +600,7 @@ Test khác `x = 1`:
 
 ---
 
-### 4.8. ⭐ NGUYÊN TẮC CHỌN COVERAGE NÀO TRONG THỰC TẾ
+### 4.8. ★ NGUYÊN TẮC CHỌN COVERAGE NÀO TRONG THỰC TẾ
 
 | Tình huống | Coverage tối thiểu |
 |---|---|
@@ -569,7 +653,7 @@ Sinh test case **ngẫu nhiên** theo một phân phối xác suất:
 
 ---
 
-### 4.12. ⭐ CHECKLIST KHI LÀM BÀI TÍNH COVERAGE (đề thi)
+### 4.12. ★ CHECKLIST KHI LÀM BÀI TÍNH COVERAGE (đề thi)
 
 1. **Đánh số** từng dòng code có thể là statement.
 2. **Loại bỏ** `}`, `else` đơn, dòng comment, dòng trống.
@@ -579,6 +663,22 @@ Sinh test case **ngẫu nhiên** theo một phân phối xác suất:
 6. **Hợp các test case** lại → đếm số dòng/nhánh đã chạy.
 7. Áp dụng công thức.
 8. Kiểm tra lại: C0 dùng số statement, C1 dùng số nhánh, đừng nhầm.
+
+---
+
+### 4.13. ★ 7 LỖI HAY SAI KHI TÍNH COVERAGE
+
+Tổng hợp các bẫy thường gặp trong đề thi — đọc kỹ trước khi làm bài:
+
+1. **`}` KHÔNG phải statement** — đừng đếm dấu đóng ngoặc, dấu `else` đơn, comment, dòng trống.
+2. **`return` kết thúc hàm** — mọi dòng phía sau `return` trong test case đó đều **không được chạy** (ảnh hưởng cả C0 lẫn C1).
+3. **`for` header tạo 2 slot T/F** — vào loop = T, thoát loop = F. Đừng quên slot F khi loop đã thực thi.
+4. **Khai báo biến** (`int k;`) — quy ước trong lecture có thể đếm hoặc không đếm tuỳ giáo viên; trong bài thi hãy ghi rõ giả định.
+5. **C2 bùng nổ tổ hợp** — `n` condition độc lập → `2ⁿ` tổ hợp; với code thực tế khó đạt 100%.
+6. **Tổ hợp infeasible** — phải BỎ QUA khi tính C2; mẫu số là số tổ hợp **khả thi**, không phải `2ⁿ` máy móc (xem ví dụ Password check).
+7. **Quan hệ bao hàm chỉ đúng ở 100%** — `C2 ⇒ C1 ⇒ C0` chỉ đúng khi cả ba = 100%. Ở mức partial, có thể `C1 > C0` (xem phản ví dụ ở mục 4.6).
+
+> Mẹo: **Mẹo**: Khi đề thi đưa ra code có `return` giữa hàm hoặc `if (A && B)` → khả năng cao là đề muốn bẫy về **bỏ sót statement** hoặc **infeasible combination**.
 
 ---
 
@@ -604,7 +704,7 @@ Bug resolution rate = (số bug đã fix) / (tổng số bug)
 ```
 
 #### Vấn đề mấu chốt
-> ⚠ **KHÔNG ai biết "tổng số bug" thực sự là bao nhiêu**.
+> Lưu ý: **KHÔNG ai biết "tổng số bug" thực sự là bao nhiêu**.
 
 Giáo sư so sánh: cũng như **không ai biết 1 đời người mắc bệnh mấy lần**. Bệnh = failure, fault = vi khuẩn/virus, error = hành vi nhiễm bệnh.
 
@@ -612,9 +712,9 @@ Giáo sư so sánh: cũng như **không ai biết 1 đời người mắc bệnh
 
 ---
 
-### 5.2. ⭐ PHƯƠNG PHÁP ① — **Capture-Recapture** (捕獲・再捕獲)
+### 5.2. ★ PHƯƠNG PHÁP ① — **Capture-Recapture** (捕獲・再捕獲)
 
-#### 🔑 Ý tưởng thống kê cốt lõi
+#### Nguyên tắc: Ý tưởng thống kê cốt lõi
 
 Đây là phương pháp **kinh điển của sinh thái học**, dùng để đếm cá trong hồ mà không cần bắt hết.
 
@@ -657,12 +757,12 @@ x      y
 
 #### Vì sao phương pháp này **ước lượng THẤP HƠN** thực tế?
 
-🔑 **Bug nhân tạo do dev cố ý tạo ra → thường "không tự nhiên"**:
+Nguyên tắc: **Bug nhân tạo do dev cố ý tạo ra → thường "không tự nhiên"**:
 - Quá rõ ràng, dễ phát hiện hơn bug thật.
 - Tester (đặc biệt nếu biết có bug nhân tạo) sẽ tìm thấy nhanh.
 
-➡ Kết quả: **x lớn hơn thực tế** (NT bị phát hiện nhiều), **y nhỏ hơn thực tế** (bug thật vẫn ẩn).
-➡ Ước lượng `n × y / x` bị **thấp hơn** thực tế.
+→ Kết quả: **x lớn hơn thực tế** (NT bị phát hiện nhiều), **y nhỏ hơn thực tế** (bug thật vẫn ẩn).
+→ Ước lượng `n × y / x` bị **thấp hơn** thực tế.
 
 #### Tâm lý kỹ sư (vấn đề thực tế)
 - Kỹ sư không thích "tự cài bug" — cảm thấy phản logic công việc.
@@ -670,11 +770,11 @@ x      y
 
 ---
 
-### 5.3. ⭐ PHƯƠNG PHÁP ② — **Two-Stage Edit** (２段階エディット法)
+### 5.3. ★ PHƯƠNG PHÁP ② — **Two-Stage Edit** (２段階エディット法)
 
 Đây là **cải tiến** của capture-recapture: không cần cài bug nhân tạo.
 
-#### 🔑 Ý tưởng chuyển hoá
+#### Nguyên tắc: Ý tưởng chuyển hoá
 
 Thay vì cài bug nhân tạo, ta dùng **chính bug team A đã tìm** làm "đánh dấu" cho team B.
 
@@ -732,11 +832,11 @@ Vì 2 team thường **có cùng skill bias**: chỗ A khó phát hiện thì B 
 
 ---
 
-### 5.4. ⭐⭐ PHƯƠNG PHÁP ③ — **Software Reliability Growth Model (SRGM)**
+### 5.4. ★★ PHƯƠNG PHÁP ③ — **Software Reliability Growth Model (SRGM)**
 
 Đây là phương pháp **nâng cao nhất** trong chương 8, dùng **lý thuyết xác suất** để fit đường cong tăng trưởng số bug phát hiện theo thời gian.
 
-#### 🔑 Tại sao gọi là "Growth"?
+#### Nguyên tắc: Tại sao gọi là "Growth"?
 
 Vẽ đồ thị **số bug tích luỹ phát hiện vs. thời gian test**, ta thấy có **3 pha**:
 
@@ -773,7 +873,7 @@ Dùng để **dự đoán**: bao giờ đạt 95% × K thì có thể release.
 
 ##### Vì sao chọn Poisson?
 
-🔑 **Quá trình Poisson** mô hình hoá các "sự kiện hiếm trong thời gian":
+Nguyên tắc: **Quá trình Poisson** mô hình hoá các "sự kiện hiếm trong thời gian":
 - Cuộc gọi đến tổng đài.
 - Tai nạn giao thông trong 1 phút.
 - **Bug phát hiện trong 1 đơn vị thời gian test**.
@@ -809,7 +909,7 @@ Trong đó:
 - b(t): hệ số tỷ lệ (proportionality coefficient)
 ```
 
-🔑 **Trực giác**: càng còn nhiều bug → càng dễ tìm; càng test lâu → bug còn ít → tìm ngày càng khó.
+Nguyên tắc: **Trực giác**: càng còn nhiều bug → càng dễ tìm; càng test lâu → bug còn ít → tìm ngày càng khó.
 
 #### Giải phương trình → ra mô hình cụ thể
 
@@ -825,7 +925,7 @@ H(t) = a · (1 − e^(−bt))
 - **a** = tổng số bug khi t → ∞.
 - **b** = bug detection rate.
 
-📈 **Hình dạng**: tăng nhanh ngay từ đầu, sau đó bão hoà về a.
+Đồ thị: **Hình dạng**: tăng nhanh ngay từ đầu, sau đó bão hoà về a.
 
 ##### Mô hình 2 — **Delayed S-shaped SRGM** (遅延S字形)
 
@@ -845,7 +945,7 @@ Giải PT vi phân:
 H(t) = a · (1 − (1 + bt) · e^(−bt))
 ```
 
-📈 **Hình dạng**: hình **chữ S** — đầu chậm, giữa tăng nhanh, cuối bão hoà.
+Đồ thị: **Hình dạng**: hình **chữ S** — đầu chậm, giữa tăng nhanh, cuối bão hoà.
 
 ##### So sánh 2 mô hình
 
@@ -863,7 +963,7 @@ H(t) = a · (1 − (1 + bt) · e^(−bt))
 4. **Tính khoảng tin cậy 90%**: `a ± 1.645 × √a` (do Poisson có σ = √μ).
 5. Quyết định: khi đường cong **gần bão hoà** → đủ test → có thể release.
 
-⚠ **Ước lượng đáng tin** chỉ khi đã test xong ≥ 50-60% (đường cong đã rõ hình dạng).
+Lưu ý: **Ước lượng đáng tin** chỉ khi đã test xong ≥ 50-60% (đường cong đã rõ hình dạng).
 
 #### Ví dụ R (lec 08)
 ```r
@@ -876,9 +976,9 @@ model.e = nls(FAULT ~ a*(1-exp(-b*TIME)),
 
 ---
 
-### 5.5. ⭐ PHƯƠNG PHÁP ④ — **Bug Density**
+### 5.5. ★ PHƯƠNG PHÁP ④ — **Bug Density**
 
-#### 🔑 Ý tưởng đơn giản — dựa vào kinh nghiệm quá khứ
+#### Nguyên tắc: Ý tưởng đơn giản — dựa vào kinh nghiệm quá khứ
 
 Nếu các dự án **tương tự** trước đây có mật độ bug X bug/KLOC, thì dự án hiện tại có **quy mô Y KLOC** sẽ có khoảng X × Y bug.
 
@@ -903,7 +1003,7 @@ Tổng bug ước lượng = (bug density quá khứ, bug/KLOC) × (quy mô hi�
 
 ---
 
-### 5.6. ⭐ MTBF — Mean Time Between Failure
+### 5.6. ★ MTBF — Mean Time Between Failure
 
 #### Định nghĩa
 **Thời gian trung bình giữa 2 lần failure liên tiếp**.
@@ -919,13 +1019,13 @@ MTBF = (t1 + t2 + ... + tn) / n
 - MTBF dài → user tin cậy hệ thống.
 
 #### Điều kiện sử dụng đúng
-🔑 **MTBF chỉ có ý nghĩa nếu môi trường test = môi trường vận hành thực**.
+Nguyên tắc: **MTBF chỉ có ý nghĩa nếu môi trường test = môi trường vận hành thực**.
 - Nếu test theo input "lý thuyết" (uniform) mà thực tế vận hành theo Poisson → MTBF không phản ánh đúng.
 - → Cần **Random testing với phân phối phù hợp** (ví dụ Poisson cho server load).
 
 ---
 
-### 5.7. ⭐ TỔNG QUAN — KHI NÀO DÙNG PHƯƠNG PHÁP NÀO?
+### 5.7. ★ TỔNG QUAN — KHI NÀO DÙNG PHƯƠNG PHÁP NÀO?
 
 | Phương pháp | Khi dùng | Độ chính xác | Chi phí |
 |---|---|---|---|
@@ -963,7 +1063,7 @@ MTBF = (t1 + t2 + ... + tn) / n
 - Yes/No → `is_xxx`, `has_xxx`.
 - Verb-noun: `get_length()`, `move_to()`, `sort()`, `copy_array()`, `is_leap_year()`.
 
-### 6.4. **Cyclomatic Number** (サイクロマティック数) ⭐ — RẤT DỄ HỎI
+### 6.4. **Cyclomatic Number** (サイクロマティック数) ★ — RẤT DỄ HỎI
 
 Định nghĩa: **số vòng lặp độc lập trong flowchart** = **số condition + 1**.
 
@@ -1024,7 +1124,7 @@ for (i = 0; i < 4; i++) {
 | 11 | On-site customer | Khách hàng gần dev |
 | 12 | Coding standards | Quy ước thống nhất |
 
-### 6.8. **Test-Driven Development (TDD)** ⭐
+### 6.8. **Test-Driven Development (TDD)** ★
 
 Vòng lặp:
 ```
@@ -1047,7 +1147,7 @@ Vòng lặp:
 ### 7.1. Khái niệm chất lượng
 > "Mức độ đáp ứng requirements" — bao gồm cả "must-be" (đương nhiên phải có).
 
-### 7.2. **6 loại Maintenance** (theo ISO 14764-2006) ⭐ — DỄ RA THI
+### 7.2. **6 loại Maintenance** (theo ISO 14764-2006) ★ — DỄ RA THI
 
 | Loại | Khi nào? |
 |---|---|
@@ -1074,7 +1174,7 @@ Vòng lặp:
 5. **Chuẩn hoá** (標準化) - manual, rule.
 6. **PDCA cycle**: Plan → Do → Check → Action.
 
-### 7.5. **Pareto Principle** (80:20 rule) ⭐
+### 7.5. **Pareto Principle** (80:20 rule) ★
 
 > "80% bug nằm ở 20% module."
 
@@ -1116,7 +1216,7 @@ IF CC > τ (threshold)  THEN  predict "có bug"
                        ELSE  predict "không có bug"
 ```
 
-### 8.3. Confusion matrix & **Recall / Precision / F-value** ⭐⭐⭐ (CHẮC CHẮN RA THI)
+### 8.3. Confusion matrix & **Recall / Precision / F-value** ★★★ (CHẮC CHẮN RA THI)
 
 | | Thực: Buggy | Thực: Non-Buggy |
 |---|---|---|
@@ -1189,33 +1289,41 @@ model = glm(BUG ~ CC + CALL + LOC, d.train, family="binomial")
 
 ## PHẦN 9 — CÔNG THỨC TÓM TẮT (CHEAT SHEET)
 
-```
-─── COVERAGE (Lec 06) ───────────────────────────────────────
-C0 (statement) = số lệnh đã chạy / tổng số lệnh
-C1 (branch)    = số (T,F) đã chạy / tổng số (T,F) cần
-C2 (condition) = số tổ hợp T/F đã chạy / tổng số tổ hợp
-Quan hệ: C2=100% ⇒ C1=100% ⇒ C0=100%  (chỉ khi 100%)
+### 9.1. Coverage (Lec 06)
 
-─── ƯỚC LƯỢNG BUG (Lec 08) ───────────────────────────────────
-[1] Capture-Recapture:    Tổng = n · y / x
-                          (n=bug nhân tạo, x=NT phát hiện, y=thật phát hiện)
-[2] Two-Stage Edit:       Tổng = a · b / c
-                          Còn lại = a·b/c − a − b + c
-[3] Exponential SRGM:     H(t) = a · (1 − e^(−bt))
-    Delayed S-shaped:     H(t) = a · (1 − (1 + bt) · e^(−bt))
-[4] Bug density:          Tổng = (bug/KLOC) × KLOC
+$$ C_0 = \frac{\text{số lệnh đã chạy}}{\text{tổng số lệnh executable}} \qquad C_1 = \frac{\text{số (T,F) đã chạy}}{2 \cdot \text{số condition}} \qquad C_2 = \frac{\text{tổ hợp T/F đã chạy}}{\text{tổ hợp khả thi}} $$
 
-─── METRICS (Lec 12) ─────────────────────────────────────────
-LOC = số dòng code (không tính comment, blank)
-Cyclomatic = số condition + 1
+Quan hệ bao hàm: $C_2 = 100\% \;\Rightarrow\; C_1 = 100\% \;\Rightarrow\; C_0 = 100\%$ *(chỉ đúng khi cả ba đạt 100%)*.
 
-─── PREDICTION METRICS (Lec 13) ──────────────────────────────
-Recall    = TP / (TP + FN)
-Precision = TP / (TP + FP)
-F-value   = 2·R·P / (R + P)
-Logit     = log(p / (1−p))
-Sigmoid   = 1 / (1 + e^(−y))
-```
+### 9.2. Ước lượng bug (Lec 08)
+
+- **Capture-Recapture**: $\displaystyle N \approx \frac{n \cdot y}{x}$ (n: bug nhân tạo, x: NT phát hiện, y: bug thật phát hiện)
+- **Two-Stage Edit**: $\displaystyle N \approx \frac{a \cdot b}{c}$, còn lại $= \frac{ab}{c} - (a + b - c)$
+- **Exponential SRGM**: $\displaystyle H(t) = a\left(1 - e^{-bt}\right)$
+- **Delayed S-shaped SRGM**: $\displaystyle H(t) = a\left(1 - (1 + bt)\,e^{-bt}\right)$
+- **Khoảng tin cậy 90%**: $a \pm 1.645 \cdot \sqrt{a}$ (NHPP: $\sigma = \sqrt{\mu}$)
+- **Bug density**: $N \approx (\text{bug}/\text{KLOC}) \times \text{KLOC}$
+
+### 9.3. Metrics (Lec 12)
+
+LOC = số dòng code (không tính comment, blank). Cyclomatic Complexity: $CC = (\text{số condition}) + 1$. McCabe đề xuất $CC \le 10$.
+
+### 9.4. Prediction metrics (Lec 13)
+
+$$ \text{Recall} = \frac{TP}{TP + FN} \qquad \text{Precision} = \frac{TP}{TP + FP} \qquad F\text{-value} = \frac{2 \cdot R \cdot P}{R + P} $$
+
+$$ \text{logit}(p) = \log\frac{p}{1-p} \qquad \text{sigmoid}(y) = \frac{1}{1 + e^{-y}} $$
+
+> [!TIP]
+> Bản ASCII gọn cho ghi chú (tiện copy):
+>
+> ```
+> COVERAGE: C0 = lệnh / tổng; C1 = (T,F) / 2·cond; C2 = tổ hợp / khả thi
+> SRGM exp: H(t) = a·(1 − e^(−bt));  delayed-S: H(t) = a·(1 − (1+bt)·e^(−bt))
+> CI 90%:   a ± 1.645·√a       Two-Stage Edit: N = a·b/c
+> McCabe:   CC = #conditions + 1   Recall = TP/(TP+FN)   Precision = TP/(TP+FP)
+> F-value:  2·R·P/(R+P)            Logit: log(p/(1−p))   Sigmoid: 1/(1+e^(−y))
+> ```
 
 ---
 
@@ -1381,4 +1489,4 @@ Ví dụ (Lec 12, ex 2):
 - Khi thấy một câu hỏi tiếng Nhật → tra Phần 11 để biết khái niệm tương ứng.
 - Đề thi thường có cả **trắc nghiệm khái niệm** + **tính toán** + **phân tích code/flowchart**.
 
-🎯 **Chúc bạn thi tốt!**
+Mục tiêu: **Chúc bạn thi tốt!**
